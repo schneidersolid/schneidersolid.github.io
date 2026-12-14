@@ -18,7 +18,6 @@
       ],
       "duration": "",
       "description": "",
-      "vimeo": "",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -28,7 +27,10 @@
       "exhibitions": [],
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "video": "",
+      "role": "",
+      "links": []
     },
     {
       "slug": "the-earth-bubbles-like-water",
@@ -38,21 +40,27 @@
       "formats": [
         "Installation"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "20 min",
+      "description": "Made for the empty acoustic space of the Green Through and Through exhibition at the Eyal Ofer Pavilion, Tel Aviv Museum of Art. Sounds recorded mostly around Gan Yaakov (wind, rustling leaves, animals, people, songs, and movement deep in the earth) rise from different points in the room and together form a purely sonic spatial array. The voices of garden visitors bring back the social function of the garden, while the isolation and processing of the sounds turn the space into one of attention and sensory surrender.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
-      "techSpecs": "",
-      "collaborators": [],
+      "techSpecs": "8-channel site-specific sound, 7.1 surround, 20 min",
+      "collaborators": [
+        "Roni Hajaj"
+      ],
       "creditedAs": "Alisa Lyudinshina",
-      "exhibitions": [],
+      "exhibitions": [
+        "green-through-and-through"
+      ],
       "threads": [
         "field-recording-place"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "video": "",
+      "role": "Co-creator",
+      "links": []
     },
     {
       "slug": "sepe",
@@ -62,9 +70,8 @@
       "formats": [
         "Audiovisual"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "7:38",
+      "description": "An immersive audiovisual piece that sinks into a surreal, almost otherworldly sea. Dense layers of field recordings, textured noise, metallic electroacoustic percussion and the voice of schneider solid build an underwater soundscape, set to archival footage from Soviet-era popular-science films on oceanography and microbiology that reveals the alien beauty and constant struggle of life on the sea bed.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -76,7 +83,10 @@
         "archive-memory"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "video": "https://vimeo.com/971872162",
+      "role": "Director, composer, editor",
+      "links": []
     },
     {
       "slug": "dos-lebn-lakht-fun-undz",
@@ -86,9 +96,8 @@
       "formats": [
         "Audiovisual"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "7:54",
+      "description": "An audiovisual elegy: a drift through brittle images and faded voices where memory flickers and dissolves. Yiddish murmurs beneath digital noise, and the laughter of life, tender and cruel, persists in echoes. A quiet rebellion against forgetting.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -100,7 +109,10 @@
         "archive-memory"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "video": "https://vimeo.com/1012140760",
+      "role": "Director",
+      "links": []
     },
     {
       "slug": "garden-works",
@@ -111,21 +123,28 @@
         "Performance",
         "Album & recording"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "38 min",
+      "description": "A collaborative sound piece built from field recordings of Relli de Vries' garden practice. An omnidirectional microphone adjusted to seismic measurement captures not only the sounds of tending the garden but also the impact of each movement on the earth itself. First presented as a performance within the Pollen exhibition at the Genia Schreiber Art Gallery, Tel Aviv University, and later released as an album.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
       "techSpecs": "",
-      "collaborators": [],
+      "collaborators": [
+        "Roni Hajaj",
+        "Relli de Vries"
+      ],
       "creditedAs": "Alisa Lyudinshina",
-      "exhibitions": [],
+      "exhibitions": [
+        "pollen"
+      ],
       "threads": [
         "field-recording-place"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "video": "",
+      "role": "Co-creator",
+      "links": []
     },
     {
       "slug": "from-this-place",
@@ -136,21 +155,32 @@
         "Album & recording",
         "Installation"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "25 min",
+      "description": "Field recordings and analog improvisations made at the HaDira residency in the Liebling Haus, exploring the sonic memories of the building and its surroundings and the line between the domestic and the urban, the public and the intimate. Commissioned by the Urban Artistic Hosting Platform for the UAHP at HaDira exhibition by Anat Litwin and Sally Krysztal, curated by Sabrina Cegla, it was pressed as a single-copy vinyl record and became the soundscape of Litwin's installation Field Bed.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
-      "techSpecs": "",
-      "collaborators": [],
+      "techSpecs": "Sound installation; single-copy vinyl EP, 25 min",
+      "collaborators": [
+        "Roni Hajaj"
+      ],
       "creditedAs": "Alisa Lyudinshina",
-      "exhibitions": [],
+      "exhibitions": [
+        "uahp-at-hadira"
+      ],
       "threads": [
         "field-recording-place"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "video": "",
+      "role": "Co-creator",
+      "links": [
+        {
+          "label": "Listen on Bandcamp",
+          "url": "https://ronihajaj.bandcamp.com/album/from-this-place"
+        }
+      ]
     },
     {
       "slug": "pshat",
@@ -160,19 +190,23 @@
       "formats": [
         "Audiovisual"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "8:52",
+      "description": "Poet Zali Gurevitch and artist Roni Hajaj in conversation, interwoven with a piano improvisation stripped to the bare basics. Presented in the Back to Basics exhibition at Atelier Shemi.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
       "techSpecs": "",
       "collaborators": [],
       "creditedAs": "Alisa Lyudinshina",
-      "exhibitions": [],
+      "exhibitions": [
+        "back-to-basics"
+      ],
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "video": "https://youtu.be/PdSo_bFhosM",
+      "role": "Director",
+      "links": []
     },
     {
       "slug": "teletourgia",
@@ -182,29 +216,90 @@
       "formats": [
         "Performance"
       ],
-      "duration": "",
-      "description": "",
-      "vimeo": "",
+      "duration": "8:21",
+      "description": "A cinematic mixture of Butoh theatre, video art and post-industrial music that sets out to reassemble the myth and mechanics of the Dionysian mysteries. The unnatural movements of Butoh performers, avant-garde techniques and alchemical imagery tell the archetypal story of one's own destruction and rediscovery.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
       "techSpecs": "",
-      "collaborators": [],
+      "collaborators": [
+        "Director: Masha Kharitonova"
+      ],
       "creditedAs": "Alisa Lyudinshina",
       "exhibitions": [],
       "threads": [
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "video": "https://youtu.be/hSlN19iO24M",
+      "role": "Producer, vocals",
+      "links": []
     }
   ],
   "collective": {
     "slug": "vasyarun",
     "title": "ВАСЯRUN",
     "years": "2013–2018",
-    "description": "",
+    "description": "A performance group and social experiment on the bounds of theatre, music and contemporary art: young amateur actors cast on the streets of Moscow working with visual artists, hip-hop performers, choreographers, video artists and theorists.",
     "still": "",
-    "productions": []
+    "productions": [
+      {
+        "title": "Shakespeare from the Streets",
+        "year": "",
+        "note": "Video installation · Theatre of Nations"
+      },
+      {
+        "title": "Allowing Existence to Happen",
+        "year": "",
+        "note": "Performance · MMOMA"
+      },
+      {
+        "title": "Experiment #2",
+        "year": "",
+        "note": "Performance · F.ACT Festival"
+      },
+      {
+        "title": "Special Conditions for Exchange",
+        "year": "",
+        "note": "Video premiere · Bliss feat. mumok: Fatima Al Qadiri, mumok"
+      },
+      {
+        "title": "Paris",
+        "year": "",
+        "note": "Video mapping · Budet Festival"
+      },
+      {
+        "title": "Experiment #3",
+        "year": "",
+        "note": "Performance · MMOMA"
+      },
+      {
+        "title": "The Guide",
+        "year": "",
+        "note": "Audio installation · MMOMA"
+      },
+      {
+        "title": "Experiment #4",
+        "year": "",
+        "note": "Performance · Voronezh Art Academy Residency"
+      },
+      {
+        "title": "Special Edition",
+        "year": "",
+        "note": "Performance · Göteborg International Biennial for Contemporary Art"
+      }
+    ],
+    "role": "Executive producer, co-founder",
+    "links": [
+      {
+        "label": "vasyarun.ru",
+        "url": "http://vasyarun.ru/"
+      },
+      {
+        "label": "032c feature",
+        "url": "http://032c.com/2014/vasya-run-a-russian-graffiti-performance-turns-into-a-program-for-spiritual-emancipation/"
+      }
+    ]
   }
 }

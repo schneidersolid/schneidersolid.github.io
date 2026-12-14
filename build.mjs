@@ -212,11 +212,13 @@ const relatedItem = (r) =>
     : `<li>${creditTitle(r.c)} <span class="section-mark">${esc(P.title)}</span></li>`;
 
 function embed(w) {
-  if (w.vimeo) {
-    const id = String(w.vimeo).match(/(\d+)/)?.[1];
-    if (id)
-      return `<div class="embed"><iframe src="https://player.vimeo.com/video/${id}" allow="fullscreen; picture-in-picture" allowfullscreen title="${esc(w.title)}"></iframe></div>`;
-  }
+  const v = String(w.video || '');
+  const vimeo = v.match(/vimeo\.com\/(\d+)/)?.[1];
+  const yt = v.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
+  const frame = (src) =>
+    `<div class="embed"><iframe src="${src}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
+  if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}`);
+  if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt}`);
   if (w.audioEmbed)
     return `<div class="embed embed-audio"><iframe src="${esc(w.audioEmbed)}" title="${esc(w.title)}" loading="lazy"></iframe></div>`;
   if (w.still) return `<img class="hero" src="/${esc(w.still)}" alt="">`;
@@ -235,11 +237,12 @@ function workPage(w, i) {
   </header>
   ${embed(w)}
   <div class="description">${para(w.description, 'Description to come.')}</div>
+  ${linkList(w.links)}
   ${
-    w.collaborators.length || w.creditedAs !== 'Alisa Lyudinshina'
+    w.role || w.collaborators.length
       ? `<section><h2>Credits</h2><ul>${
-          w.creditedAs !== 'Alisa Lyudinshina' ? `<li>${esc(w.creditedAs)}</li>` : ''
-        }${w.collaborators.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
+          w.role ? `<li>${esc(w.creditedAs)}: ${esc(w.role)}</li>` : ''
+        }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
       : ''
   }
   ${w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : ''}
@@ -262,6 +265,12 @@ function workPage(w, i) {
 </article>`;
 }
 
+function linkList(links = []) {
+  return links.length
+    ? `<p class="ext-links">${links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`
+    : '';
+}
+
 function collectivePage(c) {
   return `<article class="work">
   <header>
@@ -270,12 +279,14 @@ function collectivePage(c) {
   </header>
   ${c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : ''}
   <div class="description">${para(c.description, 'Description of the group to come.')}</div>
+  ${c.role ? `<p class="work-meta">${esc(c.role)}</p>` : ''}
+  ${linkList(c.links)}
   <section>
     <h2>Productions</h2>
     ${
       c.productions.length
         ? `<ul class="credit-list">${c.productions
-            .map((p) => `<li class="credit"><div class="credit-line"><em>${esc(p.title)}</em> · ${esc(p.year)}</div>${p.note ? `<div class="credit-sub">${esc(p.note)}</div>` : ''}</li>`)
+            .map((p) => `<li class="credit"><div class="credit-line"><em>${esc(p.title)}</em>${p.year ? ` · ${esc(p.year)}` : ''}</div>${p.note ? `<div class="credit-sub">${esc(p.note)}</div>` : ''}</li>`)
             .join('')}</ul>`
         : '<p class="todo">The nine productions are listed here.</p>'
     }

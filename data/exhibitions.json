@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "green-through-and-through",
+    "title": "Green Through and Through",
+    "year": 2024,
+    "venue": "Eyal Ofer Pavilion, Tel Aviv Museum of Art",
+    "city": "Tel Aviv",
+    "curator": "",
+    "link": ""
+  },
+  {
+    "id": "pollen",
+    "title": "Pollen",
+    "year": 2022,
+    "venue": "Genia Schreiber Art Gallery, Tel Aviv University",
+    "city": "Tel Aviv",
+    "curator": "",
+    "link": ""
+  },
+  {
+    "id": "uahp-at-hadira",
+    "title": "UAHP at HaDira",
+    "year": 2021,
+    "venue": "Liebling Haus",
+    "city": "Tel Aviv",
+    "curator": "Sabrina Cegla",
+    "link": ""
+  },
+  {
+    "id": "back-to-basics",
+    "title": "Back to Basics",
+    "year": null,
+    "venue": "Atelier Shemi",
+    "city": "",
+    "curator": "",
+    "link": ""
+  }
+]
