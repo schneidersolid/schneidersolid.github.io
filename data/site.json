@@ -1,0 +1,34 @@
+{
+  "name": "Alisa Lyudinshina",
+  "line": "producer, archival researcher, sound artist",
+  "description": "Alisa Lyudinshina — producer, archival researcher, sound artist.",
+  "sections": {
+    "production": {
+      "title": "Production & Research",
+      "intro": "",
+      "method": "",
+      "cv": "cv/production-research.pdf"
+    },
+    "artistic": {
+      "title": "Artistic Practice",
+      "intro": "",
+      "cv": "cv/artistic-practice.pdf",
+      "homeLoop": ""
+    }
+  },
+  "about": {
+    "opening": "",
+    "production": "",
+    "artistic": "",
+    "languages": "English (native, US-educated) · Russian (native) · Hebrew (advanced)",
+    "press": []
+  },
+  "contact": {
+    "email": "",
+    "linkedin": "",
+    "imdb": "",
+    "vimeo": "",
+    "soundcloud": "",
+    "bandcamp": ""
+  }
+}

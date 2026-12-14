@@ -1,0 +1,210 @@
+{
+  "formats": [
+    "Installation",
+    "Audiovisual",
+    "Album & recording",
+    "Performance"
+  ],
+  "works": [
+    {
+      "slug": "hagar-who-carries-stones",
+      "title": "Hagar, Who Carries Stones",
+      "year": "2026",
+      "sortYear": 2026,
+      "formats": [
+        "Performance",
+        "Audiovisual",
+        "Album & recording"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [],
+      "featured": false,
+      "visible": true
+    },
+    {
+      "slug": "the-earth-bubbles-like-water",
+      "title": "The Earth Bubbles Like Water",
+      "year": "2024",
+      "sortYear": 2024,
+      "formats": [
+        "Installation"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "field-recording-place"
+      ],
+      "featured": true,
+      "visible": true
+    },
+    {
+      "slug": "sepe",
+      "title": "Sepe",
+      "year": "2024",
+      "sortYear": 2024,
+      "formats": [
+        "Audiovisual"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "archive-memory"
+      ],
+      "featured": true,
+      "visible": true
+    },
+    {
+      "slug": "dos-lebn-lakht-fun-undz",
+      "title": "Dos lebn lakht fun undz",
+      "year": "2024",
+      "sortYear": 2024,
+      "formats": [
+        "Audiovisual"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "archive-memory"
+      ],
+      "featured": true,
+      "visible": true
+    },
+    {
+      "slug": "garden-works",
+      "title": "Garden Works",
+      "year": "2022–2023",
+      "sortYear": 2023,
+      "formats": [
+        "Performance",
+        "Album & recording"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "field-recording-place"
+      ],
+      "featured": false,
+      "visible": true
+    },
+    {
+      "slug": "from-this-place",
+      "title": "From This Place",
+      "year": "2021",
+      "sortYear": 2021,
+      "formats": [
+        "Album & recording",
+        "Installation"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "field-recording-place"
+      ],
+      "featured": false,
+      "visible": true
+    },
+    {
+      "slug": "pshat",
+      "title": "Pshat",
+      "year": "2019",
+      "sortYear": 2019,
+      "formats": [
+        "Audiovisual"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [],
+      "featured": false,
+      "visible": true
+    },
+    {
+      "slug": "teletourgia",
+      "title": "Teletourgía",
+      "year": "2017",
+      "sortYear": 2017,
+      "formats": [
+        "Performance"
+      ],
+      "duration": "",
+      "description": "",
+      "vimeo": "",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "music-sound-culture"
+      ],
+      "featured": false,
+      "visible": true
+    }
+  ],
+  "collective": {
+    "slug": "vasyarun",
+    "title": "ВАСЯRUN",
+    "years": "2013–2018",
+    "description": "",
+    "still": "",
+    "productions": []
+  }
+}

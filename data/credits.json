@@ -1,0 +1,30 @@
+{
+  "groups": [
+    "Documentary & Film",
+    "TV & Broadcast",
+    "Archive & Media",
+    "Campaigns & Branded Content",
+    "Editorial",
+    "Music Videos",
+    "Festivals"
+  ],
+  "credits": [
+    { "title": "Corridors of Power: Should America Police the World?", "italic": true, "role": "", "years": "2024", "sortYear": 2024, "group": "Documentary & Film", "platform": "", "director": "", "keyFact": "", "link": "", "threads": ["archive-memory"], "featured": true, "visible": true },
+    { "title": "i24NEWS, archive and media", "italic": false, "role": "", "years": "2024–2025", "sortYear": 2025, "group": "Archive & Media", "platform": "i24NEWS", "director": "", "keyFact": "", "link": "", "threads": ["archive-memory"], "featured": false, "visible": true },
+    { "title": "The Corridors of Power", "italic": true, "role": "", "years": "2022", "sortYear": 2022, "group": "Documentary & Film", "platform": "", "director": "", "keyFact": "", "link": "", "threads": ["archive-memory"], "featured": true, "visible": true },
+    { "title": "The Human Factor", "italic": true, "role": "Production manager", "years": "2019", "sortYear": 2019, "group": "Documentary & Film", "platform": "Sony Pictures Classics", "director": "Dror Moreh", "keyFact": "Oscar-nominated", "link": "", "threads": ["archive-memory"], "featured": false, "visible": true },
+    { "title": "Generation P", "italic": true, "role": "", "years": "2018", "sortYear": 2018, "group": "Editorial", "platform": "The Moscow Times", "director": "", "keyFact": "", "link": "", "threads": [], "featured": false, "visible": true },
+    { "title": "INRUSSIA × Gosha Rubchinskiy", "italic": false, "role": "", "years": "2017–2018", "sortYear": 2018, "group": "Campaigns & Branded Content", "platform": "", "director": "", "keyFact": "", "link": "", "threads": [], "featured": false, "visible": true },
+    { "title": "Boiler Room × Ballantine's True Music", "italic": false, "role": "", "years": "2017", "sortYear": 2017, "group": "TV & Broadcast", "platform": "", "director": "", "keyFact": "", "link": "", "threads": ["music-sound-culture"], "featured": false, "visible": true },
+    { "title": "Bonfires and Stars", "italic": true, "role": "", "years": "2016", "sortYear": 2016, "group": "Documentary & Film", "platform": "", "director": "", "keyFact": "", "link": "", "threads": ["field-recording-place"], "featured": true, "visible": true },
+    { "title": "Viber Presents: Beats & Vibes", "italic": false, "role": "", "years": "2016", "sortYear": 2016, "group": "TV & Broadcast", "platform": "MTV Russia", "director": "", "keyFact": "", "link": "", "threads": ["music-sound-culture"], "featured": false, "visible": true },
+    { "title": "adidas Future Shift × Boiler Room", "italic": false, "role": "", "years": "2016", "sortYear": 2016, "group": "TV & Broadcast", "platform": "", "director": "", "keyFact": "Series and live broadcast", "link": "", "threads": ["music-sound-culture"], "featured": false, "visible": true },
+    { "title": "adidas Originals — Fanatic London", "italic": false, "role": "", "years": "2016", "sortYear": 2016, "group": "Campaigns & Branded Content", "platform": "", "director": "", "keyFact": "", "link": "", "threads": [], "featured": false, "visible": true },
+    { "title": "Understanding Circassian Folklore", "italic": true, "role": "", "years": "2016", "sortYear": 2016, "group": "Editorial", "platform": "", "director": "", "keyFact": "", "link": "", "threads": ["field-recording-place"], "featured": false, "visible": true },
+    { "title": "Geometry of Now × syg.ma; Hosting the Inhuman × syg.ma", "italic": false, "role": "", "years": "2016", "sortYear": 2016, "group": "Editorial", "platform": "syg.ma", "director": "", "keyFact": "", "link": "", "threads": ["music-sound-culture"], "featured": false, "visible": true },
+    { "title": "Beat Film Festival", "italic": false, "role": "", "years": "2015–2016", "sortYear": 2016, "group": "Festivals", "platform": "", "director": "", "keyFact": "", "link": "", "threads": ["music-sound-culture"], "featured": false, "visible": true },
+    { "title": "Renessence", "italic": true, "role": "", "years": "2015", "sortYear": 2015, "group": "Music Videos", "platform": "Art Crime", "director": "", "keyFact": "", "link": "", "threads": ["music-sound-culture"], "featured": false, "visible": true },
+    { "title": "adidas Originals — 50 Stories / Superstar; Service Plan campaign", "italic": false, "role": "", "years": "2014–2015", "sortYear": 2015, "group": "Campaigns & Branded Content", "platform": "", "director": "", "keyFact": "", "link": "", "threads": [], "featured": false, "visible": true },
+    { "title": "Irish Film Festival Moscow", "italic": false, "role": "", "years": "~2014–2015", "sortYear": 2015, "group": "Festivals", "platform": "", "director": "", "keyFact": "", "link": "", "threads": [], "featured": false, "visible": true }
+  ]
+}
