@@ -341,6 +341,7 @@ function workPage(w, i) {
   </header>
   ${embed(w)}
   <div class="description">${para(w.description, 'Description to come.')}</div>
+  ${(w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('')}
   ${linkList(w.links)}
   ${
     w.credits && w.credits.length
