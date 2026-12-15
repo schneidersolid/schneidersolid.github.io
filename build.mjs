@@ -66,7 +66,7 @@ function workCard(w) {
   <a href="/artistic/${w.slug}/">
     ${img}
     <span class="work-title"><em>${esc(w.title)}</em></span>
-    <span class="work-meta">${esc(join_([w.year, w.formats.join(', ')]))}</span>
+    <span class="work-meta">${esc(join_([w.year, (w.formatLine || w.formats.join(', '))]))}</span>
   </a>
 </li>`;
 }
@@ -251,7 +251,7 @@ function workPage(w, i) {
   return `<article class="work">
   <header>
     <h1><em>${esc(w.title)}</em></h1>
-    <p class="work-meta">${esc(join_([w.year, w.formats.join(', '), w.duration]))}</p>
+    <p class="work-meta">${esc(join_([w.year, (w.formatLine || w.formats.join(', ')), w.duration]))}</p>
   </header>
   ${embed(w)}
   <div class="description">${para(w.description, 'Description to come.')}</div>

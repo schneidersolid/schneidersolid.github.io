@@ -30,7 +30,8 @@
       "visible": true,
       "video": "",
       "role": "",
-      "links": []
+      "links": [],
+      "formatLine": "Interactive performance, installation, album (binaural sound)"
     },
     {
       "slug": "the-earth-bubbles-like-water",
@@ -60,7 +61,8 @@
       "visible": true,
       "video": "",
       "role": "Co-creator",
-      "links": []
+      "links": [],
+      "formatLine": "Octophonic installation"
     },
     {
       "slug": "sepe",
@@ -86,7 +88,8 @@
       "visible": true,
       "video": "https://vimeo.com/971872162",
       "role": "Director, composer, editor",
-      "links": []
+      "links": [],
+      "formatLine": "Audiovisual"
     },
     {
       "slug": "dos-lebn-lakht-fun-undz",
@@ -112,7 +115,8 @@
       "visible": true,
       "video": "https://vimeo.com/1012140760",
       "role": "Director",
-      "links": []
+      "links": [],
+      "formatLine": "Audiovisual"
     },
     {
       "slug": "garden-works",
@@ -144,7 +148,8 @@
       "visible": true,
       "video": "",
       "role": "Co-creator",
-      "links": []
+      "links": [],
+      "formatLine": "Performance, soundscape, album"
     },
     {
       "slug": "from-this-place",
@@ -180,7 +185,8 @@
           "label": "Listen on Bandcamp",
           "url": "https://ronihajaj.bandcamp.com/album/from-this-place"
         }
-      ]
+      ],
+      "formatLine": "Installation, soundscape, album"
     },
     {
       "slug": "pshat",
@@ -206,7 +212,8 @@
       "visible": true,
       "video": "https://youtu.be/PdSo_bFhosM",
       "role": "Director",
-      "links": []
+      "links": [],
+      "formatLine": "Audiovisual installation"
     },
     {
       "slug": "teletourgia",
@@ -234,7 +241,8 @@
       "visible": true,
       "video": "https://youtu.be/hSlN19iO24M",
       "role": "Producer, vocals",
-      "links": []
+      "links": [],
+      "formatLine": "Short film"
     }
   ],
   "collective": {
