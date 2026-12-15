@@ -250,3 +250,13 @@ main section > ul > li { padding: 0.15rem 0; }
   .l-tag { display: none; }
   .still-peek { display: none; }
 }
+
+/* home: one typeface for navigation, doors and lists (only the hero line stays serif) */
+.is-home .site-title .v-art,
+.is-home .site-header nav .v-art,
+.is-home .door-title.v-art,
+.is-home .work-row .work-title { font-family: var(--f-prod); }
+.is-home .site-title { font-size: 1.05rem; font-weight: 500; }
+.is-home .site-header nav .v-art { font-size: 1em; line-height: inherit; }
+.is-home .door-title.v-art { font-size: 1.1rem; font-weight: 500; line-height: 1.2; }
+.is-home .work-row .work-title { font-size: 1.05rem; }
