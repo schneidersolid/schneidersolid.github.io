@@ -85,8 +85,8 @@
       "links": [],
       "formatLine": "Audiovisual",
       "credits": [
-        "Alisa Lyudinshina — photography, field recordings, editing, sound",
-        "Roni Hajaj — sound"
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator"
       ]
     },
     {
@@ -118,7 +118,11 @@
       "video": "",
       "role": "Co-creator",
       "links": [],
-      "formatLine": "8-channel sound installation"
+      "formatLine": "8-channel sound installation",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "sepe",
@@ -205,7 +209,12 @@
       "video": "",
       "role": "Co-creator",
       "links": [],
-      "formatLine": "Performance, soundscape, album"
+      "formatLine": "Performance, soundscape, album",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator",
+        "Relli de Vries — co-creator"
+      ]
     },
     {
       "slug": "from-this-place",
@@ -242,7 +251,11 @@
           "url": "https://ronihajaj.bandcamp.com/album/from-this-place"
         }
       ],
-      "formatLine": "Installation, soundscape, album"
+      "formatLine": "Installation, soundscape, album",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "pshat",
