@@ -129,7 +129,7 @@
       "featured": true,
       "visible": true,
       "video": "https://vimeo.com/971872162",
-      "role": "Director, composer, editor",
+      "role": "Director, composer, editor, mastering",
       "links": [],
       "formatLine": "Audiovisual"
     },
@@ -156,7 +156,7 @@
       "featured": true,
       "visible": true,
       "video": "https://vimeo.com/1012140760",
-      "role": "Director",
+      "role": "Director, composer, editor, mastering",
       "links": [],
       "formatLine": "Audiovisual"
     },
@@ -244,7 +244,7 @@
       "still": "",
       "gallery": [],
       "techSpecs": "",
-      "collaborators": [],
+      "collaborators": ["Featuring: Zali Gurevitch, Roni Hajaj"],
       "creditedAs": "Alisa Lyudinshina",
       "exhibitions": [
         "back-to-basics"
@@ -253,7 +253,7 @@
       "featured": false,
       "visible": true,
       "video": "https://youtu.be/PdSo_bFhosM",
-      "role": "Director",
+      "role": "Director, camera, editor",
       "links": [],
       "formatLine": "Audiovisual installation"
     },
