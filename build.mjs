@@ -341,7 +341,9 @@ function workPage(w, i) {
   <div class="description">${para(w.description, 'Description to come.')}</div>
   ${linkList(w.links)}
   ${
-    w.role || w.collaborators.length
+    w.credits && w.credits.length
+      ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
+      : w.role || w.collaborators.length
       ? `<section><h2>Credits</h2><ul>${
           w.role ? `<li>${esc(w.creditedAs)}: ${esc(w.role)}</li>` : ''
         }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`

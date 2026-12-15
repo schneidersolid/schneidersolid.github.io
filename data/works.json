@@ -38,10 +38,20 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Sound artist, producer, drone videographer",
+      "role": "Sound artist & producer",
       "links": [],
       "formatLine": "Video installation, performance, album",
-      "formatDetail": "Four-screen video installation, live performance, album (binaural sound)"
+      "formatDetail": "Four-screen video installation, live performance, album (binaural sound)",
+      "credits": [
+        "Author & director of the project: AnnieQ",
+        "Alisa Lyudinshina — sound artist & producer",
+        "Hagar Shachal — choreographer and performer",
+        "Stanislav Glazov — media artist",
+        "Evgeni Gusyatinskiy — public program curator",
+        "Yan Yasinsky — DOP",
+        "Eli Elagin — additional camera",
+        "Daphna Elbee — costume designer"
+      ]
     },
     {
       "slug": "passing",
@@ -244,7 +254,9 @@
       "still": "",
       "gallery": [],
       "techSpecs": "",
-      "collaborators": ["Featuring: Zali Gurevitch, Roni Hajaj"],
+      "collaborators": [
+        "Featuring: Zali Gurevitch, Roni Hajaj"
+      ],
       "creditedAs": "Alisa Lyudinshina",
       "exhibitions": [
         "back-to-basics"
