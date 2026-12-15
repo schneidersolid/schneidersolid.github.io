@@ -68,8 +68,8 @@ em { font-style: italic; }
 .home-hero {
   position: relative; isolation: isolate;
   width: 100vw; margin-left: calc(50% - 50vw); margin-top: calc(-1.75rem - 3.25rem);
-  min-height: min(92vh, 60rem); display: flex; align-items: flex-end;
-  padding: 7rem max(var(--gap), calc(50vw - var(--max-width) / 2 + var(--gap))) 3.5rem;
+  min-height: clamp(26rem, 60vh, 36rem); display: flex; align-items: flex-end;
+  padding: 6rem max(var(--gap), calc(50vw - var(--max-width) / 2 + var(--gap))) 2.5rem;
 }
 .hero-media {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
@@ -80,11 +80,11 @@ em { font-style: italic; }
   background: linear-gradient(180deg, rgba(13,14,14,0.55) 0%, rgba(13,14,14,0) 30%, rgba(13,14,14,0.2) 60%, var(--bg) 100%);
 }
 .hero-inner { width: 100%; }
-.hero-now { font-family: var(--f-music); font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+.hero-now { font-family: var(--f-music); font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
 .hero-now a { color: var(--muted); }
 .hero-now a:hover { color: var(--accent); }
 .hero-title {
-  font-size: clamp(2.5rem, 5.5vw, 4.25rem); line-height: 1; letter-spacing: -0.01em; max-width: 16ch; margin: 0 0 2rem;
+  font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1; letter-spacing: -0.01em; max-width: 18ch; margin: 0 0 1.75rem;
 }
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); max-width: 58rem; }
 .door { display: block; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
@@ -94,7 +94,7 @@ em { font-style: italic; }
 .door-line { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--muted); }
 .door:hover .door-title { color: var(--accent); }
 
-.wave { display: block; width: 100%; height: 2rem; margin: 1.5rem 0 2.5rem; }
+.wave { display: block; width: 100%; height: 2rem; margin: 1rem 0 1.75rem; }
 .wave path { fill: none; stroke: var(--accent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 
 .home-works h2 { font-family: var(--f-prod); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 0.75rem; }
@@ -237,7 +237,7 @@ main section > ul > li { padding: 0.15rem 0; }
 /* ---------- phone ---------- */
 @media (max-width: 720px) {
   .site-header nav { gap: 0.25rem 1.25rem; font-size: 0.9rem; }
-  .home-hero { min-height: 88vh; padding-top: 9rem; margin-top: calc(-1.75rem - 5.5rem); }
+  .home-hero { min-height: 30rem; padding-top: 9rem; margin-top: calc(-1.75rem - 5.5rem); }
   .doors { grid-template-columns: 1fr; gap: 1.5rem; }
   .work-row a { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; }
   .work-row-title a { grid-template-columns: minmax(0, 1fr); }
@@ -262,3 +262,4 @@ main section > ul > li { padding: 0.15rem 0; }
 .is-home .work-row .work-title { font-size: 1.05rem; }
 
 .site-footer .legal { flex-basis: 100%; margin-top: 1.5rem; font-size: 0.75rem; color: var(--faint); }
+.hero-title em { display: block; }
