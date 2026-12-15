@@ -17,13 +17,16 @@
         "Album & recording"
       ],
       "duration": "",
-      "description": "A multidisciplinary work made with the artist AnnieQ, in which the desert becomes stage, body and witness. Video projection, interactive media and sound design build a landscape where personal and historical time, inner and outer reality, fuse into a single visual language, asking how places hold memory and how bodies carry the weight of stories across generations. It grew from a development lab into an immersive video installation and live performance at the Shaham Gallery, Jerusalem, supported by a Jerusalem Municipality grant, and is now being released as a binaural album.",
+      "description": "A four-screen video installation by Anna Kucheryavaya (AnnieQ), with sound by Alisa Lyudinshina, set where physical landscape meets inner psychophysical space. In the story of Hagar the desert is a place of invisible movement that demands radical honesty, where one meets one's own vulnerability. Through the body of the desert and the exposed body of the performer, Hagar Shachal, the work traces a process of surrender: to vulnerability and sensuality, to desire and femininity, while water, hard to find in the desert, appears as a source of wholeness. The installation weaves documentation from the laboratory process at Shaham Space with footage from the Negev Desert, marking the end of the project's first development phase, supported by a Jerusalem Municipality grant. The sound is now being released as a binaural album.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
-      "techSpecs": "",
+      "techSpecs": "Four-screen video installation, stereo sound",
       "collaborators": [
-        "AnnieQ"
+        "Author & director: Anna Kucheryavaya (AnnieQ)",
+        "Choreographer & performer: Hagar Shachal",
+        "Media artist: Stanislav Glazov",
+        "Director of photography: Yan Yasinsky"
       ],
       "creditedAs": "Alisa Lyudinshina",
       "exhibitions": [
@@ -35,10 +38,10 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Producer, sound artist, drone videographer",
+      "role": "Sound artist, producer, drone videographer",
       "links": [],
-      "formatLine": "Interactive performance, installation, album",
-      "formatDetail": "Interactive performance, installation, album (binaural sound)"
+      "formatLine": "Video installation, performance, album",
+      "formatDetail": "Four-screen video installation, live performance, album (binaural sound)"
     },
     {
       "slug": "the-earth-bubbles-like-water",
