@@ -203,7 +203,7 @@
       "noPage": true
     },
     {
-      "title": "True Music: Nikita Zabelin",
+      "title": "Maya Jane Coles' True Music journey with Boiler Room & Ballantine's",
       "italic": true,
       "role": "Production manager",
       "years": "2017",
@@ -219,18 +219,10 @@
       "featured": false,
       "visible": true,
       "format": "Documentary series",
-      "description": "A profile of Techno Makes Sense founder Nikita Zabelin, ARMA17 and his work with Maya Jane Coles. It was part of Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, which includes a Moscow episode.",
+      "description": "The Moscow episode of Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, with a behind-the-scenes film profiling Techno Makes Sense founder Nikita Zabelin, ARMA17 and his work with Maya Jane Coles.",
       "creditBlocks": [
         {
-          "heading": "True Music: Nikita Zabelin, behind the scenes",
-          "lines": [
-            "Series producer: Diogo Lopes",
-            "Director: Sonny Walters",
-            "Editor: Nathan Greenwood"
-          ]
-        },
-        {
-          "heading": "Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, Moscow",
+          "heading": "Moscow episode",
           "lines": [
             "Director: Ramone Anderson",
             "Producer: Diogo Lopes",
@@ -240,7 +232,19 @@
             "Editor: Nathan Greenwood",
             "Sound mix: Juraj Rutsek"
           ]
+        },
+        {
+          "heading": "Nikita Zabelin: Behind the Scenes",
+          "lines": [
+            "Series producer: Diogo Lopes",
+            "Director: Sonny Walters",
+            "Editor: Nathan Greenwood"
+          ]
         }
+      ],
+      "slug": "maya-jane-coles-true-music",
+      "oldSlugs": [
+        "true-music-nikita-zabelin"
       ]
     },
     {
