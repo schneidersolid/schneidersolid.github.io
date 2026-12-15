@@ -265,3 +265,10 @@ main section > ul > li { padding: 0.15rem 0; }
 .site-footer .legal { flex-basis: 100%; margin-top: 1.5rem; font-size: 0.75rem; color: var(--faint); }
 .hero-title em { display: block; }
 .key-fact { color: var(--muted); font-size: 0.95rem; }
+
+/* menu and site name: one typeface on every page */
+.site-header nav a, .site-header nav .v-art, .site-header nav .v-prod,
+.site-title, .site-title .v-art, .site-title .v-prod { font-family: var(--f-prod); }
+.site-header nav .v-art { font-size: 1em; line-height: inherit; }
+.site-title { font-size: 1.05rem; font-weight: 500; line-height: 1.6; }
+.site-title .v-prod, .site-title .v-art { font-weight: 500; }
