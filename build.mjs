@@ -58,6 +58,19 @@ function creditItem(c, { tags = true } = {}) {
 </li>`;
 }
 
+function workRow(w) {
+  return `<li class="work-row" data-formats="${esc(w.formats.join('|'))}"${w.still ? ` data-still="/${esc(w.still)}"` : ''}>
+  <a href="/artistic/${w.slug}/">
+    <span class="work-title">${esc(w.title)}</span>
+    <span class="work-format">${esc(w.formatLine || w.formats.join(', '))}</span>
+    <span class="work-year">${esc(w.year)}</span>
+  </a>
+</li>`;
+}
+
+// thin waveform line used as a divider
+const WAVE = `<svg class="wave" viewBox="0 0 1184 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L40 24 L46 14 L52 34 L58 18 L64 30 L70 24 L180 24 L186 8 L192 40 L198 12 L204 36 L210 20 L216 28 L222 24 L420 24 L424 18 L428 30 L432 24 L600 24 L606 4 L612 44 L618 10 L624 38 L630 16 L636 32 L642 22 L648 26 L654 24 L880 24 L884 16 L888 32 L892 24 L1050 24 L1056 12 L1062 36 L1068 20 L1074 28 L1080 24 L1184 24"/></svg>`;
+
 function workCard(w) {
   const img = w.still
     ? `<img src="/${esc(w.still)}" alt="" loading="lazy">`
@@ -100,7 +113,6 @@ function page({ title, body, path, description = site.description, voice = '', h
     ['/artistic/', A.title, 'v-art'],
     ['/about/', 'About & Contact', ''],
   ]
-    .filter(([href]) => !home || href === '/about/')
     .map(([href, label, cls]) => `<a href="${href}" class="${cls}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
     .join('\n      ');
   return `<!DOCTYPE html>
@@ -110,11 +122,14 @@ function page({ title, body, path, description = site.description, voice = '', h
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title ? `${title} — ${site.name}` : site.name)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="${home ? 'is-home' : ''} ${voice ? `voice-${voice}` : ''}">
   <header class="site-header">
-    <a class="site-title" href="/" aria-label="Home">${home ? '' : signature(voice) || '<span class="home-mark">←</span>'}</a>
+    <a class="site-title" href="/" aria-label="Home">${home ? `<span class="v-art">${esc(site.name)}</span>` : signature(voice) || `<span class="v-art">${esc(site.name)}</span>`}</a>
     <nav>
       ${nav}
     </nav>
@@ -137,47 +152,56 @@ function write(path, html) {
 }
 
 // ---------- home ----------
-function creditRoll() {
-  const titles = credits.slice().sort((a, b) => b.sortYear - a.sortYear).map((c) => esc(c.title));
-  return `<div class="credit-roll" aria-hidden="true">${titles.map((t) => `<span>${t}</span>`).join('')}</div>`;
-}
-
-function door(key, S, href, voiceCls, fallback) {
-  const img = findImage('home', key);
-  const media = img ? `<img src="/${esc(img)}" alt="" decoding="async">` : fallback;
-  return `<a class="door door-${key}" href="${href}">
-    <div class="door-media"><div class="parallax">${media}</div></div>
-    <h2 class="door-title ${voiceCls}">${esc(S.title)}</h2>
-    <p class="door-line">${esc(S.intro)}</p>
-  </a>`;
-}
+const HERO_LINE = ['Memory, resonance', 'and place'];
 
 function home() {
-  return `<h1 class="visually-hidden">${esc(P.title)} and ${esc(A.title)}</h1>
-<div class="doors">
-  ${door('production', P, '/production/', 'v-prod', creditRoll())}
-  ${door('artistic', A, '/artistic/', 'v-art', '<div class="media-empty"></div>')}
-</div>
+  const loop = A.homeLoop && existsSync(join('static', A.homeLoop)) ? A.homeLoop : '';
+  const img = findImage('home', 'hero') || findImage('home', 'artistic');
+  const featured = works.find((w) => img && w.still === img) || works.find((w) => w.slug === 'sepe');
+  const media = loop
+    ? `<video class="hero-media" src="/${esc(loop)}" autoplay muted loop playsinline${img ? ` poster="/${esc(img)}"` : ''}></video>`
+    : img
+      ? `<img class="hero-media" src="/${esc(img)}" alt="" decoding="async">`
+      : '';
+  return `<section class="home-hero">
+  ${media}
+  <div class="hero-inner">
+    ${featured ? `<p class="hero-now">Now showing — <a href="/artistic/${featured.slug}/"><em>${esc(featured.title)}</em>, ${esc(featured.year)}</a></p>` : ''}
+    <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
+    <div class="doors">
+      <a class="door door-production" href="/production/">
+        <span class="door-title v-prod">${esc(P.title)} →</span>
+        <span class="door-line">${esc(P.intro)}</span>
+      </a>
+      <a class="door door-artistic" href="/artistic/">
+        <span class="door-title v-art">${esc(A.title)} →</span>
+        <span class="door-line">${esc(A.intro)}</span>
+      </a>
+    </div>
+  </div>
+</section>
+${WAVE}
+<section class="home-works">
+  <h2><a href="/artistic/">Recent works</a></h2>
+  <ul class="work-list">${works.slice(0, 5).map(workRow).join('\n')}</ul>
+  <p class="home-more"><a href="/artistic/">All works →</a> <a href="/production/">Production credits →</a></p>
+</section>
+<nav class="threads-strip" aria-label="Threads">${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('')}</nav>
+${STILL_SCRIPT}`;
+}
+
+// shows a work's still faintly behind the list while its row is hovered
+const STILL_SCRIPT = `<div class="still-peek" aria-hidden="true"></div>
 <script>
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const layers = [...document.querySelectorAll('.parallax')];
-  let ticking = false;
-  const update = () => {
-    const vh = innerHeight;
-    for (const el of layers) {
-      const r = el.parentElement.getBoundingClientRect();
-      const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 around viewport centre
-      el.style.transform = 'translate3d(0,' + (p * -12).toFixed(2) + '%,0)';
-    }
-    ticking = false;
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
+  const peek = document.querySelector('.still-peek');
+  if (!peek) return;
+  document.querySelectorAll('.work-row[data-still]').forEach((row) => {
+    row.addEventListener('mouseenter', () => { peek.style.backgroundImage = 'url(' + row.dataset.still + ')'; peek.classList.add('on'); });
+    row.addEventListener('mouseleave', () => peek.classList.remove('on'));
+  });
 })();
 </script>`;
-}
 
 // ---------- production ----------
 function production() {
@@ -201,7 +225,19 @@ ${P.method ? `<div class="method">${para(P.method)}</div>
 function artisticIndex() {
   const c = collective;
   return `<h1>${esc(A.title)}</h1>
-<ul class="work-grid">${works.map(workCard).join('\n')}</ul>
+<div class="filters" role="group" aria-label="Filter by format">
+  <button type="button" aria-pressed="true" data-f="">All</button>${formats.map((f) => `<button type="button" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
+</div>
+<ul class="work-list">${works.map(workRow).join('\n')}</ul>
+<script>
+(() => {
+  const buttons = document.querySelectorAll('.filters button');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.work-row').forEach((r) => { r.hidden = !!b.dataset.f && !r.dataset.formats.split('|').includes(b.dataset.f); });
+  }));
+})();
+</script>
 ${
   c
     ? `<section class="collective">
@@ -210,7 +246,8 @@ ${
 </section>`
     : ''
 }
-<p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>`;
+<p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>
+${STILL_SCRIPT}`;
 }
 
 // ---------- project page ----------
