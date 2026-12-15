@@ -104,6 +104,7 @@ function contactLinks() {
     c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
     c.vimeo && `<a href="${esc(c.vimeo)}" rel="me noopener">Vimeo</a>`,
     c.soundcloud && `<a href="${esc(c.soundcloud)}" rel="me noopener">SoundCloud</a>`,
+    c.instagram && `<a href="${esc(c.instagram)}" rel="me noopener">Instagram</a>`,
     c.bandcamp && `<a href="${esc(c.bandcamp)}" rel="me noopener">Bandcamp</a>`,
   ].filter(Boolean);
   return links.join(' · ');
