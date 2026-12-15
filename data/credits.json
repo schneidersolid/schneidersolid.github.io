@@ -445,7 +445,8 @@
       "featured": false,
       "visible": true,
       "format": "Interactive website & campaign",
-      "description": "Fifty success stories of artists, athletes, founders and chefs for the global Supercolor campaign."
+      "description": "Fifty success stories of artists, athletes, founders and chefs for the global Supercolor campaign.",
+      "noPage": true
     },
     {
       "title": "Irish Film Festival Moscow",
