@@ -17,19 +17,25 @@
         "Album & recording"
       ],
       "duration": "",
-      "description": "",
+      "description": "A multidisciplinary work made with the artist AnnieQ, in which the desert becomes stage, body and witness. Video projection, interactive media and sound design build a landscape where personal and historical time, inner and outer reality, fuse into a single visual language, asking how places hold memory and how bodies carry the weight of stories across generations. It grew from a development lab into an immersive video installation and live performance at the Shaham Gallery, Jerusalem, supported by a Jerusalem Municipality grant, and is now being released as a binaural album.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
       "techSpecs": "",
-      "collaborators": [],
+      "collaborators": [
+        "AnnieQ"
+      ],
       "creditedAs": "Alisa Lyudinshina",
-      "exhibitions": [],
-      "threads": [],
+      "exhibitions": [
+        "hagar-shaham-gallery"
+      ],
+      "threads": [
+        "field-recording-place"
+      ],
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "",
+      "role": "Producer, sound artist, drone videographer",
       "links": [],
       "formatLine": "Interactive performance, installation, album",
       "formatDetail": "Interactive performance, installation, album (binaural sound)"

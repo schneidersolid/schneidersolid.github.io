@@ -1,5 +1,14 @@
 [
   {
+    "id": "hagar-shaham-gallery",
+    "title": "Hagar, Who Carries Stones",
+    "year": 2026,
+    "venue": "Shaham Gallery",
+    "city": "Jerusalem",
+    "curator": "",
+    "link": ""
+  },
+  {
     "id": "green-through-and-through",
     "title": "Green Through and Through",
     "year": 2024,
@@ -29,9 +38,9 @@
   {
     "id": "back-to-basics",
     "title": "Back to Basics",
-    "year": null,
+    "year": 2019,
     "venue": "Atelier Shemi",
-    "city": "",
+    "city": "Kibbutz Cabri",
     "curator": "",
     "link": ""
   }
