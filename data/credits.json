@@ -133,8 +133,27 @@
       "threads": [],
       "featured": false,
       "visible": true,
-      "format": "Special media project",
-      "description": "A journey across Russia profiling the generation that has lived its whole life under Putin."
+      "format": "Special media project and campaign",
+      "description": "The Moscow Times has crossed Russia to profile Generation P — a generation that has lived a lifetime under Putin — to document their memories of the past, their impressions of the present and hopes for the future.",
+      "video": "https://www.youtube.com/watch?v=OSMI0PTyq-o",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://generationp.themoscowtimes.com/"
+        },
+        {
+          "label": "Watch trailer",
+          "url": "https://www.youtube.com/watch?v=y74HFwKkzos"
+        },
+        {
+          "label": "Watch Generation P",
+          "url": "https://www.youtube.com/watch?v=OSMI0PTyq-o"
+        }
+      ],
+      "credits": [
+        "Alisa Lyudinshina — producer",
+        "The Moscow Times"
+      ]
     },
     {
       "title": "INRUSSIA",
