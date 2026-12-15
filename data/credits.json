@@ -231,7 +231,7 @@
       "title": "Viber Presents: Beats & Vibes",
       "italic": false,
       "role": "Executive producer, creative producer",
-      "years": "2016",
+      "years": "2015–2016",
       "sortYear": 2016,
       "group": "TV & Broadcast",
       "platform": "MTV Russia",
@@ -244,7 +244,20 @@
       "featured": false,
       "visible": true,
       "format": "TV series & media campaign",
-      "description": "Original game show and multimedia platform for young rap artists, launching Viber's global Viber Presents campaign."
+      "description": "A hip-hop contest run on Viber: rappers sent 90-second videos to a Viber hotline, and 16 MCs were picked for a TV show on MTV Russia that ran for two months. The winner, chosen by public vote, got a music video in MTV Russia rotation with an online premiere on The Flow.",
+      "video": "https://www.youtube.com/watch?v=PEV8P0bvHQw",
+      "links": [
+        {
+          "label": "Article in The Flow",
+          "url": "https://the-flow.ru/beatsnvibes/beats-and-vibes"
+        }
+      ],
+      "credits": [
+        "Judges: Ligalize, Smoky Mo, L'One, Noize MC, Dzhigan, Alexey Dymarsky, Ruslan Munnibaev",
+        "Music producers: DJ Nik-One, DJ Tactics",
+        "Alisa Lyudinshina — executive producer, creative producer",
+        "MTV Russia"
+      ]
     },
     {
       "title": "Boiler Room × adidas Originals: Future Shift",
