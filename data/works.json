@@ -290,7 +290,12 @@
       "video": "https://youtu.be/PdSo_bFhosM",
       "role": "Director, camera, editor",
       "links": [],
-      "formatLine": "Audiovisual installation"
+      "formatLine": "Audiovisual installation",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Zali Gurevitch — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "teletourgia",
