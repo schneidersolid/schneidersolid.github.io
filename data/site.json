@@ -5,15 +5,14 @@
   "sections": {
     "production": {
       "title": "Production & Research",
-      "intro": "",
+      "intro": "Documentary, broadcast and archival research.",
       "method": "",
       "cv": "cv/production-research.pdf"
     },
     "artistic": {
       "title": "Artistic Practice",
-      "intro": "",
-      "cv": "cv/artistic-practice.pdf",
-      "homeLoop": ""
+      "intro": "Sound installation, audiovisual work and albums.",
+      "cv": "cv/artistic-practice.pdf"
     }
   },
   "about": {
@@ -30,5 +29,11 @@
     "vimeo": "",
     "soundcloud": "https://soundcloud.com/alisa-schneider",
     "bandcamp": ""
+  },
+  "names": {
+    "production": "Alisa Schneider",
+    "productionAlt": "Lyudinshina",
+    "artistic": "Alisa Lyudinshina",
+    "music": "schneider solid"
   }
 }

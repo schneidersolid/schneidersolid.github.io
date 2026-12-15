@@ -22,6 +22,16 @@ const A = site.sections.artistic;
 const esc = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const join_ = (parts, sep = ' · ') => parts.filter(Boolean).join(sep);
+const IMG_EXT = ['jpg', 'jpeg', 'png', 'webp'];
+// Finds an image dropped into static/images/<dir>/<name>.<ext>; returns its site path or ''.
+const findImage = (dir, name) => {
+  for (const ext of IMG_EXT) {
+    const rel = `images/${dir}/${name}.${ext}`;
+    if (existsSync(join('static', rel))) return rel;
+  }
+  return '';
+};
+allWorks.forEach((w) => { w.still = w.still || findImage('works', w.slug); });
 const cvExists = (path) => path && existsSync(join('static', path));
 const cvLink = (path, label) => (cvExists(path) ? `<a class="cv-link" href="/${esc(path)}">${esc(label)}</a>` : '');
 const para = (text, fallback) =>
@@ -74,13 +84,24 @@ function contactLinks() {
   return links.join(' · ');
 }
 
-function page({ title, body, path, description = site.description }) {
+const N = site.names;
+const VOICE = { production: 'v-prod', artistic: 'v-art', music: 'v-music' };
+const signature = (voice) => {
+  if (voice === 'production')
+    return `<span class="v-prod">${esc(N.production)}<span class="sig-alt"> / ${esc(N.productionAlt)}</span></span>`;
+  if (voice === 'artistic') return `<span class="v-art">${esc(N.artistic)}</span>`;
+  if (voice === 'music') return `<span class="v-music">${esc(N.music)}</span>`;
+  return '';
+};
+
+function page({ title, body, path, description = site.description, voice = '', home = false }) {
   const nav = [
-    ['/production/', P.title],
-    ['/artistic/', A.title],
-    ['/about/', 'About & Contact'],
+    ['/production/', P.title, 'v-prod'],
+    ['/artistic/', A.title, 'v-art'],
+    ['/about/', 'About & Contact', ''],
   ]
-    .map(([href, label]) => `<a href="${href}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
+    .filter(([href]) => !home || href === '/about/')
+    .map(([href, label, cls]) => `<a href="${href}" class="${cls}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
     .join('\n      ');
   return `<!DOCTYPE html>
 <html lang="en">
@@ -91,9 +112,9 @@ function page({ title, body, path, description = site.description }) {
   <meta name="description" content="${esc(description)}">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="${home ? 'is-home' : ''} ${voice ? `voice-${voice}` : ''}">
   <header class="site-header">
-    <a class="site-title" href="/">${esc(site.name)}</a>
+    <a class="site-title" href="/" aria-label="Home">${home ? '' : signature(voice) || '<span class="home-mark">←</span>'}</a>
     <nav>
       ${nav}
     </nav>
@@ -102,7 +123,7 @@ function page({ title, body, path, description = site.description }) {
 ${body}
   </main>
   <footer class="site-footer">
-    <p>${contactLinks() || esc(site.name)}</p>
+    <p>${contactLinks()}</p>
   </footer>
 </body>
 </html>
@@ -116,34 +137,46 @@ function write(path, html) {
 }
 
 // ---------- home ----------
+function creditRoll() {
+  const titles = credits.slice().sort((a, b) => b.sortYear - a.sortYear).map((c) => esc(c.title));
+  return `<div class="credit-roll" aria-hidden="true">${titles.map((t) => `<span>${t}</span>`).join('')}</div>`;
+}
+
+function door(key, S, href, voiceCls, fallback) {
+  const img = findImage('home', key);
+  const media = img ? `<img src="/${esc(img)}" alt="" decoding="async">` : fallback;
+  return `<a class="door door-${key}" href="${href}">
+    <div class="door-media"><div class="parallax">${media}</div></div>
+    <h2 class="door-title ${voiceCls}">${esc(S.title)}</h2>
+    <p class="door-line">${esc(S.intro)}</p>
+  </a>`;
+}
+
 function home() {
-  const fc = credits.filter((c) => c.featured).sort((a, b) => b.sortYear - a.sortYear).slice(0, 3);
-  const fw = works.filter((w) => w.featured).slice(0, 3);
-  const loop = A.homeLoop
-    ? `<video class="home-loop" src="/${esc(A.homeLoop)}" autoplay muted loop playsinline aria-hidden="true"></video>`
-    : '';
-  return `<section class="intro">
-  <h1>${esc(site.name)}</h1>
-  <p class="line">${esc(site.line)}</p>
-</section>
-<div class="split">
-  <section class="half half-production">
-    <h2><a href="/production/">${esc(P.title)}</a></h2>
-    ${para(P.intro, 'One sentence on what lives here.')}
-    <ul class="credit-list">${fc.map((c) => creditItem(c, { tags: false })).join('\n')}</ul>
-    <p class="half-links"><a href="/production/">All credits</a>${cvExists(P.cv) ? ` · ${cvLink(P.cv, 'CV')}` : ''}</p>
-  </section>
-  <section class="half half-artistic">
-    ${loop}
-    <h2><a href="/artistic/">${esc(A.title)}</a></h2>
-    ${para(A.intro, 'One sentence on what lives here.')}
-    <ul class="work-grid work-grid-home">${fw.map(workCard).join('\n')}</ul>
-    <p class="half-links"><a href="/artistic/">All works</a>${cvExists(A.cv) ? ` · ${cvLink(A.cv, 'CV')}` : ''}</p>
-  </section>
+  return `<h1 class="visually-hidden">${esc(P.title)} and ${esc(A.title)}</h1>
+<div class="doors">
+  ${door('production', P, '/production/', 'v-prod', creditRoll())}
+  ${door('artistic', A, '/artistic/', 'v-art', '<div class="media-empty"></div>')}
 </div>
-<nav class="threads-strip" aria-label="Threads">
-  ${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('\n  ')}
-</nav>`;
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layers = [...document.querySelectorAll('.parallax')];
+  let ticking = false;
+  const update = () => {
+    const vh = innerHeight;
+    for (const el of layers) {
+      const r = el.parentElement.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 around viewport centre
+      el.style.transform = 'translate3d(0,' + (p * -12).toFixed(2) + '%,0)';
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>`;
 }
 
 // ---------- production ----------
@@ -317,7 +350,12 @@ ${para(t.description)}
 function about() {
   const a = site.about;
   const shown = exhibitions.slice().sort((x, y) => (y.year || 0) - (x.year || 0));
-  return `<h1>About</h1>
+  return `<h1 class="visually-hidden">About</h1>
+<div class="lockup" aria-label="${esc(N.artistic)}, also ${esc(N.production)} and ${esc(N.music)}">
+  <span class="l-a1 v-art">Alisa</span><span class="l-b1 v-art">Lyudinshina</span><span class="l-tag l-t1">artistic practice</span>
+  <span class="l-a2 v-prod">Alisa</span><span class="l-b2 v-prod">Schneider</span><span class="l-tag l-t2">production</span>
+  <span class="l-b3 v-music">schneider</span><span class="l-c3 v-music">solid</span><span class="l-tag l-t3">music</span>
+</div>
 <div class="bio">
   ${para(a.opening, 'Opening sentence naming both practices as one.')}
   ${para(a.production, 'Production paragraph, 60–80 words.')}
@@ -352,11 +390,12 @@ ${
 rmSync(OUT, { recursive: true, force: true });
 cpSync('static', OUT, { recursive: true });
 
-write('/', page({ title: '', path: '/', body: home() }));
-write('/production/', page({ title: P.title, path: '/production/', body: production() }));
-write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex() }));
-works.forEach((w, i) => write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i) })));
-if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective) }));
+write('/', page({ title: '', path: '/', body: home(), home: true }));
+write('/production/', page({ title: P.title, path: '/production/', body: production(), voice: 'production' }));
+write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), voice: 'artistic' }));
+works.forEach((w, i) =>
+  write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic' })));
+if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
 threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: '/threads/', body: threadPage(t) })));
 write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
 write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
