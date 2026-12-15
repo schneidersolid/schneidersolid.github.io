@@ -416,7 +416,9 @@ function collectivePage(c) {
   </header>
   ${c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : ''}
   <div class="description">${para(c.description, 'Description of the group to come.')}</div>
-  ${c.role ? `<p class="work-meta">${esc(c.role)}</p>` : ''}
+  ${c.credits && c.credits.length
+    ? `<section><h2>Credits</h2><ul>${c.credits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
+    : c.role ? `<section><h2>Credits</h2><ul><li>${esc(N.artistic)} — ${esc(c.role.toLowerCase())}</li></ul></section>` : ''}
   ${linkList(c.links)}
   <section>
     <h2>Productions</h2>
