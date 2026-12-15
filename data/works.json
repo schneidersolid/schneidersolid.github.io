@@ -67,12 +67,12 @@
       "formats": [
         "Audiovisual"
       ],
-      "duration": "4:35",
-      "description": "A video documenting a collaboration with Roni Hajaj during his residency at MeetFactory, Prague, and shown at the residency exhibition: an aerial survey of an industrial railroad junkyard on the outskirts of the city, set to field recordings. The drone traces the geometry of rails and abandoned infrastructure from above, its movement lending the industrial landscape an abstract, almost choreographic quality. The soundtrack layers field recordings made with a geophone, a device that registers vibrations from within objects rather than their surface, drawing out the hidden tonalities of metal, gravel and rail. The objects become instruments; the place becomes a score.",
+      "duration": "4:21 min",
+      "description": "Six railway tracks and two tram lines converge and split beside MeetFactory in Prague's Smíchov district. From above, the drone follows this junction of lines, schedules and movement. Below, the railroad junkyard holds objects taken by rust and long out of use.\n\nThe sound comes from inside those objects. A geophone, a contact microphone that hears through matter rather than air, picks up the low vibrations moving through the metal as trains pass, traffic crosses the bridge, and construction reshapes the neighborhood around it. Discarded things become listeners and instruments, carrying the rhythm of the place through their own bodies.\n\nPassing sets the distant, ordered view of the tracks against the close, physical hum of what has been left beside them. Trains pass, time passes, and the useful life of things passes. The material stays, still answering to its surroundings.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
-      "techSpecs": "Video, drone footage, geophone recordings, 4:35",
+      "techSpecs": "Drone photography, geophone recordings",
       "collaborators": [
         "Roni Hajaj"
       ],
@@ -86,14 +86,15 @@
       ],
       "featured": false,
       "visible": true,
-      "video": "",
+      "video": "https://vimeo.com/1255613185",
       "role": "Co-creator",
       "links": [],
       "formatLine": "Audiovisual",
       "credits": [
         "Alisa Lyudinshina — co-creator",
         "Roni Hajaj — co-creator"
-      ]
+      ],
+      "formatDetail": "Video, stereo sound"
     },
     {
       "slug": "the-earth-bubbles-like-water",
