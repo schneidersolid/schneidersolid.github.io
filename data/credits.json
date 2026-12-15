@@ -24,7 +24,8 @@
         "archive-memory"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "page": "the-corridors-of-power"
     },
     {
       "title": "i24NEWS, archive and media",
@@ -32,7 +33,7 @@
       "role": "Archive and media manager",
       "years": "2024–2025",
       "sortYear": 2025,
-      "group": "Archive & Media",
+      "group": "TV & Broadcast",
       "platform": "i24NEWS",
       "director": "",
       "keyFact": "Built the metadata and tagging policy from scratch",
@@ -58,7 +59,40 @@
         "archive-memory"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "format": "Documentary feature, 135 min",
+      "description": "The Corridors of Power is a riveting examination of how American leaders have responded to reports of genocide, war crimes and mass atrocities after the fall of the Soviet Union, when America stood as the only global superpower. By combining in-depth interviews with rare archival footage and state-of-the-art CGI animations, Moreh gives viewers the unique opportunity to peek behind the scenes and behind the headlines to better understand not the “what,” but the “why.” Featuring interviews with esteemed luminaries of US politics, the film reveals how our past mistakes can dictate our future.",
+      "pageYears": "2022–2024",
+      "pageFormat": "Documentary feature (135 min) and series",
+      "creditBlocks": [
+        {
+          "heading": "The Corridors of Power, feature film (2022)",
+          "lines": [
+            "Directed by Dror Moreh",
+            "Interviewees include Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
+            "Producers: Vanessa Ciszewski, Estelle Fialon, Sol Goodman, Dror Moreh",
+            "Line producers: Jennie Amias, Alisa Lyudinshina",
+            "Archive producer: Eitan Amrami",
+            "Director of photography: Kobi Zaig-Mendez",
+            "Editors: Oron Adar, Stephan Krumbiegel",
+            "Head of archival research: Morgane Barrier, Monika Preischl, Alisa Lyudinshina",
+            "Released by ARTE / SWR and other European distributors"
+          ]
+        },
+        {
+          "heading": "Corridors of Power: Should America Police the World?, series (2024)",
+          "lines": [
+            "Directed by Dror Moreh",
+            "Producers: Dror Moreh, Sol Goodman",
+            "Starring Meryl Streep",
+            "Interviewees include Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
+            "Director of photography: Kobi Zaig-Mendez",
+            "Editors: Assaf Lapid, Tali Helter Shenkar",
+            "Alisa Lyudinshina — line producer, head of archival research",
+            "BBC Storyville"
+          ]
+        }
+      ]
     },
     {
       "title": "The Human Factor",
@@ -75,7 +109,17 @@
         "archive-memory"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Documentary feature",
+      "description": "The epic behind-the-scenes story of the United States' 30-year effort to secure peace in the Middle East. Recounted from the unique perspective of the American mediators on the frontlines.",
+      "credits": [
+        "Directed by Dror Moreh",
+        "Producers: Teddy Leifer, Dror Moreh",
+        "Director of photography: Kobi Zaig-Mendez",
+        "Editor: Oron Adar",
+        "Alisa Lyudinshina — production manager",
+        "Released by Sony Pictures Classics"
+      ]
     },
     {
       "title": "Mothers & Daughters: Women in Russia Tell Their Stories",
@@ -107,22 +151,46 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Special media project and campaign",
+      "description": "The Moscow Times has crossed Russia to profile Generation P — a generation that has lived a lifetime under Putin — to document their memories of the past, their impressions of the present and hopes for the future.",
+      "video": "https://www.youtube.com/watch?v=OSMI0PTyq-o",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://generationp.themoscowtimes.com/"
+        },
+        {
+          "label": "Watch trailer",
+          "url": "https://www.youtube.com/watch?v=y74HFwKkzos"
+        },
+        {
+          "label": "Watch Generation P",
+          "url": "https://www.youtube.com/watch?v=OSMI0PTyq-o"
+        }
+      ],
+      "credits": [
+        "Alisa Lyudinshina — producer",
+        "The Moscow Times"
+      ]
     },
     {
-      "title": "INRUSSIA × Gosha Rubchinskiy",
+      "title": "INRUSSIA",
       "italic": false,
-      "role": "Outreach and distribution manager",
+      "role": "Producer, outreach and distribution manager",
       "years": "2017–2018",
       "sortYear": 2018,
       "group": "Campaigns & Branded Content",
       "platform": "INRUSSIA",
       "director": "",
-      "keyFact": "Photobooks and documentaries, with Comme des Garçons and Dover Street Market",
+      "keyFact": "",
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Photobooks & documentaries",
+      "description": "",
+      "noPage": true
     },
     {
       "title": "True Music: Nikita Zabelin",
@@ -130,39 +198,79 @@
       "role": "Production manager",
       "years": "2017",
       "sortYear": 2017,
-      "group": "TV & Broadcast",
+      "group": "Documentary & Film",
       "platform": "Boiler Room & Ballantine's",
       "director": "Sonny Walters",
       "keyFact": "",
-      "link": "",
+      "link": "https://www.youtube.com/watch?v=BOSfGkzHMRA",
       "threads": [
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Documentary series",
+      "description": "A profile of Techno Makes Sense founder Nikita Zabelin, ARMA17 and his work with Maya Jane Coles. It was part of Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, which includes a Moscow episode.",
+      "creditBlocks": [
+        {
+          "heading": "True Music: Nikita Zabelin, behind the scenes",
+          "lines": [
+            "Series producer: Diogo Lopes",
+            "Director: Sonny Walters",
+            "Editor: Nathan Greenwood"
+          ]
+        },
+        {
+          "heading": "Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, Moscow",
+          "lines": [
+            "Director: Ramone Anderson",
+            "Producer: Diogo Lopes",
+            "Production manager: Alisa Lyudinshina",
+            "Director of photography: Nathan Greenwood",
+            "Sound recordist: Ivan Merkulov",
+            "Editor: Nathan Greenwood",
+            "Sound mix: Juraj Rutsek"
+          ]
+        }
+      ]
     },
     {
       "title": "Bonfires and Stars",
       "italic": true,
-      "role": "Line producer",
+      "role": "Producer",
       "years": "2016",
       "sortYear": 2016,
       "group": "Documentary & Film",
       "platform": "",
       "director": "Sasha Voronov",
-      "keyFact": "Traditional Circassian music set against electronic soundscapes in the North Caucasus; world premiere, Visions du Réel 2016",
-      "link": "",
+      "keyFact": "World premiere, Visions du Réel 2016",
+      "link": "https://vimeo.com/155573326",
       "threads": [
         "field-recording-place"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "format": "Documentary, 56 min",
+      "description": "Moscow-based electronic musician Moa Pillar and the founder of the Ored Recordings label Bulat Khalilov go on a journey to the beautiful Kabardino-Balkaria and Adygeya.\n\nEach of them pursues personal goals, plunging into the world of the traditional Circassian music. Fedor is looking for a collaboration with local musicians, while Bulat increasingly questions the appropriateness of such an experiment.",
+      "credits": [
+        "Directed by Sasha Voronov",
+        "Starring Bulat Khalilov, Fedor Pereverzev",
+        "Producer: Alisa Lyudinshina",
+        "Executive producer: Pavel Karykhalin",
+        "Director of photography: Ruslan Fedotov"
+      ],
+      "linkLabel": "Trailer",
+      "links": [
+        {
+          "label": "Feature in The Quietus",
+          "url": "https://thequietus.com/interviews/moa-pillar-interview/"
+        }
+      ]
     },
     {
       "title": "Viber Presents: Beats & Vibes",
       "italic": false,
       "role": "Executive producer, creative producer",
-      "years": "2016",
+      "years": "2015–2016",
       "sortYear": 2016,
       "group": "TV & Broadcast",
       "platform": "MTV Russia",
@@ -173,24 +281,100 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "TV series & media campaign",
+      "description": "A hip-hop contest run on Viber: rappers sent 90-second videos to a Viber hotline, and 16 MCs were picked for a TV show on MTV Russia that ran for two months. The winner, chosen by public vote, got a music video in MTV Russia rotation with an online premiere on The Flow.",
+      "video": "https://www.youtube.com/watch?v=PEV8P0bvHQw",
+      "links": [
+        {
+          "label": "Article in The Flow",
+          "url": "https://the-flow.ru/beatsnvibes/beats-and-vibes"
+        }
+      ],
+      "credits": [
+        "Judges: Ligalize, Smoky Mo, L'One, Noize MC, Dzhigan, Alexey Dymarsky, Ruslan Munnibaev",
+        "Music producers: DJ Nik-One, DJ Tactics",
+        "Alisa Lyudinshina — executive producer, creative producer",
+        "MTV Russia"
+      ]
     },
     {
       "title": "Boiler Room × adidas Originals: Future Shift",
       "italic": false,
-      "role": "Broadcast producer, creative producer",
+      "role": "Broadcast producer, creative producer, account manager",
       "years": "2016",
       "sortYear": 2016,
       "group": "TV & Broadcast",
       "platform": "Boiler Room",
       "director": "",
-      "keyFact": "Live event and broadcast, 500,000 viewers online; three-part web documentary series",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Online broadcast, archive & documentary series",
+      "description": "Boiler Room is a global online music broadcasting platform. The concept of Future Shift event and broadcast was emerging post-internet scene in Russia featuring three main underground music communities - YungRussia, Hyperboloid Records and より多くの愛. A party for 1500 guests was held at a secret location with Clams Casino as headliner and a live stream of the event. Various art installations were spread out through the venue. The live broadcast has drawn audience of 500 000 active users, and is now available to watch as an archive.\n\nAs a part of the Future Shift campaign a digital platform was launched, featuring a series of web-documentaries. Each one tells a story of the artist communities who performed at the main Boiler Room event, explaining the phenomena of extreme popularity across the country of the groups of really young musicians enabled by the internet.",
+      "episodes": [
+        {
+          "title": "Part 1: YungRussia",
+          "video": "https://www.youtube.com/watch?v=ANlS9IdRVb0",
+          "text": "In the first of our Future Shift documentary series we speak to the artists who make up one of Russia's most vital collectives - YungRussia."
+        },
+        {
+          "title": "Part 2: Hyperboloid",
+          "video": "https://www.youtube.com/watch?v=2GMNXrnaGM0",
+          "text": "In the second part of our Future Shift film series we speak to the faces behind Moscow’s famous Hyperboloid Records. In this episode we hear from the likes of Pixelord, Dmitry Garin, Sergey Saburov and Summer of Haze about how the internet has affected their rise to the forefront of Russia’s underground electronic scene."
+        },
+        {
+          "title": "Part 3: より多くの愛",
+          "video": "https://www.youtube.com/watch?v=4Q7v2UBerGs",
+          "text": "In the third part of our Future Shift film series with Adidas Originals, we meet the faces behind Moscow-based experimental electronic community よ り 多 く の 愛, which became famous for their parties W17chøu7 (Witchout) and Skotoboynia (Slaughterhouse).\n\nThey’ve gathered a huge following for their famous raves in Moscow's industrial zones, with 100% of the music created by their own union of artists. Thanks to the bright style and unbanal concept, the community has gained wide recognition in Russia and beyond. Today, they have expanded the limits of their parties and become a distinctive scene in their own right."
+        }
+      ],
+      "links": [
+        {
+          "label": "Watch Clams Casino",
+          "url": "https://www.youtube.com/watch?v=CSE-DvTduko"
+        },
+        {
+          "label": "Watch Koloah",
+          "url": "https://www.dailymotion.com/video/ktNhVOjrlCPGGej9ih0"
+        },
+        {
+          "label": "Watch Summer of Haze",
+          "url": "https://www.dailymotion.com/video/k2RrZl2S9I1UiBj9ilJ"
+        },
+        {
+          "label": "Watch HKG Knights",
+          "url": "https://www.dailymotion.com/video/k6ergjzmfQF9Oej9hRG"
+        },
+        {
+          "label": "Watch King Plague",
+          "url": "https://www.dailymotion.com/video/k2fg0FA0iXagPgj9i90"
+        },
+        {
+          "label": "Watch YungRussia collective",
+          "url": "https://www.dailymotion.com/video/k4KDFkojn0upTsjdcO2"
+        }
+      ],
+      "creditBlocks": [
+        {
+          "heading": "Live event & online broadcast",
+          "lines": [
+            "Directed by Zoya Bassi",
+            "Alisa Lyudinshina — broadcast producer"
+          ]
+        },
+        {
+          "heading": "Documentary series",
+          "lines": [
+            "Directed by Timothy George Kelly",
+            "Alisa Lyudinshina — creative producer, account manager"
+          ]
+        }
+      ]
     },
     {
       "title": "adidas Originals — Fanatic London",
@@ -205,7 +389,8 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "noPage": true
     },
     {
       "title": "Understanding Circassian Folklore",
@@ -216,13 +401,30 @@
       "group": "Editorial",
       "platform": "",
       "director": "",
-      "keyFact": "Two video essays",
+      "keyFact": "",
       "link": "",
       "threads": [
         "field-recording-place"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Video editorial",
+      "description": "An editorial about the ethnographic label Ored Recordings. Producer Bulat Khalilov on his label Ored Recordings and rediscovering the traditional music of the Caucasus.",
+      "episodes": [
+        {
+          "title": "“Song of the Battle of Kurkuzhin” (Кулкужын зауэ)",
+          "video": "https://www.youtube.com/watch?v=zFXpeevcthk",
+          "text": "“Song of the Battle of Kurkuzhin,” performed by Muhammad Batit, Zaur Kushkhov, and Arsen Zhilyayev; with appearances from Tembolat Kerefov, Betal Bekanov, Murat Shurdum, Bulat Khalilov, and Fedor Pereverzev."
+        },
+        {
+          "title": "“Song of the dog and the boar” (Хьэжъымрэ къожъымрэ)",
+          "video": "https://www.youtube.com/watch?v=P7JMubgOO1U",
+          "text": "“Song of the dog and the boar,” performed by Zaur Nagoev, Kazbek Nagarokov, Zaur Yusupov, and Ruslan Teshev. The \"Zhyyu\" ensemble performs a humorous Adyghe song about the rivalry between a hunting hound and a mother boar."
+        }
+      ],
+      "credits": [
+        "Alisa Lyudinshina — producer, photographer"
+      ]
     },
     {
       "title": "Geometry of Now × syg.ma; Hosting the Inhuman × syg.ma",
@@ -233,13 +435,29 @@
       "group": "Editorial",
       "platform": "syg.ma",
       "director": "",
-      "keyFact": "Geometry of Now curated by Mark Fell for V-A-C Foundation",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Special media project",
+      "description": "Geometry of Now: a media project for a week-long sound festival curated by Mark Fell for V-A-C Foundation, with artist interviews, essays and a mix series.\n\nHosting the Inhuman is a multidisciplinary art project that investigates the relationship between material objects, non-human forms of life and the environment including an exhibition, film screenings, a series of talks, and an extensive program of live performances. syg.ma has produced a special media project that introduced artists, researchers, philosophers and musicians sharing insights into their practice.",
+      "links": [
+        {
+          "label": "Geometry of Now on syg.ma",
+          "url": "https://syg.ma/tags/%20geometry%20of%20now"
+        },
+        {
+          "label": "Hosting the Inhuman on syg.ma",
+          "url": "https://syg.ma/hosting-the-inhuman"
+        }
+      ],
+      "credits": [
+        "Alisa Lyudinshina — editor, producer",
+        "syg.ma"
+      ]
     },
     {
       "title": "Beat Film Festival",
@@ -256,7 +474,10 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Documentary film festival",
+      "description": "One of Russia's largest documentary festivals on music and culture: 20,000 attendees in Moscow and 10,000 in the regions.",
+      "noPage": true
     },
     {
       "title": "Renessence",
@@ -273,7 +494,20 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Music video",
+      "description": "A music video for Art Crime’s track Renessence, set in a quarry outside Moscow, documenting the journey to the dark essence of an intimate relationship. Premiered in The Calvert Journal.",
+      "links": [
+        {
+          "label": "Premiere in The Calvert Journal (New East Archive)",
+          "url": "https://www.new-east-archive.org/video/show/5310/art-crime-renessense"
+        }
+      ],
+      "credits": [
+        "Directed by Masha Kharitonova",
+        "Alisa Lyudinshina — producer",
+        "Music: Art Crime"
+      ]
     },
     {
       "title": "adidas Originals — 50 Stories / Superstar; Service Plan campaign",
@@ -288,13 +522,16 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Interactive website & campaign",
+      "description": "Fifty success stories of artists, athletes, founders and chefs for the global Supercolor campaign.",
+      "noPage": true
     },
     {
       "title": "Irish Film Festival Moscow",
       "italic": false,
       "role": "Programmer, producer",
-      "years": "~2014–2015",
+      "years": "2014–2015",
       "sortYear": 2015,
       "group": "Festivals",
       "platform": "",
@@ -303,7 +540,10 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Film festival",
+      "description": "Award-winning Irish features and comedy, part of Russia's largest Irish arts festival (15,000+ visitors).",
+      "noPage": true
     }
   ]
 }

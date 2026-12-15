@@ -38,10 +38,20 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Sound artist, producer, drone videographer",
+      "role": "Sound artist & producer",
       "links": [],
       "formatLine": "Video installation, performance, album",
-      "formatDetail": "Four-screen video installation, live performance, album (binaural sound)"
+      "formatDetail": "Four-screen video installation, live performance, album (binaural sound)",
+      "credits": [
+        "Author & director of the project: AnnieQ",
+        "Alisa Lyudinshina — sound artist & producer",
+        "Hagar Shachal — choreographer and performer",
+        "Stanislav Glazov — media artist",
+        "Evgeni Gusyatinskiy — public program curator",
+        "Yan Yasinsky — DOP",
+        "Eli Elagin — additional camera",
+        "Daphna Elbee — costume designer"
+      ]
     },
     {
       "slug": "passing",
@@ -52,7 +62,7 @@
         "Audiovisual"
       ],
       "duration": "4:35",
-      "description": "An aerial survey of an industrial railroad junkyard on the outskirts of Prague, shot during Roni Hajaj's residency at MeetFactory. The drone traces the geometry of rails and abandoned infrastructure from above, its movement lending the industrial landscape an abstract, almost choreographic quality. The soundtrack layers field recordings made with a geophone, a device that registers vibrations from within objects rather than their surface, drawing out the hidden tonalities of metal, gravel and rail. The objects become instruments; the place becomes a score.",
+      "description": "A video documenting a collaboration with Roni Hajaj during his residency at MeetFactory, Prague, and shown at the residency exhibition: an aerial survey of an industrial railroad junkyard on the outskirts of the city, set to field recordings. The drone traces the geometry of rails and abandoned infrastructure from above, its movement lending the industrial landscape an abstract, almost choreographic quality. The soundtrack layers field recordings made with a geophone, a device that registers vibrations from within objects rather than their surface, drawing out the hidden tonalities of metal, gravel and rail. The objects become instruments; the place becomes a score.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -73,7 +83,11 @@
       "video": "",
       "role": "Co-creator",
       "links": [],
-      "formatLine": "Audiovisual"
+      "formatLine": "Audiovisual",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "the-earth-bubbles-like-water",
@@ -104,7 +118,11 @@
       "video": "",
       "role": "Co-creator",
       "links": [],
-      "formatLine": "8-channel sound installation"
+      "formatLine": "8-channel sound installation",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "sepe",
@@ -129,9 +147,12 @@
       "featured": true,
       "visible": true,
       "video": "https://vimeo.com/971872162",
-      "role": "Director, composer, editor",
+      "role": "Director, composer, editor, mastering",
       "links": [],
-      "formatLine": "Audiovisual"
+      "formatLine": "Audiovisual",
+      "credits": [
+        "Alisa Lyudinshina — director, composer, editor, mastering"
+      ]
     },
     {
       "slug": "dos-lebn-lakht-fun-undz",
@@ -156,9 +177,12 @@
       "featured": true,
       "visible": true,
       "video": "https://vimeo.com/1012140760",
-      "role": "Director",
+      "role": "Director, composer, editor, mastering",
       "links": [],
-      "formatLine": "Audiovisual"
+      "formatLine": "Audiovisual",
+      "credits": [
+        "Alisa Lyudinshina — director, composer, editor, mastering"
+      ]
     },
     {
       "slug": "garden-works",
@@ -191,7 +215,12 @@
       "video": "",
       "role": "Co-creator",
       "links": [],
-      "formatLine": "Performance, soundscape, album"
+      "formatLine": "Performance, soundscape, album",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator",
+        "Relli de Vries — co-creator"
+      ]
     },
     {
       "slug": "from-this-place",
@@ -228,7 +257,11 @@
           "url": "https://ronihajaj.bandcamp.com/album/from-this-place"
         }
       ],
-      "formatLine": "Installation, soundscape, album"
+      "formatLine": "Installation, soundscape, album",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "pshat",
@@ -244,7 +277,9 @@
       "still": "",
       "gallery": [],
       "techSpecs": "",
-      "collaborators": [],
+      "collaborators": [
+        "Featuring: Zali Gurevitch, Roni Hajaj"
+      ],
       "creditedAs": "Alisa Lyudinshina",
       "exhibitions": [
         "back-to-basics"
@@ -253,9 +288,14 @@
       "featured": false,
       "visible": true,
       "video": "https://youtu.be/PdSo_bFhosM",
-      "role": "Director",
+      "role": "Director, camera, editor",
       "links": [],
-      "formatLine": "Audiovisual installation"
+      "formatLine": "Audiovisual installation",
+      "credits": [
+        "Alisa Lyudinshina — co-creator",
+        "Zali Gurevitch — co-creator",
+        "Roni Hajaj — co-creator"
+      ]
     },
     {
       "slug": "teletourgia",
@@ -284,7 +324,23 @@
       "video": "https://youtu.be/hSlN19iO24M",
       "role": "Producer, vocals",
       "links": [],
-      "formatLine": "Short film"
+      "formatLine": "Short film",
+      "credits": [
+        "Directed by Masha Kharitonova",
+        "Produced by Alisa Lyudinshina",
+        "Music score: KP Transmission, Dritter Verkehrsring",
+        "Vocals: Alisa Lyudinshina",
+        "Performers: Alina Guzhva, Lidia Kopina, Dmitry Krawtschenko, Nikita Oganyan, Nazar Rakhmanov, Margarita Rebetskaya, Stanislav Rumiantsev, Anastasia Shcherbakova, Katya Shornikova, Anastasia Tolchneva, Albina Vakhitova, Elizaveta Vladimirova",
+        "DOP: Evgeny Rodin",
+        "2nd camera: Nikolay Zheludovich",
+        "Assistant producers: Yana Krylova, Alisa Tarelicheva",
+        "Costume: Dasha Shestakova",
+        "Colourist: Gregory Zlotnikov",
+        "Sound supervisor: Ivan Merkulov",
+        "Mastering engineer: Sergey Luginin",
+        "Sound contribution: Stanislav Andreev",
+        "Designed by Art Crime"
+      ]
     }
   ],
   "collective": {

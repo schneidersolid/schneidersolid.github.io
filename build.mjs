@@ -13,6 +13,13 @@ const { formats, works: allWorks, collective } = read('works.json');
 const exhibitions = read('exhibitions.json');
 
 const credits = allCredits.filter((c) => c.visible);
+// each production work gets its own page at /production/<slug>/
+const slugify = (t) =>
+  String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+// a credit with `page` shares another credit's page (e.g. a film and its series): own CV line, one page
+// `noPage`: listed in the production CV as plain text, without its own page
+credits.forEach((c) => { c.slug = c.noPage ? '' : c.page || c.slug || slugify(c.title); });
 const works = allWorks.filter((w) => w.visible).sort((a, b) => b.sortYear - a.sortYear);
 const threadBySlug = Object.fromEntries(threads.map((t) => [t.slug, t]));
 const exhibitionById = Object.fromEntries(exhibitions.map((e) => [e.id, e]));
@@ -42,7 +49,7 @@ const para = (text, fallback) =>
 
 const creditTitle = (c) => {
   const t = c.italic ? `<em>${esc(c.title)}</em>` : esc(c.title);
-  return c.link ? `<a href="${esc(c.link)}" rel="noopener">${t}</a>` : t;
+  return c.slug ? `<a href="/production/${c.slug}/">${t}</a>` : t;
 };
 const threadTags = (slugs) =>
   slugs.length
@@ -106,7 +113,7 @@ const N = site.names;
 const VOICE = { production: 'v-prod', artistic: 'v-art', music: 'v-music' };
 const signature = (voice) => {
   if (voice === 'production')
-    return `<span class="v-prod">${esc(N.production)}<span class="sig-alt"> / ${esc(N.productionAlt)}</span></span>`;
+    return `<span class="v-prod">${esc(N.artistic)}</span>`; // Alisa Lyudinshina for production too; Schneider is for music only
   if (voice === 'artistic') return `<span class="v-art">${esc(N.artistic)}</span>`;
   if (voice === 'music') return `<span class="v-music">${esc(N.music)}</span>`;
   return '';
@@ -296,10 +303,8 @@ ${STILL_SCRIPT}`;
 
 // ---------- project page ----------
 function related(item, kind) {
-  const pool = [
-    ...works.filter((w) => !(kind === 'work' && w.slug === item.slug)).map((w) => ({ kind: 'work', w })),
-    ...credits.map((c) => ({ kind: 'credit', c })),
-  ];
+  // artwork pages relate only to other artworks, never to production credits
+  const pool = works.filter((w) => !(kind === 'work' && w.slug === item.slug)).map((w) => ({ kind: 'work', w }));
   const hits = pool.filter((p) => (p.w || p.c).threads.some((t) => item.threads.includes(t)));
   // prefer the other section first, then cap at three
   hits.sort((a, b) => (a.kind === kind) - (b.kind === kind));
@@ -307,7 +312,7 @@ function related(item, kind) {
 }
 const relatedItem = (r) =>
   r.kind === 'work'
-    ? `<li><a href="/artistic/${r.w.slug}/"><em>${esc(r.w.title)}</em></a> <span class="section-mark">${esc(A.title)}</span></li>`
+    ? `<li><a href="/artistic/${r.w.slug}/"><em>${esc(r.w.title)}</em></a>, ${esc(r.w.year)}</li>`
     : `<li>${creditTitle(r.c)} <span class="section-mark">${esc(P.title)}</span></li>`;
 
 function embed(w) {
@@ -338,7 +343,9 @@ function workPage(w, i) {
   <div class="description">${para(w.description, 'Description to come.')}</div>
   ${linkList(w.links)}
   ${
-    w.role || w.collaborators.length
+    w.credits && w.credits.length
+      ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
+      : w.role || w.collaborators.length
       ? `<section><h2>Credits</h2><ul>${
           w.role ? `<li>${esc(w.creditedAs)}: ${esc(w.role)}</li>` : ''
         }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
@@ -364,6 +371,42 @@ function workPage(w, i) {
 </article>`;
 }
 
+// ---------- production work page ----------
+const productionOrder = () => {
+  const out = [];
+  groups.forEach((g) => credits.filter((c) => c.group === g && !c.page && !c.noPage).sort((a, b) => b.sortYear - a.sortYear).forEach((c) => out.push(c)));
+  return out;
+};
+
+function productionPage(c, i, list) {
+  const prev = list[i - 1];
+  const next = list[i + 1];
+  const t = (x) => (x.italic ? `<em>${esc(x.title)}</em>` : esc(x.title));
+  const creditsList = c.credits && c.credits.length ? c.credits.map((x) => `<li>${esc(x)}</li>`).join('') : [
+    c.director && `<li>Director: ${esc(c.director)}</li>`,
+    c.platform && `<li>${esc(c.platform)}</li>`,
+    c.role && `<li>${esc(N.artistic)}: ${esc(c.role)}</li>`,
+  ].filter(Boolean).join('');
+  return `<article class="work">
+  <header>
+    <h1>${t(c)}</h1>
+    <p class="work-meta">${esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]))}</p>
+  </header>
+  ${embed({ title: c.title, video: c.video || c.link })}
+  ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
+  ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
+  ${(c.episodes || []).map((e) => `<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
+  ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
+  ${c.creditBlocks
+    ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
+    : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}
+  <nav class="prev-next">
+    ${prev ? `<a href="/production/${prev.slug}/">← ${t(prev)}</a>` : `<a href="/production/">← ${esc(P.title)}</a>`}
+    ${next ? `<a href="/production/${next.slug}/">${t(next)} →</a>` : '<span></span>'}
+  </nav>
+</article>`;
+}
+
 function linkList(links = []) {
   return links.length
     ? `<p class="ext-links">${links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`
@@ -378,7 +421,9 @@ function collectivePage(c) {
   </header>
   ${c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : ''}
   <div class="description">${para(c.description, 'Description of the group to come.')}</div>
-  ${c.role ? `<p class="work-meta">${esc(c.role)}</p>` : ''}
+  ${c.credits && c.credits.length
+    ? `<section><h2>Credits</h2><ul>${c.credits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
+    : c.role ? `<section><h2>Credits</h2><ul><li>${esc(N.artistic)} — ${esc(c.role.toLowerCase())}</li></ul></section>` : ''}
   ${linkList(c.links)}
   <section>
     <h2>Productions</h2>
@@ -417,9 +462,8 @@ function about() {
   const a = site.about;
   const shown = exhibitions.slice().sort((x, y) => (y.year || 0) - (x.year || 0));
   return `<h1 class="visually-hidden">About</h1>
-<div class="lockup" aria-label="${esc(N.artistic)}, also ${esc(N.production)} and ${esc(N.music)}">
-  <span class="l-a1 v-art">Alisa</span><span class="l-b1 v-art">Lyudinshina</span><span class="l-tag l-t1">artistic practice</span>
-  <span class="l-a2 v-prod">Alisa</span><span class="l-b2 v-prod">Schneider</span><span class="l-tag l-t2">production</span>
+<div class="lockup" aria-label="${esc(N.artistic)}, also ${esc(N.music)}">
+  <span class="l-a1 v-art">Alisa</span><span class="l-b1 v-art">Lyudinshina</span><span class="l-tag l-t1">artistic practice · production</span>
   <span class="l-b3 v-music">schneider</span><span class="l-c3 v-music">solid</span><span class="l-tag l-t3">music</span>
 </div>
 <div class="bio">
@@ -462,10 +506,14 @@ write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticInd
 works.forEach((w, i) =>
   write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic' })));
 if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
+{
+  const list = productionOrder();
+  list.forEach((c, i) => write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: productionPage(c, i, list), voice: 'production', description: c.description || site.description })));
+}
 threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: '/threads/', body: threadPage(t) })));
 write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
 write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
 write('404.html', page({ title: 'Page not found', path: '/404', body: `<h1>Page not found</h1>\n<p><a href="/">Back to the home page</a></p>` }));
 
-const count = 6 + works.length + threads.length + (collective ? 1 : 0);
+const count = 6 + credits.length + works.length + threads.length + (collective ? 1 : 0);
 console.log(`Built ${count} pages into ${OUT}/`);
