@@ -273,13 +273,22 @@ ${P.method ? `<div class="method">${para(P.method)}</div>
 }
 
 // ---------- artistic index ----------
+// the collective sits in the works list (under Performance), placed by its last year
+function indexRows() {
+  const c = collective;
+  if (!c) return works;
+  const sortYear = Number(c.sortYear || String(c.years).match(/\d{4}(?!.*\d{4})/)?.[0] || 0);
+  const row = { slug: c.slug, title: c.title, year: c.years, formats: c.formats || ['Performance'], formatLine: c.formatLine || 'Performance group', still: c.still, sortYear };
+  const i = works.findIndex((w) => (w.sortYear || 0) < sortYear);
+  return i < 0 ? [...works, row] : [...works.slice(0, i), row, ...works.slice(i)];
+}
 function artisticIndex() {
   const c = collective;
   return `<h1>${esc(A.title)}</h1>
 <div class="filters" role="group" aria-label="Filter by format">
   <button type="button" aria-pressed="true" data-f="">All</button>${formats.map((f) => `<button type="button" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
 </div>
-<ul class="work-list">${works.map(workRow).join('\n')}</ul>
+<ul class="work-list">${indexRows().map(workRow).join('\n')}</ul>
 <script>
 (() => {
   const buttons = document.querySelectorAll('.filters button');
@@ -289,14 +298,6 @@ function artisticIndex() {
   }));
 })();
 </script>
-${
-  c
-    ? `<section class="collective">
-  <h2><a href="/artistic/${c.slug}/">${esc(c.title)}</a></h2>
-  <p class="work-meta">${esc(join_([c.years, 'Collective']))}</p>
-</section>`
-    : ''
-}
 <p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>
 ${STILL_SCRIPT}`;
 }
