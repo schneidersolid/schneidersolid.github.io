@@ -25,15 +25,7 @@
       ],
       "featured": true,
       "visible": true,
-      "description": "The Corridors of Power is a riveting examination of how American leaders have responded to reports of genocide, war crimes and mass atrocities after the fall of the Soviet Union, when America stood as the only global superpower. By combining in-depth interviews with rare archival footage and state-of-the-art CGI animations, Moreh gives viewers the unique opportunity to peek behind the scenes and behind the headlines to better understand not the “what,” but the “why.” Featuring interviews with esteemed luminaries of US politics, the film reveals how our past mistakes can dictate our future.",
-      "credits": [
-        "Directed by Dror Moreh",
-        "Producers: Dror Moreh, Sol Goodman",
-        "Starring Meryl Streep",
-        "Editors: Assaf Lapid, Tali Helter Shenkar",
-        "Alisa Lyudinshina — line producer, head of archival research",
-        "BBC Storyville"
-      ]
+      "page": "the-corridors-of-power"
     },
     {
       "title": "i24NEWS, archive and media",
@@ -69,7 +61,18 @@
       "featured": true,
       "visible": true,
       "format": "Documentary feature, 135 min",
-      "description": "How US leaders responded to genocide and mass atrocities after the Cold War, told through in-depth interviews, rare archival footage and CGI."
+      "description": "The Corridors of Power is a riveting examination of how American leaders have responded to reports of genocide, war crimes and mass atrocities after the fall of the Soviet Union, when America stood as the only global superpower. By combining in-depth interviews with rare archival footage and state-of-the-art CGI animations, Moreh gives viewers the unique opportunity to peek behind the scenes and behind the headlines to better understand not the “what,” but the “why.” Featuring interviews with esteemed luminaries of US politics, the film reveals how our past mistakes can dictate our future.",
+      "credits": [
+        "Directed by Dror Moreh",
+        "Producers: Dror Moreh, Sol Goodman",
+        "Starring Meryl Streep",
+        "Editors: Assaf Lapid, Tali Helter Shenkar",
+        "Alisa Lyudinshina — line producer, head of archival research",
+        "Feature film (2022): ARTE / SWR and other European distributors",
+        "Series (2024): Corridors of Power: Should America Police the World?, BBC Storyville"
+      ],
+      "pageYears": "2022–2024",
+      "pageFormat": "Documentary feature (135 min) and series"
     },
     {
       "title": "The Human Factor",
