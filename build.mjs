@@ -322,7 +322,9 @@ function embed(w) {
   const yt = v.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
   const frame = (src) =>
     `<div class="embed"><iframe src="${src}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
+  const dm = v.match(/dailymotion\.com\/(?:embed\/)?video\/([\w]+)/)?.[1];
   if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}`);
+  if (dm) return frame(`https://www.dailymotion.com/embed/video/${dm}`);
   if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt}`);
   if (w.audioEmbed)
     return `<div class="embed embed-audio"><iframe src="${esc(w.audioEmbed)}" title="${esc(w.title)}" loading="lazy"></iframe></div>`;
@@ -397,7 +399,7 @@ function productionPage(c, i, list) {
   ${embed({ title: c.title, video: c.video || c.link })}
   ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
   ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
-  ${(c.episodes || []).map((e) => `<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
+  ${(c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
   ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
   ${c.creditBlocks
     ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
