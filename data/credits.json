@@ -197,21 +197,27 @@
     {
       "title": "Bonfires and Stars",
       "italic": true,
-      "role": "Line producer",
+      "role": "Producer",
       "years": "2016",
       "sortYear": 2016,
       "group": "Documentary & Film",
       "platform": "",
       "director": "Sasha Voronov",
       "keyFact": "Traditional Circassian music set against electronic soundscapes in the North Caucasus; world premiere, Visions du Réel 2016",
-      "link": "",
+      "link": "https://vimeo.com/155573326",
       "threads": [
         "field-recording-place"
       ],
       "featured": true,
       "visible": true,
       "format": "Documentary, 56 min",
-      "description": "Musician Moa Pillar and Ored Recordings founder Bulat Khalilov travel to Kabardino-Balkaria and Adygea in search of traditional Circassian music."
+      "description": "Moscow-based electronic musician Moa Pillar and the founder of the Ored Recordings label Bulat Khalilov go on a journey to the beautiful Kabardino-Balkaria and Adygeya.\n\nEach of them pursues personal goals, plunging into the world of the traditional Circassian music. Fedor is looking for a collaboration with local musicians, while Bulat increasingly questions the appropriateness of such an experiment.",
+      "credits": [
+        "Directed by Sasha Voronov",
+        "Producer: Alisa Lyudinshina",
+        "Executive producer: Pavel Karykhalin",
+        "Director of photography: Ruslan Fedotov"
+      ]
     },
     {
       "title": "Viber Presents: Beats & Vibes",
