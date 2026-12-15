@@ -87,12 +87,11 @@
       "featured": false,
       "visible": true,
       "video": "https://vimeo.com/1255613185",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [],
       "formatLine": "Audiovisual",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj"
       ],
       "formatDetail": "Video, stereo sound"
     },
@@ -123,12 +122,11 @@
       "featured": true,
       "visible": true,
       "video": "https://www.youtube.com/watch?v=8jJBxH_axEY",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [],
       "formatLine": "8-channel sound installation",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj"
       ],
       "videos": []
     },
@@ -221,13 +219,11 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [],
       "formatLine": "Performance, soundscape, album",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator",
-        "Relli de Vries — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj, Relli de Vries"
       ]
     },
     {
@@ -258,7 +254,7 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [
         {
           "label": "Listen on Bandcamp",
@@ -267,8 +263,7 @@
       ],
       "formatLine": "Installation, soundscape, album",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj"
       ]
     },
     {
@@ -300,9 +295,7 @@
       "links": [],
       "formatLine": "Audiovisual installation",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Zali Gurevitch — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Zali Gurevitch, Roni Hajaj"
       ]
     },
     {
