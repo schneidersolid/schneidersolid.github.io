@@ -21,7 +21,7 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 - Empty fields are simply left out of the page. Empty text that the page needs shows a grey placeholder.
 - CVs: put the PDFs at `static/cv/production-research.pdf` and `static/cv/artistic-practice.pdf`. The download links appear once the files exist.
 - Images: put stills in `static/images/` and set a work's `still` to e.g. `images/sepe.jpg`.
-- Homepage loop: set `sections.artistic.homeLoop` to a short muted video, e.g. `images/sepe-loop.mp4`.
+- Homepage hero: put the selected images (or short muted .mp4 loops) in `static/images/home/hero/`, each named after its work's slug, e.g. `sepe.jpg`, `sepe-2.jpg`, `passing.mp4`. A different one is shown on each visit, with a "Now showing" link to that work. Only files in this folder are used.
 
 ## Preview locally
 

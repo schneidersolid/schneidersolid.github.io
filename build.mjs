@@ -1,5 +1,5 @@
 // Builds the site from data/*.json into _site/. No dependencies: run `node build.mjs`.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const OUT = '_site';
@@ -154,19 +154,54 @@ function write(path, html) {
 // ---------- home ----------
 const HERO_LINE = ['Memory, resonance', 'and place'];
 
+// Home hero pool: every image or short video in static/images/home/hero/, named after a work's slug
+// (sepe.jpg, sepe-2.jpg, passing.mp4 ...). One is picked at random on each visit.
+const HERO_DIR = 'images/home/hero';
+const HERO_EXT = /\.(jpe?g|png|webp|mp4|webm)$/i;
+function heroPool() {
+  const dir = join('static', HERO_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => HERO_EXT.test(f))
+    .sort()
+    .map((f) => {
+      const slug = f.replace(HERO_EXT, '').replace(/-\d+$/, '');
+      const w = allWorks.find((x) => x.slug === slug && x.visible);
+      if (!w) { console.warn(`hero: no visible work for ${f} (name it after a work's slug)`); return null; }
+      return { src: `/${HERO_DIR}/${f}`, video: /\.(mp4|webm)$/i.test(f), href: `/artistic/${w.slug}/`, title: w.title, year: w.year };
+    })
+    .filter(Boolean);
+}
+
+const heroMedia = (h) =>
+  h.video
+    ? `<video class="hero-media" src="${esc(h.src)}" autoplay muted loop playsinline></video>`
+    : `<img class="hero-media" src="${esc(h.src)}" alt="" decoding="async">`;
+const heroNow = (h) => `Now showing — <a href="${esc(h.href)}"><em>${esc(h.title)}</em>, ${esc(h.year)}</a>`;
+
 function home() {
-  const loop = A.homeLoop && existsSync(join('static', A.homeLoop)) ? A.homeLoop : '';
-  const img = findImage('home', 'hero') || findImage('home', 'artistic');
-  const featured = works.find((w) => img && w.still === img) || works.find((w) => w.slug === 'sepe');
-  const media = loop
-    ? `<video class="hero-media" src="/${esc(loop)}" autoplay muted loop playsinline${img ? ` poster="/${esc(img)}"` : ''}></video>`
-    : img
-      ? `<img class="hero-media" src="/${esc(img)}" alt="" decoding="async">`
-      : '';
+  const pool = heroPool();
+  const first = pool[0];
+  const media = !first ? '' : pool.length > 1 ? `<noscript>${heroMedia(first)}</noscript>` : heroMedia(first);
+  const rotate = pool.length > 1
+    ? `<script>
+(() => {
+  const pool = ${JSON.stringify(pool.map((h) => ({ m: heroMedia(h), n: heroNow(h) }))).replace(/</g, '\\u003c')};
+  let last = null;
+  try { last = sessionStorage.getItem('hero'); } catch (e) {}
+  let i = Math.floor(Math.random() * pool.length);
+  if (String(i) === last) i = (i + 1) % pool.length;
+  try { sessionStorage.setItem('hero', i); } catch (e) {}
+  const hero = document.querySelector('.home-hero');
+  hero.insertAdjacentHTML('afterbegin', pool[i].m);
+  hero.querySelector('.hero-now').innerHTML = pool[i].n;
+})();
+</script>`
+    : '';
   return `<section class="home-hero">
   ${media}
   <div class="hero-inner">
-    ${featured ? `<p class="hero-now">Now showing — <a href="/artistic/${featured.slug}/"><em>${esc(featured.title)}</em>, ${esc(featured.year)}</a></p>` : ''}
+    ${first ? `<p class="hero-now">${heroNow(first)}</p>` : ''}
     <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
     <div class="doors">
       <a class="door door-production" href="/production/">
@@ -180,6 +215,7 @@ function home() {
     </div>
   </div>
 </section>
+${rotate}
 ${WAVE}
 <section class="home-works">
   <h2><a href="/artistic/">Recent works</a></h2>
