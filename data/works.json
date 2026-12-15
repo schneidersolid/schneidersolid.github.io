@@ -17,7 +17,7 @@
         "Album & recording"
       ],
       "duration": "",
-      "description": "A four-screen video installation by Anna Kucheryavaya (AnnieQ), with sound by Alisa Lyudinshina, set where physical landscape meets inner psychophysical space. In the story of Hagar the desert is a place of invisible movement that demands radical honesty, where one meets one's own vulnerability. Through the body of the desert and the exposed body of the performer, Hagar Shachal, the work traces a process of surrender: to vulnerability and sensuality, to desire and femininity, while water, hard to find in the desert, appears as a source of wholeness. The installation weaves documentation from the laboratory process at Shaham Space with footage from the Negev Desert, marking the end of the project's first development phase, supported by a Jerusalem Municipality grant. The sound is now being released as a binaural album.",
+      "description": "Hagar, Who Carries Stones is a multidisciplinary installation with a live performance. It merges video projection, interactive media, sound design, creating a visual and sonic landscape where the desert becomes stage, body and witness - a place where personal and historical time, inner and outer reality fuse into a single visual language. The project investigates how places hold memory - and how bodies carry the weight of stories across generations.\n\nThe installation weaves documentation from the laboratory process at Shaham Space with footage from the Negev Desert, marking the end of the project's first development phase, supported by a Jerusalem Municipality grant. The sound is now being released as a binaural album.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -37,7 +37,7 @@
       ],
       "featured": false,
       "visible": true,
-      "video": "",
+      "video": "https://vimeo.com/1211392028",
       "role": "Sound artist & producer",
       "links": [],
       "formatLine": "Video installation, performance, album",
@@ -51,6 +51,12 @@
         "Yan Yasinsky — DOP",
         "Eli Elagin — additional camera",
         "Daphna Elbee — costume designer"
+      ],
+      "videos": [
+        {
+          "title": "The lab process: development, performance and exhibition",
+          "video": "https://vimeo.com/1211384018"
+        }
       ]
     },
     {
