@@ -425,7 +425,17 @@
       "featured": false,
       "visible": true,
       "format": "Special media project",
-      "description": "Media project for a week-long sound festival: artist interviews, essays and a mix series. Artists, researchers and philosophers on material objects, non-human life and environment."
+      "description": "Media project for a week-long sound festival: artist interviews, essays and a mix series. Artists, researchers and philosophers on material objects, non-human life and environment.",
+      "links": [
+        {
+          "label": "Geometry of Now on syg.ma",
+          "url": "https://syg.ma/tags/%20geometry%20of%20now"
+        }
+      ],
+      "credits": [
+        "Alisa Lyudinshina — editor, producer",
+        "syg.ma"
+      ]
     },
     {
       "title": "Beat Film Festival",
