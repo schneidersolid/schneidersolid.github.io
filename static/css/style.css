@@ -121,6 +121,7 @@ em { font-style: italic; }
 .work-row a:hover .work-format, .work-row a:hover .work-year { color: var(--soft); }
 .work-row[hidden] { display: none; }
 .work-row-title a { grid-template-columns: minmax(0, 1fr); }
+.work-title-year { color: var(--muted); }
 
 .still-peek {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;

@@ -63,7 +63,7 @@ function creditItem(c, { tags = true } = {}) {
 
 function workRow(w, { titleOnly = false } = {}) {
   if (titleOnly)
-    return `<li class="work-row work-row-title"${w.still ? ` data-still="/${esc(w.still)}"` : ''}><a href="/artistic/${w.slug}/"><span class="work-title">${esc(w.title)}</span></a></li>`;
+    return `<li class="work-row work-row-title"${w.still ? ` data-still="/${esc(w.still)}"` : ''}><a href="/artistic/${w.slug}/"><span class="work-title">${esc(w.title)}<span class="work-title-year">, ${esc(w.year)}</span></span></a></li>`;
   return `<li class="work-row" data-formats="${esc(w.formats.join('|'))}"${w.still ? ` data-still="/${esc(w.still)}"` : ''}>
   <a href="/artistic/${w.slug}/">
     <span class="work-title">${esc(w.title)}</span>
