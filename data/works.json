@@ -44,6 +44,38 @@
       "formatDetail": "Four-screen video installation, live performance, album (binaural sound)"
     },
     {
+      "slug": "passing",
+      "title": "Passing",
+      "year": "2025",
+      "sortYear": 2025,
+      "formats": [
+        "Audiovisual"
+      ],
+      "duration": "4:35",
+      "description": "An aerial survey of an industrial railroad junkyard on the outskirts of Prague, shot during Roni Hajaj's residency at MeetFactory. The drone traces the geometry of rails and abandoned infrastructure from above, its movement lending the industrial landscape an abstract, almost choreographic quality. The soundtrack layers field recordings made with a geophone, a device that registers vibrations from within objects rather than their surface, drawing out the hidden tonalities of metal, gravel and rail. The objects become instruments; the place becomes a score.",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "Video, drone footage, geophone recordings, 4:35",
+      "collaborators": [
+        "Roni Hajaj"
+      ],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [
+        "black-pearl",
+        "meetfactory-open-studios"
+      ],
+      "threads": [
+        "field-recording-place"
+      ],
+      "featured": false,
+      "visible": true,
+      "video": "",
+      "role": "Co-creator",
+      "links": [],
+      "formatLine": "Audiovisual"
+    },
+    {
       "slug": "the-earth-bubbles-like-water",
       "title": "The Earth Bubbles Like Water",
       "year": "2024",
