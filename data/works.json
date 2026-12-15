@@ -151,8 +151,7 @@
       "links": [],
       "formatLine": "Audiovisual",
       "credits": [
-        "Alisa Lyudinshina — director, editor, mastering",
-        "Music — schneider solid"
+        "Alisa Lyudinshina — director, composer, editor, mastering"
       ]
     },
     {
@@ -180,7 +179,10 @@
       "video": "https://vimeo.com/1012140760",
       "role": "Director, composer, editor, mastering",
       "links": [],
-      "formatLine": "Audiovisual"
+      "formatLine": "Audiovisual",
+      "credits": [
+        "Alisa Lyudinshina — director, composer, editor, mastering"
+      ]
     },
     {
       "slug": "garden-works",
