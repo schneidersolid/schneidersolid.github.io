@@ -296,10 +296,8 @@ ${STILL_SCRIPT}`;
 
 // ---------- project page ----------
 function related(item, kind) {
-  const pool = [
-    ...works.filter((w) => !(kind === 'work' && w.slug === item.slug)).map((w) => ({ kind: 'work', w })),
-    ...credits.map((c) => ({ kind: 'credit', c })),
-  ];
+  // artwork pages relate only to other artworks, never to production credits
+  const pool = works.filter((w) => !(kind === 'work' && w.slug === item.slug)).map((w) => ({ kind: 'work', w }));
   const hits = pool.filter((p) => (p.w || p.c).threads.some((t) => item.threads.includes(t)));
   // prefer the other section first, then cap at three
   hits.sort((a, b) => (a.kind === kind) - (b.kind === kind));
@@ -307,7 +305,7 @@ function related(item, kind) {
 }
 const relatedItem = (r) =>
   r.kind === 'work'
-    ? `<li><a href="/artistic/${r.w.slug}/"><em>${esc(r.w.title)}</em></a> <span class="section-mark">${esc(A.title)}</span></li>`
+    ? `<li><a href="/artistic/${r.w.slug}/"><em>${esc(r.w.title)}</em></a>, ${esc(r.w.year)}</li>`
     : `<li>${creditTitle(r.c)} <span class="section-mark">${esc(P.title)}</span></li>`;
 
 function embed(w) {
