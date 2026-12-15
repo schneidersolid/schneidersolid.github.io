@@ -205,7 +205,7 @@ main section > ul > li { padding: 0.15rem 0; }
 }
 .lockup .l-a1 { grid-area: 1 / 1; } .lockup .l-b1 { grid-area: 1 / 2 / 1 / 4; } .lockup .l-t1 { grid-area: 1 / 4; }
 .lockup .l-a2 { grid-area: 2 / 1; } .lockup .l-b2 { grid-area: 2 / 2; } .lockup .l-t2 { grid-area: 2 / 4; }
-.lockup .l-b3 { grid-area: 3 / 2; } .lockup .l-c3 { grid-area: 3 / 3; } .lockup .l-t3 { grid-area: 3 / 4; }
+.lockup .l-b3 { grid-area: 2 / 2; } .lockup .l-c3 { grid-area: 2 / 3; } .lockup .l-t3 { grid-area: 2 / 4; }
 .lockup .v-prod { font-weight: 500; letter-spacing: -0.02em; font-size: 0.86em; }
 .lockup .v-music { font-size: 0.72em; color: var(--accent); }
 .l-tag { font-family: var(--f-music); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-left: 1.5rem; }

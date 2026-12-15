@@ -111,7 +111,7 @@ const N = site.names;
 const VOICE = { production: 'v-prod', artistic: 'v-art', music: 'v-music' };
 const signature = (voice) => {
   if (voice === 'production')
-    return `<span class="v-prod">${esc(N.production)}<span class="sig-alt"> / ${esc(N.productionAlt)}</span></span>`;
+    return `<span class="v-prod">${esc(N.artistic)}</span>`; // Alisa Lyudinshina for production too; Schneider is for music only
   if (voice === 'artistic') return `<span class="v-art">${esc(N.artistic)}</span>`;
   if (voice === 'music') return `<span class="v-music">${esc(N.music)}</span>`;
   return '';
@@ -381,7 +381,7 @@ function productionPage(c, i, list) {
   const creditsList = [
     c.director && `<li>Director: ${esc(c.director)}</li>`,
     c.platform && `<li>${esc(c.platform)}</li>`,
-    c.role && `<li>${esc(N.production)}: ${esc(c.role)}</li>`,
+    c.role && `<li>${esc(N.artistic)}: ${esc(c.role)}</li>`,
   ].filter(Boolean).join('');
   return `<article class="work">
   <header>
@@ -453,9 +453,8 @@ function about() {
   const a = site.about;
   const shown = exhibitions.slice().sort((x, y) => (y.year || 0) - (x.year || 0));
   return `<h1 class="visually-hidden">About</h1>
-<div class="lockup" aria-label="${esc(N.artistic)}, also ${esc(N.production)} and ${esc(N.music)}">
-  <span class="l-a1 v-art">Alisa</span><span class="l-b1 v-art">Lyudinshina</span><span class="l-tag l-t1">artistic practice</span>
-  <span class="l-a2 v-prod">Alisa</span><span class="l-b2 v-prod">Schneider</span><span class="l-tag l-t2">production</span>
+<div class="lockup" aria-label="${esc(N.artistic)}, also ${esc(N.music)}">
+  <span class="l-a1 v-art">Alisa</span><span class="l-b1 v-art">Lyudinshina</span><span class="l-tag l-t1">artistic practice · production</span>
   <span class="l-b3 v-music">schneider</span><span class="l-c3 v-music">solid</span><span class="l-tag l-t3">music</span>
 </div>
 <div class="bio">
