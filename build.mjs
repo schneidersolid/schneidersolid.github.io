@@ -199,13 +199,8 @@ ${blocks}
 
 // ---------- artistic index ----------
 function artisticIndex() {
-  const used = formats.filter((f) => works.some((w) => w.formats.includes(f)));
   const c = collective;
   return `<h1>${esc(A.title)}</h1>
-<div class="filters" role="group" aria-label="Filter by format">
-  <button type="button" data-filter="" aria-pressed="true">All</button>
-  ${used.map((f) => `<button type="button" data-filter="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join('\n  ')}
-</div>
 <ul class="work-grid">${works.map(workCard).join('\n')}</ul>
 ${
   c
@@ -215,17 +210,7 @@ ${
 </section>`
     : ''
 }
-<p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>
-<script>
-  const buttons = document.querySelectorAll('.filters button');
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('.work-card').forEach((card) => {
-      card.hidden = f && !card.dataset.formats.split('|').includes(f);
-    });
-  }));
-</script>`;
+<p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>`;
 }
 
 // ---------- project page ----------
