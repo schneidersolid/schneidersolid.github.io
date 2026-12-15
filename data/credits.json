@@ -132,7 +132,9 @@
       "director": "",
       "keyFact": "Web documentary: three generations of women across five Russian families",
       "link": "",
-      "threads": [],
+      "threads": [
+        "archive-memory"
+      ],
       "featured": false,
       "visible": true,
       "format": "Web documentary",
@@ -149,7 +151,9 @@
       "director": "",
       "keyFact": "",
       "link": "",
-      "threads": [],
+      "threads": [
+        "archive-memory"
+      ],
       "featured": false,
       "visible": true,
       "format": "Special media project and campaign",
