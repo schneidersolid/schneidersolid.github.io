@@ -1,6 +1,7 @@
 // Builds the site from data/*.json into _site/. No dependencies: run `node build.mjs`.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const OUT = '_site';
 const read = (f) => JSON.parse(readFileSync(join('data', f), 'utf8'));
@@ -17,6 +18,8 @@ const threadBySlug = Object.fromEntries(threads.map((t) => [t.slug, t]));
 const exhibitionById = Object.fromEntries(exhibitions.map((e) => [e.id, e]));
 const P = site.sections.production;
 const A = site.sections.artistic;
+
+const CSS_VERSION = createHash('sha1').update(readFileSync('static/css/style.css')).digest('hex').slice(0, 8);
 
 // ---------- helpers ----------
 const esc = (s = '') =>
@@ -58,7 +61,9 @@ function creditItem(c, { tags = true } = {}) {
 </li>`;
 }
 
-function workRow(w) {
+function workRow(w, { titleOnly = false } = {}) {
+  if (titleOnly)
+    return `<li class="work-row work-row-title"${w.still ? ` data-still="/${esc(w.still)}"` : ''}><a href="/artistic/${w.slug}/"><span class="work-title">${esc(w.title)}<span class="work-title-year">, ${esc(w.year)}</span></span></a></li>`;
   return `<li class="work-row" data-formats="${esc(w.formats.join('|'))}"${w.still ? ` data-still="/${esc(w.still)}"` : ''}>
   <a href="/artistic/${w.slug}/">
     <span class="work-title">${esc(w.title)}</span>
@@ -109,8 +114,8 @@ const signature = (voice) => {
 
 function page({ title, body, path, description = site.description, voice = '', home = false }) {
   const nav = [
-    ['/production/', P.title, 'v-prod'],
     ['/artistic/', A.title, 'v-art'],
+    ['/production/', P.title, 'v-prod'],
     ['/about/', 'About & Contact', ''],
   ]
     .map(([href, label, cls]) => `<a href="${href}" class="${cls}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
@@ -125,7 +130,7 @@ function page({ title, body, path, description = site.description, voice = '', h
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=${CSS_VERSION}">
 </head>
 <body class="${home ? 'is-home' : ''} ${voice ? `voice-${voice}` : ''}">
   <header class="site-header">
@@ -139,6 +144,7 @@ ${body}
   </main>
   <footer class="site-footer">
     <p>${contactLinks()}</p>
+    <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
   </footer>
 </body>
 </html>
@@ -154,36 +160,74 @@ function write(path, html) {
 // ---------- home ----------
 const HERO_LINE = ['Memory, resonance', 'and place'];
 
+// Home hero pool: every image or short video in static/images/home/hero/, named after a work's slug
+// (sepe.jpg, sepe-2.jpg, passing.mp4 ...). One is picked at random on each visit.
+const HERO_DIR = 'images/home/hero';
+const HERO_EXT = /\.(jpe?g|png|webp|mp4|webm)$/i;
+function heroPool() {
+  const dir = join('static', HERO_DIR);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => HERO_EXT.test(f))
+    .sort()
+    .map((f) => {
+      const slug = f.replace(HERO_EXT, '').replace(/-\d+$/, '');
+      const w = allWorks.find((x) => x.slug === slug && x.visible);
+      if (!w) { console.warn(`hero: no visible work for ${f} (name it after a work's slug)`); return null; }
+      return { src: `/${HERO_DIR}/${f}`, video: /\.(mp4|webm)$/i.test(f), href: `/artistic/${w.slug}/`, title: w.title, year: w.year };
+    })
+    .filter(Boolean);
+}
+
+const heroMedia = (h) =>
+  h.video
+    ? `<video class="hero-media" src="${esc(h.src)}" autoplay muted loop playsinline></video>`
+    : `<img class="hero-media" src="${esc(h.src)}" alt="" decoding="async">`;
+const heroNow = (h) => `Now showing — <a href="${esc(h.href)}"><em>${esc(h.title)}</em>, ${esc(h.year)}</a>`;
+
 function home() {
-  const loop = A.homeLoop && existsSync(join('static', A.homeLoop)) ? A.homeLoop : '';
-  const img = findImage('home', 'hero') || findImage('home', 'artistic');
-  const featured = works.find((w) => img && w.still === img) || works.find((w) => w.slug === 'sepe');
-  const media = loop
-    ? `<video class="hero-media" src="/${esc(loop)}" autoplay muted loop playsinline${img ? ` poster="/${esc(img)}"` : ''}></video>`
-    : img
-      ? `<img class="hero-media" src="/${esc(img)}" alt="" decoding="async">`
-      : '';
+  const pool = heroPool();
+  const first = pool[0];
+  const media = !first ? '' : pool.length > 1 ? `<noscript>${heroMedia(first)}</noscript>` : heroMedia(first);
+  const rotate = pool.length > 1
+    ? `<script>
+(() => {
+  const pool = ${JSON.stringify(pool.map((h) => ({ m: heroMedia(h), n: heroNow(h) }))).replace(/</g, '\\u003c')};
+  let last = null;
+  try { last = sessionStorage.getItem('hero'); } catch (e) {}
+  let i = Math.floor(Math.random() * pool.length);
+  if (String(i) === last) i = (i + 1) % pool.length;
+  try { sessionStorage.setItem('hero', i); } catch (e) {}
+  const hero = document.querySelector('.hero-frame');
+  hero.insertAdjacentHTML('afterbegin', pool[i].m);
+  hero.querySelector('.hero-now').innerHTML = pool[i].n;
+})();
+</script>`
+    : '';
   return `<section class="home-hero">
-  ${media}
-  <div class="hero-inner">
-    ${featured ? `<p class="hero-now">Now showing — <a href="/artistic/${featured.slug}/"><em>${esc(featured.title)}</em>, ${esc(featured.year)}</a></p>` : ''}
-    <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
+  <div class="hero-frame">
+    ${media}
+    <div class="hero-inner">
+      ${first ? `<p class="hero-now">${heroNow(first)}</p>` : ''}
+      <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
+    </div>
+  </div>
     <div class="doors">
-      <a class="door door-production" href="/production/">
-        <span class="door-title v-prod">${esc(P.title)} →</span>
-        <span class="door-line">${esc(P.intro)}</span>
-      </a>
       <a class="door door-artistic" href="/artistic/">
         <span class="door-title v-art">${esc(A.title)} →</span>
         <span class="door-line">${esc(A.intro)}</span>
       </a>
+      <a class="door door-production" href="/production/">
+        <span class="door-title v-prod">${esc(P.title)} →</span>
+        <span class="door-line">${esc(P.intro)}</span>
+      </a>
     </div>
-  </div>
 </section>
+${rotate}
 ${WAVE}
 <section class="home-works">
   <h2><a href="/artistic/">Recent works</a></h2>
-  <ul class="work-list">${works.slice(0, 5).map(workRow).join('\n')}</ul>
+  <ul class="work-list">${works.slice(0, 5).map((w) => workRow(w, { titleOnly: true })).join('\n')}</ul>
   <p class="home-more"><a href="/artistic/">All works →</a> <a href="/production/">Production credits →</a></p>
 </section>
 <nav class="threads-strip" aria-label="Threads">${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('')}</nav>
