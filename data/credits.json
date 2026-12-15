@@ -137,7 +137,7 @@
       "description": "A journey across Russia profiling the generation that has lived its whole life under Putin."
     },
     {
-      "title": "INRUSSIA × Gosha Rubchinskiy",
+      "title": "INRUSSIA",
       "italic": false,
       "role": "Outreach and distribution manager",
       "years": "2017–2018",
@@ -145,13 +145,14 @@
       "group": "Campaigns & Branded Content",
       "platform": "INRUSSIA",
       "director": "",
-      "keyFact": "Photobooks and documentaries, with Comme des Garçons and Dover Street Market",
+      "keyFact": "",
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": false,
+      "visible": true,
       "format": "Photobooks & documentaries",
-      "description": "Photobook series on Rubchinskiy's AW17 and SS18 shows, plus the documentaries Apart and РАССВЕТ."
+      "description": "",
+      "noPage": true
     },
     {
       "title": "True Music: Nikita Zabelin",
