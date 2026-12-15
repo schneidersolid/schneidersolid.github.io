@@ -477,7 +477,18 @@
       "featured": false,
       "visible": true,
       "format": "Music video",
-      "description": "A music video for Art Crime’s track Renessence, set in a quarry outside Moscow, documenting the journey to the dark essence of an intimate relationship. Premiered in The Calvert Journal."
+      "description": "A music video for Art Crime’s track Renessence, set in a quarry outside Moscow, documenting the journey to the dark essence of an intimate relationship. Premiered in The Calvert Journal.",
+      "links": [
+        {
+          "label": "Premiere in The Calvert Journal (New East Archive)",
+          "url": "https://www.new-east-archive.org/video/show/5310/art-crime-renessense"
+        }
+      ],
+      "credits": [
+        "Directed by Masha Kharitonova",
+        "Alisa Lyudinshina — producer",
+        "Music: Art Crime"
+      ]
     },
     {
       "title": "adidas Originals — 50 Stories / Superstar; Service Plan campaign",
