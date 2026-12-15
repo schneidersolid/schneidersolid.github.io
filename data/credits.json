@@ -459,7 +459,8 @@
       "featured": false,
       "visible": true,
       "format": "Documentary film festival",
-      "description": "One of Russia's largest documentary festivals on music and culture: 20,000 attendees in Moscow and 10,000 in the regions."
+      "description": "One of Russia's largest documentary festivals on music and culture: 20,000 attendees in Moscow and 10,000 in the regions.",
+      "noPage": true
     },
     {
       "title": "Renessence",
