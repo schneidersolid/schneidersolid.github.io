@@ -380,7 +380,7 @@ function productionPage(c, i, list) {
   const prev = list[i - 1];
   const next = list[i + 1];
   const t = (x) => (x.italic ? `<em>${esc(x.title)}</em>` : esc(x.title));
-  const creditsList = [
+  const creditsList = c.credits && c.credits.length ? c.credits.map((x) => `<li>${esc(x)}</li>`).join('') : [
     c.director && `<li>Director: ${esc(c.director)}</li>`,
     c.platform && `<li>${esc(c.platform)}</li>`,
     c.role && `<li>${esc(N.artistic)}: ${esc(c.role)}</li>`,
