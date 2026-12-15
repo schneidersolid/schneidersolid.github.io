@@ -260,3 +260,5 @@ main section > ul > li { padding: 0.15rem 0; }
 .is-home .site-header nav .v-art { font-size: 1em; line-height: inherit; }
 .is-home .door-title.v-art { font-size: 1.1rem; font-weight: 500; line-height: 1.2; }
 .is-home .work-row .work-title { font-size: 1.05rem; }
+
+.site-footer .legal { flex-basis: 100%; margin-top: 1.5rem; font-size: 0.75rem; color: var(--faint); }

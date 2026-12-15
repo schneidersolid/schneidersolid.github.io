@@ -144,6 +144,7 @@ ${body}
   </main>
   <footer class="site-footer">
     <p>${contactLinks()}</p>
+    <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
   </footer>
 </body>
 </html>
