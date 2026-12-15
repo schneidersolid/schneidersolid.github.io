@@ -1,5 +1,5 @@
 [
-  { "slug": "archive-memory", "name": "Archive & memory", "description": "" },
-  { "slug": "field-recording-place", "name": "Field recording & place", "description": "" },
-  { "slug": "music-sound-culture", "name": "Music & sound culture", "description": "" }
+  { "slug": "archive-memory", "name": "Archive & memory", "description": "Finding, ordering and listening back to what records keep, from declassified government files and news libraries to Soviet science films and Yiddish voices." },
+  { "slug": "field-recording-place", "name": "Field recording & place", "description": "Listening closely to particular places, from a Tel Aviv garden and the Liebling Haus to the North Caucasus and the desert, and bringing them back into a room." },
+  { "slug": "music-sound-culture", "name": "Music & sound culture", "description": "Broadcasts, festivals and editorial work around Moscow's music scene, and her own records and performances as schneider solid." }
 ]

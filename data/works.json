@@ -17,22 +17,63 @@
         "Album & recording"
       ],
       "duration": "",
-      "description": "",
+      "description": "A four-screen video installation by Anna Kucheryavaya (AnnieQ), with sound by Alisa Lyudinshina, set where physical landscape meets inner psychophysical space. In the story of Hagar the desert is a place of invisible movement that demands radical honesty, where one meets one's own vulnerability. Through the body of the desert and the exposed body of the performer, Hagar Shachal, the work traces a process of surrender: to vulnerability and sensuality, to desire and femininity, while water, hard to find in the desert, appears as a source of wholeness. The installation weaves documentation from the laboratory process at Shaham Space with footage from the Negev Desert, marking the end of the project's first development phase, supported by a Jerusalem Municipality grant. The sound is now being released as a binaural album.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
-      "techSpecs": "",
-      "collaborators": [],
+      "techSpecs": "Four-screen video installation, stereo sound",
+      "collaborators": [
+        "Author & director: Anna Kucheryavaya (AnnieQ)",
+        "Choreographer & performer: Hagar Shachal",
+        "Media artist: Stanislav Glazov",
+        "Director of photography: Yan Yasinsky"
+      ],
       "creditedAs": "Alisa Lyudinshina",
-      "exhibitions": [],
-      "threads": [],
+      "exhibitions": [
+        "hagar-shaham-gallery"
+      ],
+      "threads": [
+        "field-recording-place"
+      ],
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "",
+      "role": "Sound artist, producer, drone videographer",
       "links": [],
-      "formatLine": "Interactive performance, installation, album",
-      "formatDetail": "Interactive performance, installation, album (binaural sound)"
+      "formatLine": "Video installation, performance, album",
+      "formatDetail": "Four-screen video installation, live performance, album (binaural sound)"
+    },
+    {
+      "slug": "passing",
+      "title": "Passing",
+      "year": "2025",
+      "sortYear": 2025,
+      "formats": [
+        "Audiovisual"
+      ],
+      "duration": "4:35",
+      "description": "An aerial survey of an industrial railroad junkyard on the outskirts of Prague, shot during Roni Hajaj's residency at MeetFactory. The drone traces the geometry of rails and abandoned infrastructure from above, its movement lending the industrial landscape an abstract, almost choreographic quality. The soundtrack layers field recordings made with a geophone, a device that registers vibrations from within objects rather than their surface, drawing out the hidden tonalities of metal, gravel and rail. The objects become instruments; the place becomes a score.",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "Video, drone footage, geophone recordings, 4:35",
+      "collaborators": [
+        "Roni Hajaj"
+      ],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [
+        "black-pearl",
+        "meetfactory-open-studios"
+      ],
+      "threads": [
+        "field-recording-place"
+      ],
+      "featured": false,
+      "visible": true,
+      "video": "",
+      "role": "Co-creator",
+      "links": [],
+      "formatLine": "Audiovisual"
     },
     {
       "slug": "the-earth-bubbles-like-water",

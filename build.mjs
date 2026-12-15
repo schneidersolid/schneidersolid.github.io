@@ -192,8 +192,8 @@ function production() {
     })
     .join('\n');
   return `<h1>${esc(P.title)}</h1>
-<div class="method">${para(P.method, 'Three or four sentences on method: sourcing, clearances, metadata and tagging policy, delivery.')}</div>
-${blocks}
+${P.method ? `<div class="method">${para(P.method)}</div>
+` : ''}${blocks}
 <p class="section-foot">${cvLink(P.cv, 'Download CV — Production & Research')}${site.contact.email ? ` <span>Contact: <a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></span>` : ''}</p>`;
 }
 

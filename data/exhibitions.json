@@ -1,5 +1,32 @@
 [
   {
+    "id": "hagar-shaham-gallery",
+    "title": "Hagar, Who Carries Stones",
+    "year": 2026,
+    "venue": "Shaham Space",
+    "city": "Jerusalem",
+    "curator": "",
+    "link": ""
+  },
+  {
+    "id": "black-pearl",
+    "title": "Black Pearl",
+    "year": 2025,
+    "venue": "Portheimka Gallery",
+    "city": "Prague",
+    "curator": "",
+    "link": ""
+  },
+  {
+    "id": "meetfactory-open-studios",
+    "title": "MeetFactory Open Studios",
+    "year": 2025,
+    "venue": "MeetFactory",
+    "city": "Prague",
+    "curator": "",
+    "link": ""
+  },
+  {
     "id": "green-through-and-through",
     "title": "Green Through and Through",
     "year": 2024,
@@ -27,11 +54,20 @@
     "link": ""
   },
   {
+    "id": "spiritualism",
+    "title": "Spiritualism",
+    "year": 2019,
+    "venue": "Teder × Tel Aviv Museum of Art",
+    "city": "Tel Aviv",
+    "curator": "",
+    "link": ""
+  },
+  {
     "id": "back-to-basics",
     "title": "Back to Basics",
-    "year": null,
+    "year": 2019,
     "venue": "Atelier Shemi",
-    "city": "",
+    "city": "Kibbutz Cabri",
     "curator": "",
     "link": ""
   }
