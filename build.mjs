@@ -1,6 +1,7 @@
 // Builds the site from data/*.json into _site/. No dependencies: run `node build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const OUT = '_site';
 const read = (f) => JSON.parse(readFileSync(join('data', f), 'utf8'));
@@ -17,6 +18,8 @@ const threadBySlug = Object.fromEntries(threads.map((t) => [t.slug, t]));
 const exhibitionById = Object.fromEntries(exhibitions.map((e) => [e.id, e]));
 const P = site.sections.production;
 const A = site.sections.artistic;
+
+const CSS_VERSION = createHash('sha1').update(readFileSync('static/css/style.css')).digest('hex').slice(0, 8);
 
 // ---------- helpers ----------
 const esc = (s = '') =>
@@ -58,7 +61,9 @@ function creditItem(c, { tags = true } = {}) {
 </li>`;
 }
 
-function workRow(w) {
+function workRow(w, { titleOnly = false } = {}) {
+  if (titleOnly)
+    return `<li class="work-row work-row-title"${w.still ? ` data-still="/${esc(w.still)}"` : ''}><a href="/artistic/${w.slug}/"><span class="work-title">${esc(w.title)}</span></a></li>`;
   return `<li class="work-row" data-formats="${esc(w.formats.join('|'))}"${w.still ? ` data-still="/${esc(w.still)}"` : ''}>
   <a href="/artistic/${w.slug}/">
     <span class="work-title">${esc(w.title)}</span>
@@ -125,7 +130,7 @@ function page({ title, body, path, description = site.description, voice = '', h
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=${CSS_VERSION}">
 </head>
 <body class="${home ? 'is-home' : ''} ${voice ? `voice-${voice}` : ''}">
   <header class="site-header">
@@ -219,7 +224,7 @@ ${rotate}
 ${WAVE}
 <section class="home-works">
   <h2><a href="/artistic/">Recent works</a></h2>
-  <ul class="work-list">${works.slice(0, 5).map(workRow).join('\n')}</ul>
+  <ul class="work-list">${works.slice(0, 5).map((w) => workRow(w, { titleOnly: true })).join('\n')}</ul>
   <p class="home-more"><a href="/artistic/">All works →</a> <a href="/production/">Production credits →</a></p>
 </section>
 <nav class="threads-strip" aria-label="Threads">${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('')}</nav>
