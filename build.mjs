@@ -394,7 +394,7 @@ function productionPage(c, i, list) {
   ${embed({ title: c.title, video: c.video || c.link })}
   ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
   ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
-  ${c.link ? `<p class="ext-links"><a href="${esc(c.link)}" rel="noopener">Watch</a></p>` : ''}
+  ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
   ${c.creditBlocks
     ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
     : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}

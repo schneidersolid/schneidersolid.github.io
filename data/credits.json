@@ -214,9 +214,17 @@
       "description": "Moscow-based electronic musician Moa Pillar and the founder of the Ored Recordings label Bulat Khalilov go on a journey to the beautiful Kabardino-Balkaria and Adygeya.\n\nEach of them pursues personal goals, plunging into the world of the traditional Circassian music. Fedor is looking for a collaboration with local musicians, while Bulat increasingly questions the appropriateness of such an experiment.",
       "credits": [
         "Directed by Sasha Voronov",
+        "Starring Bulat Khalilov, Fedor Pereverzev",
         "Producer: Alisa Lyudinshina",
         "Executive producer: Pavel Karykhalin",
         "Director of photography: Ruslan Fedotov"
+      ],
+      "linkLabel": "Trailer",
+      "links": [
+        {
+          "label": "Feature in The Quietus",
+          "url": "https://thequietus.com/interviews/moa-pillar-interview/"
+        }
       ]
     },
     {
