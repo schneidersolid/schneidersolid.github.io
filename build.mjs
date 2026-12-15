@@ -18,7 +18,8 @@ const slugify = (t) =>
   String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 // a credit with `page` shares another credit's page (e.g. a film and its series): own CV line, one page
-credits.forEach((c) => { c.slug = c.page || c.slug || slugify(c.title); });
+// `noPage`: listed in the production CV as plain text, without its own page
+credits.forEach((c) => { c.slug = c.noPage ? '' : c.page || c.slug || slugify(c.title); });
 const works = allWorks.filter((w) => w.visible).sort((a, b) => b.sortYear - a.sortYear);
 const threadBySlug = Object.fromEntries(threads.map((t) => [t.slug, t]));
 const exhibitionById = Object.fromEntries(exhibitions.map((e) => [e.id, e]));
@@ -373,7 +374,7 @@ function workPage(w, i) {
 // ---------- production work page ----------
 const productionOrder = () => {
   const out = [];
-  groups.forEach((g) => credits.filter((c) => c.group === g && !c.page).sort((a, b) => b.sortYear - a.sortYear).forEach((c) => out.push(c)));
+  groups.forEach((g) => credits.filter((c) => c.group === g && !c.page && !c.noPage).sort((a, b) => b.sortYear - a.sortYear).forEach((c) => out.push(c)));
   return out;
 };
 
