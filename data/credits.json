@@ -262,21 +262,21 @@
     {
       "title": "Boiler Room × adidas Originals: Future Shift",
       "italic": false,
-      "role": "Creative producer, account manager",
+      "role": "Broadcast producer, creative producer, account manager",
       "years": "2016",
       "sortYear": 2016,
       "group": "TV & Broadcast",
       "platform": "Boiler Room",
       "director": "",
-      "keyFact": "Live event and broadcast, 500,000 viewers online; three-part web documentary series",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
       ],
       "featured": false,
       "visible": true,
-      "format": "Live event, online broadcast & documentary series",
-      "description": "Event and live stream for Russia's post-internet music scene: 1,500 guests, Clams Casino headlining, 500,000 viewers online.\n\nAs a part of the Future Shift campaign a digital platform was launched, featuring a series of web-documentaries. Each one tells a story of the artist communities who performed at the main Boiler Room event, explaining the phenomena of extreme popularity across the country of the groups of really young musicians enabled by the internet.",
+      "format": "Online broadcast, archive & documentary series",
+      "description": "Boiler Room is a global online music broadcasting platform. The concept of Future Shift event and broadcast was emerging post-internet scene in Russia featuring three main underground music communities - YungRussia, Hyperboloid Records and より多くの愛. A party for 1500 guests was held at a secret location with Clams Casino as headliner and a live stream of the event. Various art installations were spread out through the venue. The live broadcast has drawn audience of 500 000 active users, and is now available to watch as an archive.\n\nAs a part of the Future Shift campaign a digital platform was launched, featuring a series of web-documentaries. Each one tells a story of the artist communities who performed at the main Boiler Room event, explaining the phenomena of extreme popularity across the country of the groups of really young musicians enabled by the internet.",
       "episodes": [
         {
           "title": "Part 1: YungRussia",
@@ -294,10 +294,47 @@
           "text": "In the third part of our Future Shift film series with Adidas Originals, we meet the faces behind Moscow-based experimental electronic community よ り 多 く の 愛, which became famous for their parties W17chøu7 (Witchout) and Skotoboynia (Slaughterhouse).\n\nThey’ve gathered a huge following for their famous raves in Moscow's industrial zones, with 100% of the music created by their own union of artists. Thanks to the bright style and unbanal concept, the community has gained wide recognition in Russia and beyond. Today, they have expanded the limits of their parties and become a distinctive scene in their own right."
         }
       ],
-      "credits": [
-        "Documentary series directed by Timothy George Kelly",
-        "Alisa Lyudinshina — creative producer, account manager",
-        "Boiler Room × adidas Originals"
+      "links": [
+        {
+          "label": "Watch Clams Casino",
+          "url": "https://www.youtube.com/watch?v=CSE-DvTduko"
+        },
+        {
+          "label": "Watch Koloah",
+          "url": "https://www.dailymotion.com/video/ktNhVOjrlCPGGej9ih0"
+        },
+        {
+          "label": "Watch Summer of Haze",
+          "url": "https://www.dailymotion.com/video/k2RrZl2S9I1UiBj9ilJ"
+        },
+        {
+          "label": "Watch HKG Knights",
+          "url": "https://www.dailymotion.com/video/k6ergjzmfQF9Oej9hRG"
+        },
+        {
+          "label": "Watch King Plague",
+          "url": "https://www.dailymotion.com/video/k2fg0FA0iXagPgj9i90"
+        },
+        {
+          "label": "Watch YungRussia collective",
+          "url": "https://www.dailymotion.com/video/k4KDFkojn0upTsjdcO2"
+        }
+      ],
+      "creditBlocks": [
+        {
+          "heading": "Live event & online broadcast",
+          "lines": [
+            "Directed by Zoya Bassi",
+            "Alisa Lyudinshina — broadcast producer"
+          ]
+        },
+        {
+          "heading": "Documentary series",
+          "lines": [
+            "Directed by Timothy George Kelly",
+            "Alisa Lyudinshina — creative producer, account manager"
+          ]
+        }
       ]
     },
     {
