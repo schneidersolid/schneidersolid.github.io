@@ -13,6 +13,11 @@ const { formats, works: allWorks, collective } = read('works.json');
 const exhibitions = read('exhibitions.json');
 
 const credits = allCredits.filter((c) => c.visible);
+// each production work gets its own page at /production/<slug>/
+const slugify = (t) =>
+  String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+credits.forEach((c) => { c.slug = c.slug || slugify(c.title); });
 const works = allWorks.filter((w) => w.visible).sort((a, b) => b.sortYear - a.sortYear);
 const threadBySlug = Object.fromEntries(threads.map((t) => [t.slug, t]));
 const exhibitionById = Object.fromEntries(exhibitions.map((e) => [e.id, e]));
@@ -42,7 +47,7 @@ const para = (text, fallback) =>
 
 const creditTitle = (c) => {
   const t = c.italic ? `<em>${esc(c.title)}</em>` : esc(c.title);
-  return c.link ? `<a href="${esc(c.link)}" rel="noopener">${t}</a>` : t;
+  return c.slug ? `<a href="/production/${c.slug}/">${t}</a>` : t;
 };
 const threadTags = (slugs) =>
   slugs.length
@@ -362,6 +367,39 @@ function workPage(w, i) {
 </article>`;
 }
 
+// ---------- production work page ----------
+const productionOrder = () => {
+  const out = [];
+  groups.forEach((g) => credits.filter((c) => c.group === g).sort((a, b) => b.sortYear - a.sortYear).forEach((c) => out.push(c)));
+  return out;
+};
+
+function productionPage(c, i, list) {
+  const prev = list[i - 1];
+  const next = list[i + 1];
+  const t = (x) => (x.italic ? `<em>${esc(x.title)}</em>` : esc(x.title));
+  const creditsList = [
+    c.director && `<li>Director: ${esc(c.director)}</li>`,
+    c.platform && `<li>${esc(c.platform)}</li>`,
+    c.role && `<li>${esc(N.production)}: ${esc(c.role)}</li>`,
+  ].filter(Boolean).join('');
+  return `<article class="work">
+  <header>
+    <h1>${t(c)}</h1>
+    <p class="work-meta">${esc(join_([c.years, c.format, c.group]))}</p>
+  </header>
+  ${embed({ title: c.title, video: c.video || c.link })}
+  ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
+  ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
+  ${c.link ? `<p class="ext-links"><a href="${esc(c.link)}" rel="noopener">Watch</a></p>` : ''}
+  ${creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}
+  <nav class="prev-next">
+    ${prev ? `<a href="/production/${prev.slug}/">← ${t(prev)}</a>` : `<a href="/production/">← ${esc(P.title)}</a>`}
+    ${next ? `<a href="/production/${next.slug}/">${t(next)} →</a>` : '<span></span>'}
+  </nav>
+</article>`;
+}
+
 function linkList(links = []) {
   return links.length
     ? `<p class="ext-links">${links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`
@@ -460,10 +498,14 @@ write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticInd
 works.forEach((w, i) =>
   write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic' })));
 if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
+{
+  const list = productionOrder();
+  list.forEach((c, i) => write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: productionPage(c, i, list), voice: 'production', description: c.description || site.description })));
+}
 threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: '/threads/', body: threadPage(t) })));
 write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
 write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
 write('404.html', page({ title: 'Page not found', path: '/404', body: `<h1>Page not found</h1>\n<p><a href="/">Back to the home page</a></p>` }));
 
-const count = 6 + works.length + threads.length + (collective ? 1 : 0);
+const count = 6 + credits.length + works.length + threads.length + (collective ? 1 : 0);
 console.log(`Built ${count} pages into ${OUT}/`);

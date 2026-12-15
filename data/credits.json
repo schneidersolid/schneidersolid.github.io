@@ -58,7 +58,9 @@
         "archive-memory"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "format": "Documentary feature, 135 min",
+      "description": "How US leaders responded to genocide and mass atrocities after the Cold War, told through in-depth interviews, rare archival footage and CGI."
     },
     {
       "title": "The Human Factor",
@@ -75,7 +77,9 @@
         "archive-memory"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Documentary feature",
+      "description": "American negotiators look back on three decades of Middle East peace efforts."
     },
     {
       "title": "Generation P",
@@ -90,7 +94,9 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Special media project",
+      "description": "A journey across Russia profiling the generation that has lived its whole life under Putin."
     },
     {
       "title": "INRUSSIA × Gosha Rubchinskiy",
@@ -105,7 +111,9 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Photobooks & documentaries",
+      "description": "Photobook series on Rubchinskiy's AW17 and SS18 shows, plus the documentaries Apart and РАССВЕТ."
     },
     {
       "title": "True Music: Nikita Zabelin",
@@ -122,7 +130,9 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Documentary series",
+      "description": "A profile of Techno Makes Sense founder Nikita Zabelin, ARMA17 and his work with Maya Jane Coles."
     },
     {
       "title": "Bonfires and Stars",
@@ -139,7 +149,9 @@
         "field-recording-place"
       ],
       "featured": true,
-      "visible": true
+      "visible": true,
+      "format": "Documentary, 56 min",
+      "description": "Musician Moa Pillar and Ored Recordings founder Bulat Khalilov travel to Kabardino-Balkaria and Adygea in search of traditional Circassian music."
     },
     {
       "title": "Viber Presents: Beats & Vibes",
@@ -156,7 +168,9 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "TV series & media campaign",
+      "description": "Original game show and multimedia platform for young rap artists, launching Viber's global Viber Presents campaign."
     },
     {
       "title": "Boiler Room × adidas Originals: Future Shift",
@@ -173,7 +187,9 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Live event & online broadcast",
+      "description": "Event and live stream for Russia's post-internet music scene: 1,500 guests, Clams Casino headlining, 500,000 viewers online. Three web documentaries about the young, internet-born music communities featured at Future Shift."
     },
     {
       "title": "adidas Originals — Fanatic London",
@@ -205,7 +221,9 @@
         "field-recording-place"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Video editorial",
+      "description": "Two video essays recording rare Circassian folk music in remote Caucasus villages."
     },
     {
       "title": "Geometry of Now × syg.ma; Hosting the Inhuman × syg.ma",
@@ -222,7 +240,9 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Special media project",
+      "description": "Media project for a week-long sound festival: artist interviews, essays and a mix series. Artists, researchers and philosophers on material objects, non-human life and environment."
     },
     {
       "title": "Beat Film Festival",
@@ -239,7 +259,9 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Documentary film festival",
+      "description": "One of Russia's largest documentary festivals on music and culture: 20,000 attendees in Moscow and 10,000 in the regions."
     },
     {
       "title": "Renessence",
@@ -256,7 +278,9 @@
         "music-sound-culture"
       ],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Music video",
+      "description": "A music video for Art Crime’s track Renessence, set in a quarry outside Moscow, documenting the journey to the dark essence of an intimate relationship. Premiered in The Calvert Journal."
     },
     {
       "title": "adidas Originals — 50 Stories / Superstar; Service Plan campaign",
@@ -271,7 +295,9 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Interactive website & campaign",
+      "description": "Fifty success stories of artists, athletes, founders and chefs for the global Supercolor campaign."
     },
     {
       "title": "Irish Film Festival Moscow",
@@ -286,7 +312,9 @@
       "link": "",
       "threads": [],
       "featured": false,
-      "visible": true
+      "visible": true,
+      "format": "Film festival",
+      "description": "Award-winning Irish features and comedy, part of Russia's largest Irish arts festival (15,000+ visitors)."
     }
   ]
 }
