@@ -395,7 +395,9 @@ function productionPage(c, i, list) {
   ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
   ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
   ${c.link ? `<p class="ext-links"><a href="${esc(c.link)}" rel="noopener">Watch</a></p>` : ''}
-  ${creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}
+  ${c.creditBlocks
+    ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
+    : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}
   <nav class="prev-next">
     ${prev ? `<a href="/production/${prev.slug}/">← ${t(prev)}</a>` : `<a href="/production/">← ${esc(P.title)}</a>`}
     ${next ? `<a href="/production/${next.slug}/">${t(next)} →</a>` : '<span></span>'}

@@ -62,17 +62,29 @@
       "visible": true,
       "format": "Documentary feature, 135 min",
       "description": "The Corridors of Power is a riveting examination of how American leaders have responded to reports of genocide, war crimes and mass atrocities after the fall of the Soviet Union, when America stood as the only global superpower. By combining in-depth interviews with rare archival footage and state-of-the-art CGI animations, Moreh gives viewers the unique opportunity to peek behind the scenes and behind the headlines to better understand not the “what,” but the “why.” Featuring interviews with esteemed luminaries of US politics, the film reveals how our past mistakes can dictate our future.",
-      "credits": [
-        "Directed by Dror Moreh",
-        "Producers: Dror Moreh, Sol Goodman",
-        "Starring Meryl Streep",
-        "Editors: Assaf Lapid, Tali Helter Shenkar",
-        "Alisa Lyudinshina — line producer, head of archival research",
-        "Feature film (2022): ARTE / SWR and other European distributors",
-        "Series (2024): Corridors of Power: Should America Police the World?, BBC Storyville"
-      ],
       "pageYears": "2022–2024",
-      "pageFormat": "Documentary feature (135 min) and series"
+      "pageFormat": "Documentary feature (135 min) and series",
+      "creditBlocks": [
+        {
+          "heading": "The Corridors of Power, feature film (2022)",
+          "lines": [
+            "Directed by Dror Moreh",
+            "Alisa Lyudinshina — line producer, head of archival research",
+            "Released by ARTE / SWR and other European distributors"
+          ]
+        },
+        {
+          "heading": "Corridors of Power: Should America Police the World?, series (2024)",
+          "lines": [
+            "Directed by Dror Moreh",
+            "Producers: Dror Moreh, Sol Goodman",
+            "Starring Meryl Streep",
+            "Editors: Assaf Lapid, Tali Helter Shenkar",
+            "Alisa Lyudinshina — line producer, head of archival research",
+            "BBC Storyville"
+          ]
+        }
+      ]
     },
     {
       "title": "The Human Factor",

@@ -272,3 +272,7 @@ main section > ul > li { padding: 0.15rem 0; }
 .site-header nav .v-art { font-size: 1em; line-height: inherit; }
 .site-title { font-size: 1.05rem; font-weight: 500; line-height: 1.6; }
 .site-title .v-prod, .site-title .v-art { font-weight: 500; }
+
+/* production pages: separate credit blocks (e.g. film and series) */
+.credit-block{font-family:var(--f-prod);font-size:.8rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:1.4rem 0 .5rem}
+.credit-block:first-of-type{margin-top:.6rem}
