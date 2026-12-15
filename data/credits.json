@@ -525,7 +525,8 @@
       "featured": false,
       "visible": true,
       "format": "Film festival",
-      "description": "Award-winning Irish features and comedy, part of Russia's largest Irish arts festival (15,000+ visitors)."
+      "description": "Award-winning Irish features and comedy, part of Russia's largest Irish arts festival (15,000+ visitors).",
+      "noPage": true
     }
   ]
 }
