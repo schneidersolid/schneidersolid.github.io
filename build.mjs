@@ -515,6 +515,8 @@ if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.
   const list = productionOrder();
   list.forEach((c, i) => write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: productionPage(c, i, list), voice: 'production', description: c.description || site.description })));
 }
+// old production URLs keep working after a rename
+credits.forEach((c) => (c.oldSlugs || []).forEach((o) => write(`/production/${o}/`, `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/production/${c.slug}/"><link rel="canonical" href="/production/${c.slug}/"><title>${esc(c.title)}</title>`)));
 threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: '/threads/', body: threadPage(t) })));
 write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
 write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
