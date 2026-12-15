@@ -352,7 +352,7 @@ function workPage(w, i) {
       ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
       : w.role || w.collaborators.length
       ? `<section><h2>Credits</h2><ul>${
-          w.role ? `<li>${esc(w.creditedAs)}: ${esc(w.role)}</li>` : ''
+          w.role ? `<li>${esc(w.role)}: ${esc(w.creditedAs)}</li>` : ''
         }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
       : ''
   }
@@ -389,8 +389,8 @@ function productionPage(c, i, list) {
   const t = (x) => (x.italic ? `<em>${esc(x.title)}</em>` : esc(x.title));
   const creditsList = c.credits && c.credits.length ? c.credits.map((x) => `<li>${esc(x)}</li>`).join('') : [
     c.director && `<li>Director: ${esc(c.director)}</li>`,
-    c.platform && `<li>${esc(c.platform)}</li>`,
-    c.role && `<li>${esc(N.artistic)}: ${esc(c.role)}</li>`,
+    c.platform && `<li>Platform: ${esc(c.platform)}</li>`,
+    c.role && `<li>${esc(c.role)}: ${esc(N.artistic)}</li>`,
   ].filter(Boolean).join('');
   return `<article class="work">
   <header>
@@ -428,7 +428,7 @@ function collectivePage(c) {
   <div class="description">${para(c.description, 'Description of the group to come.')}</div>
   ${c.credits && c.credits.length
     ? `<section><h2>Credits</h2><ul>${c.credits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
-    : c.role ? `<section><h2>Credits</h2><ul><li>${esc(N.artistic)} — ${esc(c.role.toLowerCase())}</li></ul></section>` : ''}
+    : c.role ? `<section><h2>Credits</h2><ul><li>${esc(c.role)}: ${esc(N.artistic)}</li></ul></section>` : ''}
   ${linkList(c.links)}
   <section>
     <h2>Productions</h2>

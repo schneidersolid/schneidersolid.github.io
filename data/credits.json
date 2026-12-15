@@ -68,28 +68,28 @@
         {
           "heading": "The Corridors of Power, feature film (2022)",
           "lines": [
-            "Directed by Dror Moreh",
-            "Interviewees include Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
+            "Director: Dror Moreh",
+            "Interviewees (selection): Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
             "Producers: Vanessa Ciszewski, Estelle Fialon, Sol Goodman, Dror Moreh",
             "Line producers: Jennie Amias, Alisa Lyudinshina",
             "Archive producer: Eitan Amrami",
             "Director of photography: Kobi Zaig-Mendez",
             "Editors: Oron Adar, Stephan Krumbiegel",
             "Head of archival research: Morgane Barrier, Monika Preischl, Alisa Lyudinshina",
-            "Released by ARTE / SWR and other European distributors"
+            "Distribution: ARTE / SWR and other European distributors"
           ]
         },
         {
           "heading": "Corridors of Power: Should America Police the World?, series (2024)",
           "lines": [
-            "Directed by Dror Moreh",
+            "Director: Dror Moreh",
             "Producers: Dror Moreh, Sol Goodman",
-            "Starring Meryl Streep",
-            "Interviewees include Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
+            "Starring: Meryl Streep",
+            "Interviewees (selection): Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
             "Director of photography: Kobi Zaig-Mendez",
             "Editors: Assaf Lapid, Tali Helter Shenkar",
-            "Alisa Lyudinshina — line producer, head of archival research",
-            "BBC Storyville"
+            "Line producer, head of archival research: Alisa Lyudinshina",
+            "Broadcaster: BBC Storyville"
           ]
         }
       ],
@@ -114,12 +114,12 @@
       "format": "Documentary feature",
       "description": "The epic behind-the-scenes story of the United States' 30-year effort to secure peace in the Middle East. Recounted from the unique perspective of the American mediators on the frontlines.",
       "credits": [
-        "Directed by Dror Moreh",
+        "Director: Dror Moreh",
         "Producers: Teddy Leifer, Dror Moreh",
         "Director of photography: Kobi Zaig-Mendez",
         "Editor: Oron Adar",
-        "Alisa Lyudinshina — production manager",
-        "Released by Sony Pictures Classics"
+        "Production manager: Alisa Lyudinshina",
+        "Distribution: Sony Pictures Classics"
       ],
       "video": "https://www.youtube.com/watch?v=0eDVMfbZ1jU"
     },
@@ -140,7 +140,11 @@
       "featured": false,
       "visible": true,
       "format": "Web documentary",
-      "description": "Three generations of women across five Russian families talk about work, marriage, love and life in contemporary Russia."
+      "description": "Three generations of women across five Russian families talk about work, marriage, love and life in contemporary Russia.",
+      "credits": [
+        "Producer: Alisa Lyudinshina",
+        "Publisher: The Moscow Times"
+      ]
     },
     {
       "title": "Generation P",
@@ -176,8 +180,8 @@
         }
       ],
       "credits": [
-        "Alisa Lyudinshina — producer",
-        "The Moscow Times"
+        "Producer: Alisa Lyudinshina",
+        "Publisher: The Moscow Times"
       ]
     },
     {
@@ -258,8 +262,8 @@
       "format": "Documentary, 56 min",
       "description": "Moscow-based electronic musician Moa Pillar and the founder of the Ored Recordings label Bulat Khalilov go on a journey to the beautiful Kabardino-Balkaria and Adygeya.\n\nEach of them pursues personal goals, plunging into the world of the traditional Circassian music. Fedor is looking for a collaboration with local musicians, while Bulat increasingly questions the appropriateness of such an experiment.",
       "credits": [
-        "Directed by Sasha Voronov",
-        "Starring Bulat Khalilov, Fedor Pereverzev",
+        "Director: Sasha Voronov",
+        "Starring: Bulat Khalilov, Fedor Pereverzev",
         "Producer: Alisa Lyudinshina",
         "Executive producer: Pavel Karykhalin",
         "Director of photography: Ruslan Fedotov"
@@ -300,8 +304,8 @@
       "credits": [
         "Judges: Ligalize, Smoky Mo, L'One, Noize MC, Dzhigan, Alexey Dymarsky, Ruslan Munnibaev",
         "Music producers: DJ Nik-One, DJ Tactics",
-        "Alisa Lyudinshina — executive producer, creative producer",
-        "MTV Russia"
+        "Executive producer, creative producer: Alisa Lyudinshina",
+        "Broadcaster: MTV Russia"
       ]
     },
     {
@@ -348,15 +352,15 @@
         {
           "heading": "Live event & online broadcast",
           "lines": [
-            "Directed by Zoya Bassi",
-            "Alisa Lyudinshina — broadcast producer"
+            "Director: Zoya Bassi",
+            "Broadcast producer: Alisa Lyudinshina"
           ]
         },
         {
           "heading": "Documentary series",
           "lines": [
-            "Directed by Timothy George Kelly",
-            "Alisa Lyudinshina — creative producer"
+            "Director: Timothy George Kelly",
+            "Creative producer: Alisa Lyudinshina"
           ]
         }
       ]
@@ -408,7 +412,7 @@
         }
       ],
       "credits": [
-        "Alisa Lyudinshina — producer, photographer"
+        "Producer, photographer: Alisa Lyudinshina"
       ]
     },
     {
@@ -440,8 +444,8 @@
         }
       ],
       "credits": [
-        "Alisa Lyudinshina — editor, producer",
-        "syg.ma"
+        "Editor, producer: Alisa Lyudinshina",
+        "Publisher: syg.ma"
       ]
     },
     {
@@ -489,9 +493,9 @@
         }
       ],
       "credits": [
-        "Directed by Masha Kharitonova",
-        "Starring Anastasia Ivanova",
-        "Alisa Lyudinshina — producer",
+        "Director: Masha Kharitonova",
+        "Starring: Anastasia Ivanova",
+        "Producer: Alisa Lyudinshina",
         "Director of photography: Evgeny Rodin",
         "Music: Art Crime"
       ]
