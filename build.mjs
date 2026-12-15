@@ -424,8 +424,8 @@ function about() {
 </div>
 <div class="bio">
   ${para(a.opening, 'Opening sentence naming both practices as one.')}
-  ${para(a.artistic, 'Artistic paragraph, 60–80 words.')}
   ${para(a.production, 'Production paragraph, 60–80 words.')}
+  ${para(a.artistic, 'Artistic paragraph, 60–80 words.')}
 </div>
 <p class="languages">${esc(a.languages)}</p>
 <div class="cv-pair">
