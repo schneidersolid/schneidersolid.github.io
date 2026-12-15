@@ -87,12 +87,11 @@
       "featured": false,
       "visible": true,
       "video": "https://vimeo.com/1255613185",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [],
       "formatLine": "Audiovisual",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj"
       ],
       "formatDetail": "Video, stereo sound"
     },
@@ -123,12 +122,12 @@
       "featured": true,
       "visible": true,
       "video": "https://www.youtube.com/watch?v=8jJBxH_axEY",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [],
       "formatLine": "8-channel sound installation",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj",
+        "Green Through and Through exhibition, curated by Aya Miron"
       ],
       "videos": []
     },
@@ -221,13 +220,11 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [],
       "formatLine": "Performance, soundscape, album",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator",
-        "Relli de Vries — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj, Relli de Vries"
       ]
     },
     {
@@ -240,7 +237,7 @@
         "Installation"
       ],
       "duration": "25 min",
-      "description": "Field recordings and analog improvisations made at the HaDira residency in the Liebling Haus, exploring the sonic memories of the building and its surroundings and the line between the domestic and the urban, the public and the intimate. Commissioned by the Urban Artistic Hosting Platform for the UAHP at HaDira exhibition by Anat Litwin and Sally Krysztal, curated by Sabrina Cegla, it was pressed as a single-copy vinyl record and became the soundscape of Litwin's installation Field Bed.",
+      "description": "Field recordings and analog improvisations made at the HaDira residency in the Liebling Haus, exploring the sonic memories of the building and its surroundings and the line between the domestic and the urban, the public and the intimate. Commissioned by the Urban Artistic Hosting Platform for the UAHP at HaDira exhibition, it was pressed as a single-copy vinyl record and became the soundscape of Anat Litwin's installation Field Bed.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -258,7 +255,7 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Co-creator",
+      "role": "Artist",
       "links": [
         {
           "label": "Listen on Bandcamp",
@@ -267,8 +264,9 @@
       ],
       "formatLine": "Installation, soundscape, album",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Roni Hajaj",
+        "Exhibition artists: Anat Litwin, Sally Krysztal",
+        "Curator: Sabrina Cegla"
       ]
     },
     {
@@ -280,7 +278,7 @@
         "Audiovisual"
       ],
       "duration": "8:52",
-      "description": "Poet Zali Gurevitch and artist Roni Hajaj in conversation, interwoven with a piano improvisation stripped to the bare basics. Presented in the Back to Basics exhibition at Atelier Shemi.",
+      "description": "Poet Zali Gurevitch and artist Roni Hajaj in conversation, interwoven with a piano improvisation stripped to the bare basics.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -300,9 +298,7 @@
       "links": [],
       "formatLine": "Audiovisual installation",
       "credits": [
-        "Alisa Lyudinshina — co-creator",
-        "Zali Gurevitch — co-creator",
-        "Roni Hajaj — co-creator"
+        "Artists: Alisa Lyudinshina, Zali Gurevitch, Roni Hajaj"
       ]
     },
     {
