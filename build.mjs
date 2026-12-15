@@ -114,8 +114,8 @@ const signature = (voice) => {
 
 function page({ title, body, path, description = site.description, voice = '', home = false }) {
   const nav = [
-    ['/production/', P.title, 'v-prod'],
     ['/artistic/', A.title, 'v-art'],
+    ['/production/', P.title, 'v-prod'],
     ['/about/', 'About & Contact', ''],
   ]
     .map(([href, label, cls]) => `<a href="${href}" class="${cls}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
@@ -209,13 +209,13 @@ function home() {
     ${first ? `<p class="hero-now">${heroNow(first)}</p>` : ''}
     <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
     <div class="doors">
-      <a class="door door-production" href="/production/">
-        <span class="door-title v-prod">${esc(P.title)} →</span>
-        <span class="door-line">${esc(P.intro)}</span>
-      </a>
       <a class="door door-artistic" href="/artistic/">
         <span class="door-title v-art">${esc(A.title)} →</span>
         <span class="door-line">${esc(A.intro)}</span>
+      </a>
+      <a class="door door-production" href="/production/">
+        <span class="door-title v-prod">${esc(P.title)} →</span>
+        <span class="door-line">${esc(P.intro)}</span>
       </a>
     </div>
   </div>
