@@ -198,17 +198,20 @@ function home() {
   let i = Math.floor(Math.random() * pool.length);
   if (String(i) === last) i = (i + 1) % pool.length;
   try { sessionStorage.setItem('hero', i); } catch (e) {}
-  const hero = document.querySelector('.home-hero');
+  const hero = document.querySelector('.hero-frame');
   hero.insertAdjacentHTML('afterbegin', pool[i].m);
   hero.querySelector('.hero-now').innerHTML = pool[i].n;
 })();
 </script>`
     : '';
   return `<section class="home-hero">
-  ${media}
-  <div class="hero-inner">
-    ${first ? `<p class="hero-now">${heroNow(first)}</p>` : ''}
-    <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
+  <div class="hero-frame">
+    ${media}
+    <div class="hero-inner">
+      ${first ? `<p class="hero-now">${heroNow(first)}</p>` : ''}
+      <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
+    </div>
+  </div>
     <div class="doors">
       <a class="door door-artistic" href="/artistic/">
         <span class="door-title v-art">${esc(A.title)} →</span>
@@ -219,7 +222,6 @@ function home() {
         <span class="door-line">${esc(P.intro)}</span>
       </a>
     </div>
-  </div>
 </section>
 ${rotate}
 ${WAVE}
