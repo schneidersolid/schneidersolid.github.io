@@ -163,14 +163,36 @@
       "platform": "Boiler Room & Ballantine's",
       "director": "Sonny Walters",
       "keyFact": "",
-      "link": "",
+      "link": "https://www.youtube.com/watch?v=BOSfGkzHMRA",
       "threads": [
         "music-sound-culture"
       ],
       "featured": false,
       "visible": true,
       "format": "Documentary series",
-      "description": "A profile of Techno Makes Sense founder Nikita Zabelin, ARMA17 and his work with Maya Jane Coles."
+      "description": "A profile of Techno Makes Sense founder Nikita Zabelin, ARMA17 and his work with Maya Jane Coles. It was part of Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, which includes a Moscow episode.",
+      "creditBlocks": [
+        {
+          "heading": "True Music: Nikita Zabelin, behind the scenes",
+          "lines": [
+            "Series producer: Diogo Lopes",
+            "Director: Sonny Walters",
+            "Editor: Nathan Greenwood"
+          ]
+        },
+        {
+          "heading": "Maya Jane Coles' True Music journey with Boiler Room & Ballantine's, Moscow",
+          "lines": [
+            "Director: Ramone Anderson",
+            "Producer: Diogo Lopes",
+            "Production manager: Alisa Lyudinshina",
+            "Director of photography: Nathan Greenwood",
+            "Sound recordist: Ivan Merkulov",
+            "Editor: Nathan Greenwood",
+            "Sound mix: Juraj Rutsek"
+          ]
+        }
+      ]
     },
     {
       "title": "Bonfires and Stars",
