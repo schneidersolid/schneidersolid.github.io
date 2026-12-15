@@ -122,14 +122,15 @@
       ],
       "featured": true,
       "visible": true,
-      "video": "",
+      "video": "https://www.youtube.com/watch?v=8jJBxH_axEY",
       "role": "Co-creator",
       "links": [],
       "formatLine": "8-channel sound installation",
       "credits": [
         "Alisa Lyudinshina — co-creator",
         "Roni Hajaj — co-creator"
-      ]
+      ],
+      "videos": []
     },
     {
       "slug": "sepe",
