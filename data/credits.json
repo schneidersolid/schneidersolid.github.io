@@ -383,7 +383,7 @@
       "group": "Editorial",
       "platform": "",
       "director": "",
-      "keyFact": "Two video essays",
+      "keyFact": "",
       "link": "",
       "threads": [
         "field-recording-place"
@@ -391,7 +391,22 @@
       "featured": false,
       "visible": true,
       "format": "Video editorial",
-      "description": "Two video essays recording rare Circassian folk music in remote Caucasus villages."
+      "description": "An editorial about the ethnographic label Ored Recordings. Producer Bulat Khalilov on his label Ored Recordings and rediscovering the traditional music of the Caucasus.",
+      "episodes": [
+        {
+          "title": "“Song of the Battle of Kurkuzhin” (Кулкужын зауэ)",
+          "video": "https://www.youtube.com/watch?v=zFXpeevcthk",
+          "text": "“Song of the Battle of Kurkuzhin,” performed by Muhammad Batit, Zaur Kushkhov, and Arsen Zhilyayev; with appearances from Tembolat Kerefov, Betal Bekanov, Murat Shurdum, Bulat Khalilov, and Fedor Pereverzev."
+        },
+        {
+          "title": "“Song of the dog and the boar” (Хьэжъымрэ къожъымрэ)",
+          "video": "https://www.youtube.com/watch?v=P7JMubgOO1U",
+          "text": "“Song of the dog and the boar,” performed by Zaur Nagoev, Kazbek Nagarokov, Zaur Yusupov, and Ruslan Teshev. The \"Zhyyu\" ensemble performs a humorous Adyghe song about the rivalry between a hunting hound and a mother boar."
+        }
+      ],
+      "credits": [
+        "Alisa Lyudinshina — producer, photographer"
+      ]
     },
     {
       "title": "Geometry of Now × syg.ma; Hosting the Inhuman × syg.ma",
