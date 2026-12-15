@@ -262,7 +262,7 @@
     {
       "title": "Boiler Room × adidas Originals: Future Shift",
       "italic": false,
-      "role": "Broadcast producer, creative producer",
+      "role": "Creative producer, account manager",
       "years": "2016",
       "sortYear": 2016,
       "group": "TV & Broadcast",
@@ -275,8 +275,30 @@
       ],
       "featured": false,
       "visible": true,
-      "format": "Live event & online broadcast",
-      "description": "Event and live stream for Russia's post-internet music scene: 1,500 guests, Clams Casino headlining, 500,000 viewers online. Three web documentaries about the young, internet-born music communities featured at Future Shift."
+      "format": "Live event, online broadcast & documentary series",
+      "description": "Event and live stream for Russia's post-internet music scene: 1,500 guests, Clams Casino headlining, 500,000 viewers online.\n\nAs a part of the Future Shift campaign a digital platform was launched, featuring a series of web-documentaries. Each one tells a story of the artist communities who performed at the main Boiler Room event, explaining the phenomena of extreme popularity across the country of the groups of really young musicians enabled by the internet.",
+      "episodes": [
+        {
+          "title": "Part 1: YungRussia",
+          "video": "https://www.youtube.com/watch?v=ANlS9IdRVb0",
+          "text": "In the first of our Future Shift documentary series we speak to the artists who make up one of Russia's most vital collectives - YungRussia."
+        },
+        {
+          "title": "Part 2: Hyperboloid",
+          "video": "https://www.youtube.com/watch?v=2GMNXrnaGM0",
+          "text": "In the second part of our Future Shift film series we speak to the faces behind Moscow’s famous Hyperboloid Records. In this episode we hear from the likes of Pixelord, Dmitry Garin, Sergey Saburov and Summer of Haze about how the internet has affected their rise to the forefront of Russia’s underground electronic scene."
+        },
+        {
+          "title": "Part 3: より多くの愛",
+          "video": "https://www.youtube.com/watch?v=4Q7v2UBerGs",
+          "text": "In the third part of our Future Shift film series with Adidas Originals, we meet the faces behind Moscow-based experimental electronic community よ り 多 く の 愛, which became famous for their parties W17chøu7 (Witchout) and Skotoboynia (Slaughterhouse).\n\nThey’ve gathered a huge following for their famous raves in Moscow's industrial zones, with 100% of the music created by their own union of artists. Thanks to the bright style and unbanal concept, the community has gained wide recognition in Russia and beyond. Today, they have expanded the limits of their parties and become a distinctive scene in their own right."
+        }
+      ],
+      "credits": [
+        "Documentary series directed by Timothy George Kelly",
+        "Alisa Lyudinshina — creative producer, account manager",
+        "Boiler Room × adidas Originals"
+      ]
     },
     {
       "title": "adidas Originals — Fanatic London",

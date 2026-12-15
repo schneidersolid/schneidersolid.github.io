@@ -393,6 +393,7 @@ function productionPage(c, i, list) {
   </header>
   ${embed({ title: c.title, video: c.video || c.link })}
   ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
+  ${(c.episodes || []).map((e) => `<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
   ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
   ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
   ${c.creditBlocks
