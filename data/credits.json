@@ -109,7 +109,15 @@
       "featured": false,
       "visible": true,
       "format": "Documentary feature",
-      "description": "American negotiators look back on three decades of Middle East peace efforts."
+      "description": "The epic behind-the-scenes story of the United States' 30-year effort to secure peace in the Middle East. Recounted from the unique perspective of the American mediators on the frontlines.",
+      "credits": [
+        "Directed by Dror Moreh",
+        "Producers: Teddy Leifer, Dror Moreh",
+        "Director of photography: Kobi Zaig-Mendez",
+        "Editor: Oron Adar",
+        "Alisa Lyudinshina — production manager",
+        "Released by Sony Pictures Classics"
+      ]
     },
     {
       "title": "Generation P",
