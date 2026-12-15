@@ -417,7 +417,7 @@
       "group": "Editorial",
       "platform": "syg.ma",
       "director": "",
-      "keyFact": "Geometry of Now curated by Mark Fell for V-A-C Foundation",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
@@ -425,11 +425,15 @@
       "featured": false,
       "visible": true,
       "format": "Special media project",
-      "description": "Media project for a week-long sound festival: artist interviews, essays and a mix series. Artists, researchers and philosophers on material objects, non-human life and environment.",
+      "description": "Geometry of Now: a media project for a week-long sound festival curated by Mark Fell for V-A-C Foundation, with artist interviews, essays and a mix series.\n\nHosting the Inhuman is a multidisciplinary art project that investigates the relationship between material objects, non-human forms of life and the environment including an exhibition, film screenings, a series of talks, and an extensive program of live performances. syg.ma has produced a special media project that introduced artists, researchers, philosophers and musicians sharing insights into their practice.",
       "links": [
         {
           "label": "Geometry of Now on syg.ma",
           "url": "https://syg.ma/tags/%20geometry%20of%20now"
+        },
+        {
+          "label": "Hosting the Inhuman on syg.ma",
+          "url": "https://syg.ma/hosting-the-inhuman"
         }
       ],
       "credits": [
