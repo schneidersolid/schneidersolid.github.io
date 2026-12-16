@@ -53,7 +53,12 @@
 
   #tray .thumbs { background: var(--card); border: 1px dashed var(--line); border-radius: 8px; }
   #tray .empty { color: var(--muted); padding: 10px; }
-  .add-row { width: 100%; padding: 8px; border-style: dashed; color: var(--muted); }
+  .adds { display: flex; gap: 8px; }
+  .add-row { flex: 1; padding: 8px; border-style: dashed; color: var(--muted); }
+  .row.text { border-style: dashed; }
+  .row.text .tag { flex: 1; color: var(--muted); }
+  .text-fields { display: grid; gap: 6px; padding: 8px; }
+  .text-fields input, .text-fields textarea { width: 100%; background: #0f0f0f; border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; color: inherit; resize: vertical; }
 
   #detail { background: var(--card); border: 1px solid var(--accent); border-radius: 8px; padding: 10px; margin-top: 12px; display: grid; gap: 8px; }
   #detail[hidden] { display: none; }
@@ -79,9 +84,9 @@
 </header>
 <main>
   <aside id="panel">
-    <p class="hint">Drop photos or short videos anywhere on this panel to add them. Drag thumbnails to change the order or move them between rows. Every change saves and redraws the page on the right.</p>
+    <p class="hint">Drop photos or short videos anywhere on this panel to add them. Drag thumbnails to change the order or move them between rows. Add a text block to split the photos into separate galleries with text between them. Every change saves and redraws the page on the right.</p>
     <div id="rows"></div>
-    <button class="add-row" id="addRow">+ Empty row</button>
+    <div class="adds"><button class="add-row" id="addRow">+ Photo row</button><button class="add-row" id="addText">+ Text between galleries</button></div>
     <div id="tray">
       <h2>Not used yet</h2>
       <div class="thumbs" data-tray></div>
@@ -153,7 +158,7 @@ function save() {
   status('Saving…', 'busy');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    const body = JSON.stringify({ rows: rows.filter((r) => r.items.length).map(clean) });
+    const body = JSON.stringify({ rows: rows.map(clean) });
     saving = saving.then(async () => {
       const res = await fetch(`/__api/gallery?key=${encodeURIComponent(key)}`, { method: 'POST', body });
       if (!res.ok) return status('Could not save. Is the editor still running in Terminal?', 'err');
@@ -164,6 +169,7 @@ function save() {
 }
 // keep only the fields that mean something for the layout
 function clean(r) {
+  if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return t; }
   const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
     const o = { file: it.file };
     if (it.caption) o.caption = it.caption;
@@ -192,6 +198,7 @@ function render() {
 }
 
 function rowEl(r, ri) {
+  if (r.layout === 'text') return textEl(r, ri);
   const meta = LAYOUTS.find((l) => l[0] === r.layout) || LAYOUTS[1];
   const box = el('div', { className: 'row' + (sel && sel.r === ri && sel.i == null ? ' sel' : '') });
   box.dataset.row = ri;
@@ -303,6 +310,29 @@ function move(a, b) {
 }
 
 $('#addRow').onclick = () => { rows.push({ layout: 'row', items: [] }); sel = { r: rows.length - 1 }; render(); };
+$('#addText').onclick = () => { rows.push({ layout: 'text', heading: '', text: '', items: [] }); sel = { r: rows.length - 1 }; render(); document.querySelector(`.row[data-row="${rows.length - 1}"] textarea`)?.focus(); };
+
+// a text block: everything above it and below it become separate galleries
+function textEl(r, ri) {
+  const box = el('div', { className: 'row text' + (sel && sel.r === ri ? ' sel' : '') });
+  box.dataset.row = ri;
+  const grip = el('span', { className: 'grip', textContent: '⋮⋮', title: 'Drag to move this text', draggable: true });
+  grip.ondragstart = (e) => { drag = { row: ri }; e.dataTransfer.setData('text/plain', 'row'); box.classList.add('dragging'); };
+  grip.ondragend = () => box.classList.remove('dragging');
+  const btn = (t, title, fn) => { const b = el('button', { textContent: t, title }); b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
+  const head = el('div', { className: 'row-head' }, grip, el('span', { className: 'num', textContent: ri + 1 }), el('span', { className: 'tag', textContent: 'Text' }),
+    btn('↑', 'Move up', () => move(ri, ri - 1)), btn('↓', 'Move down', () => move(ri, ri + 1)),
+    btn('✕', 'Remove this text', () => { rows.splice(ri, 1); sel = null; change(); }));
+  const h = el('input', { type: 'text', placeholder: 'Heading (optional)', value: r.heading || '' });
+  h.oninput = () => { r.heading = h.value; save(); };
+  const t = el('textarea', { rows: 5, placeholder: 'Text. Leave an empty line between paragraphs.', value: r.text || '' });
+  t.oninput = () => { r.text = t.value; save(); };
+  t.onfocus = h.onfocus = () => { if (!sel || sel.r !== ri) { sel = { r: ri }; document.querySelectorAll('.row.sel').forEach((n) => n.classList.remove('sel')); box.classList.add('sel'); renderDetail(); scrollPreviewTo(ri); } };
+  box.append(head, el('div', { className: 'text-fields' }, h, t));
+  box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
+  box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
+  return box;
+}
 
 // ---------- one selected photo ----------
 function renderDetail() {
@@ -397,7 +427,7 @@ function scrollPreviewTo(ri) {
   row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   highlight();
 }
-$('#jump').onclick = () => frame.contentDocument?.querySelector('.gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+$('#jump').onclick = () => frame.contentDocument?.querySelector('.gallery, .g-text')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 $('#desk').onclick = () => { $('#pv').classList.remove('phone'); $('#desk').classList.add('on'); $('#phone').classList.remove('on'); };
 $('#phone').onclick = () => { $('#pv').classList.add('phone'); $('#phone').classList.add('on'); $('#desk').classList.remove('on'); };
 $('#page').onchange = (e) => openPage(e.target.value);

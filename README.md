@@ -52,6 +52,8 @@ Then open http://localhost:4000, pick a page at the top, and drop photos (or sho
 | Grid, cropped | Equal cells in one shape (3:2, 1:1, 4:5…), choose the columns |
 | Large + small / Small + large | Two photos, the small one cropped to the large one's height |
 
+To split the photos into several galleries with text between them (gallery, text, gallery, text…), add a text block with **+ Text between galleries** and move it where you want it. It takes an optional heading and paragraphs separated by an empty line.
+
 Drag thumbnails to reorder them or move them between rows; drag a row by its ⋮⋮ handle. Click a photo (in the panel or in the preview) for its caption and, for cropped layouts, which part to keep. Every change saves straight away. The Phone button shows the page at phone width.
 
 The editor writes `data/galleries/<artistic|production>/<slug>.json` and keeps the photos in `static/images/gallery/<artistic|production>/<slug>/`. Commit both to publish. The editor itself runs only on your computer and is not part of the site. Stop it with Ctrl+C.

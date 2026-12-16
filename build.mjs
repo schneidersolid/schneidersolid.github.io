@@ -522,29 +522,41 @@ function galleryItem(key, it, { aspect = '', eager = false } = {}) {
   return `<figure class="g-item" style="${style}" data-file="${esc(it.file)}"><div class="g-media">${media}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
 }
 
+// rows of photos, split into separate galleries wherever a text block sits between them
 function gallery(kind, slug) {
   const key = galleryKey(kind, slug);
   const g = readGallery(key);
   if (!g || !(g.rows || []).length) return '';
-  const rows = g.rows
-    .map((r, i) => {
-      const layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
-      const items = (r.items || []).filter((it) => it && it.file);
-      // single-photo layouts show the first photo, large + small the first two
-      const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
-      items.splice(keep);
-      const aspect = layout === 'grid' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
-      const html = items.map((it) => galleryItem(key, it, { aspect })).filter(Boolean);
-      if (!html.length) return '';
-      const cols = layout === 'grid' ? ` style="--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)}"` : '';
-      return `<div class="g-row gl-${layout}${layout === 'full' ? ' bleed' : ''}${r.space ? ` g-space-${esc(r.space)}` : ''}" data-g-row="${i}"${cols}>
+  const out = [];
+  let run = [];
+  const flush = () => {
+    if (run.length) out.push(`<section class="gallery" aria-label="Photos">
+  ${run.join('\n  ')}
+</section>`);
+    run = [];
+  };
+  g.rows.forEach((r, i) => {
+    if (r.layout === 'text') {
+      if (!r.text && !r.heading) return;
+      flush();
+      out.push(`<div class="g-text description" data-g-row="${i}">${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
+      return;
+    }
+    const layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
+    const items = (r.items || []).filter((it) => it && it.file);
+    // single-photo layouts show the first photo, large + small the first two
+    const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
+    items.splice(keep);
+    const aspect = layout === 'grid' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
+    const html = items.map((it) => galleryItem(key, it, { aspect })).filter(Boolean);
+    if (!html.length) return;
+    const cols = layout === 'grid' ? ` style="--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)}"` : '';
+    run.push(`<div class="g-row gl-${layout}${layout === 'full' ? ' bleed' : ''}${r.space ? ` g-space-${esc(r.space)}` : ''}" data-g-row="${i}"${cols}>
     <div class="g-items">${html.join('')}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
-  </div>`;
-    })
-    .filter(Boolean);
-  return rows.length ? `<section class="gallery" aria-label="Photos">
-  ${rows.join('\n  ')}
-</section>` : '';
+  </div>`);
+  });
+  flush();
+  return out.join('\n  ');
 }
 
 // ---------- production work page ----------

@@ -431,6 +431,11 @@ main section > ul > li { padding: 0.15rem 0; }
 .gl-big-left .g-item:nth-child(2) .g-media > *, .gl-big-right .g-item:nth-child(1) .g-media > * { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .gl-big-left .g-item:nth-child(n+3), .gl-big-right .g-item:nth-child(n+3) { display: none; }
 
+/* a text block between galleries */
+.g-text { margin: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.gallery + .g-text, .g-text + .gallery { margin-top: 0; }
+.g-text h2 { margin-top: 0; }
+
 @media (max-width: 720px) {
   .gl-centre, .gl-left, .gl-right { width: 100%; }
   .gl-row .g-items:has(> :nth-child(3)) { flex-direction: column; align-items: stretch; }

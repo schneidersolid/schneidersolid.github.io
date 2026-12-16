@@ -85,9 +85,11 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/__api/gallery' && req.method === 'POST') {
       const g = JSON.parse((await body(req, 2e6)).toString('utf8'));
-      const rows = (g.rows || []).filter((r) => (r.items || []).length);
+      // empty rows are kept so that row numbers match the preview; the build skips them
+      const rows = g.rows || [];
+      const filled = rows.some((r) => (r.layout === 'text' ? r.text || r.heading : (r.items || []).length));
       mkdirSync(dirname(dataFile(key)), { recursive: true });
-      if (rows.length) writeFileSync(dataFile(key), JSON.stringify({ rows }, null, 2) + '\n');
+      if (filled) writeFileSync(dataFile(key), JSON.stringify({ rows }, null, 2) + '\n');
       else rmSync(dataFile(key), { force: true });
       const ok = await build();
       return send(res, ok ? 200 : 500, { ok });
