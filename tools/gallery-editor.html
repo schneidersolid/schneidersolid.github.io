@@ -112,6 +112,7 @@ const LAYOUTS = [
   ['right', 'Narrower, on the right', 1],
   ['row', 'Side by side, uncropped', 0],
   ['grid', 'Grid, cropped', 0],
+  ['slides', 'Slideshow, click through', 0],
   ['big-left', 'Large + small', 2],
   ['big-right', 'Small + large', 2],
 ];
@@ -150,6 +151,8 @@ async function openPage(k) {
   blockInfo = pg.blocks || {};
   const data = await (await fetch(`/__api/gallery?key=${encodeURIComponent(k)}`)).json();
   rows = (pg.rows || data.gallery.rows || []).map((r) => ({ ...r, items: r.items || [] }));
+  // older files said space: tight / loose
+  rows.forEach((r) => { if (r.space && !r.above) r.above = r.space === 'tight' ? '0' : 'l'; delete r.space; });
   photos = data.photos;
   render();
   reloadPreview(false);
@@ -178,8 +181,9 @@ function save() {
 }
 // keep only the fields that mean something for the layout
 function clean(r) {
-  if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; return b; }
-  if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return t; }
+  const sp = (o) => { if (r.above) o.above = r.above; if (r.below) o.below = r.below; return o; };
+  if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; return sp(b); }
+  if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return sp(t); }
   const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
     const o = { file: it.file };
     if (it.caption) o.caption = it.caption;
@@ -187,7 +191,9 @@ function clean(r) {
     return o;
   }) };
   if (r.layout === 'grid') { out.aspect = r.aspect || '3:2'; if (r.columns) out.columns = Number(r.columns); }
-  if (r.space) out.space = r.space;
+  if (r.layout === 'slides') { out.aspect = r.aspect || '3:2'; if (r.fit === 'crop') out.fit = 'crop'; }
+  if (r.above) out.above = r.above;
+  if (r.below) out.below = r.below;
   if (r.caption) out.caption = r.caption;
   return out;
 }
@@ -230,11 +236,14 @@ function rowEl(r, ri) {
     c.onchange = () => { r.columns = c.value ? Number(c.value) : undefined; change(); };
     opts.append(el('label', {}, 'Shape ', a), el('label', {}, 'Columns ', c));
   }
-  if (ri > 0) {
-    const s = el('select', {}, [['', 'normal'], ['tight', 'tight'], ['loose', 'loose']].map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r.space || '') })));
-    s.onchange = () => { r.space = s.value || undefined; change(); };
-    opts.append(el('label', {}, 'Space above ', s));
+  if (r.layout === 'slides') {
+    const a = el('select', {}, ASPECTS.map((v) => el('option', { value: v, textContent: v, selected: v === (r.aspect || '3:2') })));
+    a.onchange = () => { r.aspect = a.value; change(); };
+    const f = el('select', {}, [['', 'whole photo'], ['crop', 'fill (crop)']].map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r.fit || '') })));
+    f.onchange = () => { r.fit = f.value || undefined; change(); };
+    opts.append(el('label', {}, 'Frame ', a), el('label', {}, 'Show ', f));
   }
+  opts.append(...spaceEls(r));
   const thumbs = el('div', { className: 'thumbs' }, r.items.map((it, i) => thumbEl(it.file, { r: ri, i, caption: it.caption })));
   thumbs.dataset.row = ri;
   dropTarget(thumbs, ri);
@@ -322,6 +331,18 @@ function move(a, b) {
   change();
 }
 
+// space above and below a block; Auto keeps the usual spacing
+const SPACES = [['', 'auto'], ['0', 'none'], ['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']];
+function spaceEls(r) {
+  const pick = (k, label) => {
+    const x = el('select', { title: `Space ${label.toLowerCase()} this block` }, SPACES.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r[k] || '') })));
+    x.onchange = () => { r[k] = x.value || undefined; save(); };
+    x.onclick = (e) => e.stopPropagation();
+    return el('label', {}, `${label} `, x);
+  };
+  return [pick('above', 'Space above'), pick('below', 'below')];
+}
+
 // new rows go right below the selected block, or at the end
 const insertAt = () => (sel && rows[sel.r] ? sel.r + 1 : rows.length);
 $('#addRow').onclick = () => { const k = insertAt(); rows.splice(k, 0, { layout: 'row', items: [] }); sel = { r: k }; render(); document.querySelector(`.row[data-row="${k}"]`)?.scrollIntoView({ block: 'nearest' }); };
@@ -343,6 +364,7 @@ function blockEl(r, ri) {
     btn(r.hidden ? 'Show' : 'Hide', r.hidden ? 'Show this on the page' : 'Hide this from the page', () => { r.hidden = !r.hidden; sel = { r: ri }; change(); }));
   box.append(head);
   if (info.preview) box.append(el('div', { className: 'preview-text', textContent: info.preview }));
+  if (!r.hidden && !info.empty && !pinned) box.append(el('div', { className: 'row-opts' }, spaceEls(r)));
   box.onclick = () => { sel = { r: ri }; render(); scrollPreviewTo(ri); };
   box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
   box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
@@ -365,7 +387,7 @@ function textEl(r, ri) {
   const t = el('textarea', { rows: 5, placeholder: 'Text. Leave an empty line between paragraphs.', value: r.text || '' });
   t.oninput = () => { r.text = t.value; save(); };
   t.onfocus = h.onfocus = () => { if (!sel || sel.r !== ri) { sel = { r: ri }; document.querySelectorAll('.row.sel').forEach((n) => n.classList.remove('sel')); box.classList.add('sel'); renderDetail(); scrollPreviewTo(ri); } };
-  box.append(head, el('div', { className: 'text-fields' }, h, t));
+  box.append(head, el('div', { className: 'row-opts' }, spaceEls(r)), el('div', { className: 'text-fields' }, h, t));
   box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
   box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
   return box;
@@ -378,7 +400,7 @@ function renderDetail() {
   const r = rows[sel.r], it = r.items[sel.i];
   const cap = el('input', { type: 'text', value: it.caption || '', placeholder: 'Caption under this photo (optional)' });
   cap.oninput = () => { it.caption = cap.value; save(); };
-  const crops = r.layout === 'grid' || r.layout.startsWith('big-');
+  const crops = r.layout === 'grid' || r.layout.startsWith('big-') || (r.layout === 'slides' && r.fit === 'crop');
   const focus = el('select', {}, FOCUS.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (it.focus || '') })));
   focus.onchange = () => { it.focus = focus.value || undefined; save(); };
   const b = (t, fn) => { const x = el('button', { textContent: t }); x.onclick = fn; return x; };

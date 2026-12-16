@@ -449,7 +449,7 @@ function workPage(w, i) {
 // A page's gallery lives in data/galleries/<artistic|production>/<slug>.json and its photos in
 // static/images/gallery/<artistic|production>/<slug>/. Edit both with the gallery editor:
 // `node tools/gallery-editor.mjs`. Each row has a layout and one or more photos (or short .mp4 loops).
-const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'big-left', 'big-right'];
+const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'slides', 'big-left', 'big-right'];
 const GALLERY_ASPECTS = { '3:2': '3 / 2', '4:3': '4 / 3', '1:1': '1 / 1', '4:5': '4 / 5', '2:3': '2 / 3', '16:9': '16 / 9' };
 const GALLERY_FOCUS = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
 const VIDEO_EXT = ['mp4', 'webm', 'mov'];
@@ -544,6 +544,14 @@ function pageLayout(key, blocks) {
   return { seq };
 }
 
+// space above and below any block: none, S, M, L, XL (unset = the usual spacing)
+const SPACE = { 0: '0px', s: '0.75rem', m: '1.75rem', l: 'clamp(2.5rem, 6vw, 4rem)', xl: 'clamp(4rem, 10vw, 7rem)' };
+const spaceVars = (r) => {
+  const above = r.above ?? (r.space === 'tight' ? '0' : r.space === 'loose' ? 'l' : undefined);
+  return `${SPACE[above] ? `--above:${SPACE[above]};` : ''}${SPACE[r.below] ? `--below:${SPACE[r.below]};` : ''}`;
+};
+const styleAttr = (css) => (css ? ` style="${css}"` : '');
+
 function pageBody(key, blocks) {
   const { seq } = pageLayout(key, blocks);
   const byId = Object.fromEntries(blocks.map((b) => [b.id, b]));
@@ -554,9 +562,9 @@ function pageBody(key, blocks) {
     };
   }
   const out = [];
-  let run = [];
+  let run = [], slides = false;
   const flush = () => {
-    if (run.length) out.push(`<section class="gallery" aria-label="Photos">
+    if (run.length) out.push(`<section class="gallery flow-item" aria-label="Photos">
   ${run.join('\n  ')}
 </section>`);
     run = [];
@@ -566,13 +574,13 @@ function pageBody(key, blocks) {
       const b = byId[r.block];
       if (!b || r.hidden || !b.html) return;
       flush();
-      out.push(`<div class="page-block" data-g-row="${i}">${b.html}</div>`);
+      out.push(`<div class="page-block flow-item" data-g-row="${i}"${styleAttr(spaceVars(r))}>${b.html}</div>`);
       return;
     }
     if (r.layout === 'text') {
       if (!r.text && !r.heading) return;
       flush();
-      out.push(`<div class="g-text description" data-g-row="${i}">${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
+      out.push(`<div class="g-text description flow-item" data-g-row="${i}"${styleAttr(spaceVars(r))}>${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
       return;
     }
     let layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
@@ -581,17 +589,43 @@ function pageBody(key, blocks) {
     const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
     items.splice(keep);
     if (layout.startsWith('big-') && items.length < 2) layout = 'wide';
-    const aspect = layout === 'grid' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
+    const aspect = layout === 'grid' || layout === 'slides' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
     const html = items.map((it) => galleryItem(key, it, { aspect })).filter(Boolean);
     if (!html.length) return;
-    const cols = layout === 'grid' ? ` style="--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)}"` : '';
-    run.push(`<div class="g-row gl-${layout}${layout === 'full' ? ' bleed' : ''}${r.space ? ` g-space-${esc(r.space)}` : ''}" data-g-row="${i}"${cols}>
+    if (layout === 'slides') {
+      slides = true;
+      run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}" data-g-row="${i}" data-slides${styleAttr(spaceVars(r))}>
+    <div class="g-track"><div class="g-items" tabindex="0" aria-label="Slideshow">${html.join('')}</div>${html.length > 1 ? `<button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button>` : ''}</div>
+    <p class="g-count">${html.length > 1 ? `1 / ${html.length}` : ''}</p>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
+  </div>`);
+      return;
+    }
+    const cols = styleAttr(`${layout === 'grid' ? `--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)};` : ''}${spaceVars(r)}`);
+    run.push(`<div class="g-row gl-${layout}${layout === 'full' ? ' bleed' : ''}" data-g-row="${i}"${cols}>
     <div class="g-items">${html.join('')}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
   </div>`);
   });
   flush();
-  return out.join('\n  ');
+  if (slides) out.push(SLIDES_SCRIPT);
+  return `<div class="page-flow">
+  ${out.join('\n  ')}
+  </div>`;
 }
+
+// slideshow rows: arrows, keys and the counter; swiping is the browser's own scroll
+const SLIDES_SCRIPT = `<script>
+document.querySelectorAll('[data-slides]').forEach((row) => {
+  const track = row.querySelector('.g-items');
+  const n = track.children.length;
+  const count = row.querySelector('.g-count');
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (k) => track.scrollTo({ left: ((k + n) % n) * track.clientWidth, behavior: 'smooth' });
+  row.querySelector('.g-prev')?.addEventListener('click', () => go(at() - 1));
+  row.querySelector('.g-next')?.addEventListener('click', () => go(at() + 1));
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } });
+  track.addEventListener('scroll', () => { if (count && n > 1) count.textContent = (at() + 1) + ' / ' + n; }, { passive: true });
+});
+</script>`;
 
 // ---------- production work page ----------
 const productionOrder = () => {
