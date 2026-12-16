@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gallery editor</title>
+<title>Page editor</title>
 <style>
   :root { --bg: #0b0b0b; --panel: #141414; --card: #1c1c1c; --line: #2c2c2c; --text: #ece7dd; --muted: #9a9488; --accent: #e3b260; color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -56,6 +56,12 @@
   .adds { display: flex; gap: 8px; }
   .add-row { flex: 1; padding: 8px; border-style: dashed; color: var(--muted); }
   .row.text { border-style: dashed; }
+  .row.block { background: #161a1f; padding-bottom: 7px; }
+  .row.block .tag { flex: 1; min-width: 0; }
+  .row.block .tag b { font-weight: 500; }
+  .row.block .note { color: var(--muted); }
+  .row.block.off, .row.block.empty { opacity: .5; }
+  .preview-text { color: var(--muted); font-size: 12px; padding: 3px 8px 0 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row.text .tag { flex: 1; color: var(--muted); }
   .text-fields { display: grid; gap: 6px; padding: 8px; }
   .text-fields input, .text-fields textarea { width: 100%; background: #0f0f0f; border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; color: inherit; resize: vertical; }
@@ -74,7 +80,7 @@
 </head>
 <body>
 <header>
-  <h1>Gallery editor</h1>
+  <h1>Page editor</h1>
   <select id="page" aria-label="Page"></select>
   <button id="desk" class="on" title="Preview at computer width">Desktop</button>
   <button id="phone" title="Preview at phone width">Phone</button>
@@ -84,7 +90,7 @@
 </header>
 <main>
   <aside id="panel">
-    <p class="hint">Drop photos or short videos anywhere on this panel to add them. Drag thumbnails to change the order or move them between rows. Add a text block to split the photos into separate galleries with text between them. Every change saves and redraws the page on the right.</p>
+    <p class="hint">This list is the page, top to bottom. Drag blocks by ⋮⋮ (or use ↑↓) to change the order, and hide what you don't want. Drop photos or short videos anywhere on this panel to add them. New rows and text go below the block you selected. Every change saves and redraws the page on the right.</p>
     <div id="rows"></div>
     <div class="adds"><button class="add-row" id="addRow">+ Photo row</button><button class="add-row" id="addText">+ Text between galleries</button></div>
     <div id="tray">
@@ -115,7 +121,7 @@ const VIDEO = /\.(mp4|webm|mov)$/i;
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.flat().forEach((k) => k != null && e.append(k)); return e; };
 
-let pages = [], key = '', rows = [], photos = [], sel = null; // sel = { r, i } or { r }
+let blockInfo = {}, pages = [], key = '', rows = [], photos = [], sel = null; // sel = { r, i } or { r }
 let version = 0;
 
 const status = (t, cls = '') => { const s = $('#status'); s.textContent = t; s.className = cls; };
@@ -139,8 +145,11 @@ async function openPage(k) {
   history.replaceState(null, '', '#' + encodeURIComponent(k));
   const page = pages.find((p) => p.key === k);
   $('#open').href = page.url;
+  const fresh = await (await fetch('/__api/pages')).json();
+  const pg = fresh.find((p) => p.key === k) || page;
+  blockInfo = pg.blocks || {};
   const data = await (await fetch(`/__api/gallery?key=${encodeURIComponent(k)}`)).json();
-  rows = (data.gallery.rows || []).map((r) => ({ ...r, items: r.items || [] }));
+  rows = (pg.rows || data.gallery.rows || []).map((r) => ({ ...r, items: r.items || [] }));
   photos = data.photos;
   render();
   reloadPreview(false);
@@ -169,6 +178,7 @@ function save() {
 }
 // keep only the fields that mean something for the layout
 function clean(r) {
+  if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; return b; }
   if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return t; }
   const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
     const o = { file: it.file };
@@ -187,7 +197,7 @@ const change = () => { render(); save(); };
 function render() {
   const box = $('#rows');
   box.replaceChildren(...rows.map((r, ri) => rowEl(r, ri)));
-  if (!rows.length) box.append(el('p', { className: 'hint', textContent: 'No rows yet. Drop photos here, or click a photo under "Not used yet" to start a row.' }));
+  if (!rows.length) box.append(el('p', { className: 'hint', textContent: 'Nothing here yet. Drop photos here, or click a photo under "Not used yet" to start a row.' }));
   const u = used();
   const free = photos.filter((p) => !u.has(p.file));
   const tray = $('[data-tray]');
@@ -198,6 +208,7 @@ function render() {
 }
 
 function rowEl(r, ri) {
+  if (r.layout === 'block') return blockEl(r, ri);
   if (r.layout === 'text') return textEl(r, ri);
   const meta = LAYOUTS.find((l) => l[0] === r.layout) || LAYOUTS[1];
   const box = el('div', { className: 'row' + (sel && sel.r === ri && sel.i == null ? ' sel' : '') });
@@ -249,7 +260,7 @@ function thumbEl(file, { r, i, tray, caption } = {}) {
   t.ondragend = () => { drag = null; clearMarker(); };
   t.onclick = (e) => {
     e.stopPropagation();
-    if (tray) { rows.push({ layout: 'wide', items: [{ file }] }); sel = { r: rows.length - 1, i: 0 }; pendingRow = rows.length - 1; change(); }
+    if (tray) { const k = insertAt(); rows.splice(k, 0, { layout: 'wide', items: [{ file }] }); sel = { r: k, i: 0 }; pendingRow = k; change(); }
     else { sel = { r, i }; render(); scrollPreviewTo(r); }
   };
   return t;
@@ -301,6 +312,8 @@ trayBox.ondrop = (e) => {
 };
 
 function move(a, b) {
+  if (rows[0] && rows[0].block === 'stage' && b === 0) b = 1;
+  if (rows[a] && rows[a].block === 'stage') return;
   if (b < 0 || b >= rows.length || a === b) return;
   const [r] = rows.splice(a, 1);
   rows.splice(b, 0, r);
@@ -309,8 +322,32 @@ function move(a, b) {
   change();
 }
 
-$('#addRow').onclick = () => { rows.push({ layout: 'row', items: [] }); sel = { r: rows.length - 1 }; render(); };
-$('#addText').onclick = () => { rows.push({ layout: 'text', heading: '', text: '', items: [] }); sel = { r: rows.length - 1 }; render(); document.querySelector(`.row[data-row="${rows.length - 1}"] textarea`)?.focus(); };
+// new rows go right below the selected block, or at the end
+const insertAt = () => (sel && rows[sel.r] ? sel.r + 1 : rows.length);
+$('#addRow').onclick = () => { const k = insertAt(); rows.splice(k, 0, { layout: 'row', items: [] }); sel = { r: k }; render(); document.querySelector(`.row[data-row="${k}"]`)?.scrollIntoView({ block: 'nearest' }); };
+$('#addText').onclick = () => { const k = insertAt(); rows.splice(k, 0, { layout: 'text', heading: '', text: '', items: [] }); sel = { r: k }; render(); document.querySelector(`.row[data-row="${k}"] textarea`)?.focus(); };
+
+// a part of the page itself (video, description, credits…): move it or hide it
+function blockEl(r, ri) {
+  const info = blockInfo[r.block] || { label: r.block, preview: '' };
+  const pinned = r.block === 'stage';
+  const box = el('div', { className: 'row block' + (r.hidden ? ' off' : '') + (info.empty ? ' empty' : '') + (sel && sel.r === ri ? ' sel' : '') });
+  box.dataset.row = ri;
+  const btn = (t, title, fn) => { const b = el('button', { textContent: t, title }); b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
+  const grip = el('span', { className: 'grip', textContent: pinned ? '' : '⋮⋮', title: pinned ? 'Always at the top' : 'Drag to move', draggable: !pinned });
+  grip.ondragstart = (e) => { drag = { row: ri }; e.dataTransfer.setData('text/plain', 'row'); box.classList.add('dragging'); };
+  grip.ondragend = () => box.classList.remove('dragging');
+  const head = el('div', { className: 'row-head' }, grip, el('span', { className: 'num', textContent: ri + 1 }),
+    el('span', { className: 'tag' }, el('b', { textContent: info.label }), info.empty ? el('span', { className: 'note', textContent: ' · empty on this page' }) : r.hidden ? el('span', { className: 'note', textContent: ' · hidden' }) : ''),
+    pinned ? '' : btn('↑', 'Move up', () => move(ri, ri - 1)), pinned ? '' : btn('↓', 'Move down', () => move(ri, ri + 1)),
+    btn(r.hidden ? 'Show' : 'Hide', r.hidden ? 'Show this on the page' : 'Hide this from the page', () => { r.hidden = !r.hidden; sel = { r: ri }; change(); }));
+  box.append(head);
+  if (info.preview) box.append(el('div', { className: 'preview-text', textContent: info.preview }));
+  box.onclick = () => { sel = { r: ri }; render(); scrollPreviewTo(ri); };
+  box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
+  box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
+  return box;
+}
 
 // a text block: everything above it and below it become separate galleries
 function textEl(r, ri) {

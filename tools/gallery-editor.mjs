@@ -1,4 +1,5 @@
-// Gallery editor: arrange each page's photos and see the real page update as you go.
+// Page editor: arrange each work page's blocks (video, text, credits…) and photo galleries,
+// and see the real page update as you go.
 //
 //   node tools/gallery-editor.mjs        then open http://localhost:4000
 //
@@ -87,7 +88,7 @@ const server = createServer(async (req, res) => {
       const g = JSON.parse((await body(req, 2e6)).toString('utf8'));
       // empty rows are kept so that row numbers match the preview; the build skips them
       const rows = g.rows || [];
-      const filled = rows.some((r) => (r.layout === 'text' ? r.text || r.heading : (r.items || []).length));
+      const filled = rows.length > 0;
       mkdirSync(dirname(dataFile(key)), { recursive: true });
       if (filled) writeFileSync(dataFile(key), JSON.stringify({ rows }, null, 2) + '\n');
       else rmSync(dataFile(key), { force: true });
@@ -132,5 +133,5 @@ const server = createServer(async (req, res) => {
 
 await build();
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`\nGallery editor: http://localhost:${PORT}\n(Ctrl+C to stop)\n`);
+  console.log(`\nPage editor: http://localhost:${PORT}\n(Ctrl+C to stop)\n`);
 });

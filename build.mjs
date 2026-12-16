@@ -403,8 +403,28 @@ function workPage(w, i) {
   const ex = w.exhibitions.map((id) => exhibitionById[id]).filter(Boolean);
   const rel = related(w, 'work');
   const meta = esc(join_([w.year, (w.formatDetail || w.formatLine || w.formats.join(', ')), w.duration]));
-  const stage = w.loop || w.thumb;
-  return `${stage ? `<section class="work-stage bleed">
+  const key = galleryKey('artistic', w.slug);
+  const hasStage = !!(w.loop || w.thumb);
+  const stageOn = hasStage && !((readGallery(key) || {}).rows || []).some((r) => r.block === 'stage' && r.hidden);
+  const creditsHtml = w.credits && w.credits.length
+    ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
+    : w.role || w.collaborators.length
+    ? `<section><h2>Credits</h2><ul>${
+        w.role ? `<li>${esc(w.role)}: ${esc(w.creditedAs)}</li>` : ''
+      }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
+    : '';
+  const blocks = [
+    hasStage && { id: 'stage', label: 'Opening video with title (full screen)', preview: w.loop ? w.loop.split('/').pop() : 'still image', html: '' },
+    { id: 'video', label: w.video ? 'Main video' : 'Audio player', preview: w.video || w.audioEmbed, html: w.video || w.audioEmbed ? embed(w) : stageOn ? '' : embed(w) },
+    { id: 'description', label: 'Description', preview: w.description, html: `<div class="description">${para(w.description, 'Description to come.')}</div>` },
+    { id: 'videos', label: 'More videos', preview: (w.videos || []).map((v) => v.title).join(' · '), html: (w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('') },
+    { id: 'links', label: 'Links', preview: (w.links || []).map((l) => l.label).join(' · '), html: linkList(w.links), anchor: true },
+    { id: 'credits', label: 'Credits', preview: (w.credits || []).join(' · '), html: creditsHtml },
+    { id: 'specs', label: 'Technical specs', preview: w.techSpecs, html: w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : '' },
+    { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: ex.length ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${ex.map((e) => `<li>${esc(join_([e.title, e.venue, e.city, e.year], ', '))}</li>`).join('')}</ul></section>` : '' },
+    { id: 'related', label: 'Related', preview: w.threads.join(' · '), html: w.threads.length ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>` : '' },
+  ].filter(Boolean);
+  const body = `${stageOn ? `<section class="work-stage bleed">
   ${mediaEl(w, { eager: true })}
   <header class="work-stage-cap">
     <h1>${esc(w.title)}</h1>
@@ -412,42 +432,17 @@ function workPage(w, i) {
   </header>
 </section>
 ` : ''}<article class="work">
-  ${stage ? '' : `<header>
+  ${stageOn ? '' : `<header>
     <h1><em>${esc(w.title)}</em></h1>
     <p class="work-meta">${meta}</p>
   </header>`}
-  ${w.video || w.audioEmbed ? embed(w) : stage ? '' : embed(w)}
-  <div class="description">${para(w.description, 'Description to come.')}</div>
-  ${(w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('')}
-  ${gallery('artistic', w.slug)}
-  ${linkList(w.links)}
-  ${
-    w.credits && w.credits.length
-      ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
-      : w.role || w.collaborators.length
-      ? `<section><h2>Credits</h2><ul>${
-          w.role ? `<li>${esc(w.role)}: ${esc(w.creditedAs)}</li>` : ''
-        }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
-      : ''
-  }
-  ${w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : ''}
-  ${
-    ex.length
-      ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${ex
-          .map((e) => `<li>${esc(join_([e.title, e.venue, e.city, e.year], ', '))}</li>`)
-          .join('')}</ul></section>`
-      : ''
-  }
-  ${
-    w.threads.length
-      ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>`
-      : ''
-  }
+  ${pageBody(key, blocks)}
   <nav class="prev-next">
     ${prev ? `<a href="/artistic/${prev.slug}/">← <em>${esc(prev.title)}</em></a>` : '<span></span>'}
     ${next ? `<a href="/artistic/${next.slug}/"><em>${esc(next.title)}</em> →</a>` : '<span></span>'}
   </nav>
 </article>`;
+  return { body, stage: stageOn };
 }
 
 // ---------- photo galleries ----------
@@ -522,11 +517,42 @@ function galleryItem(key, it, { aspect = '', eager = false } = {}) {
   return `<figure class="g-item" style="${style}" data-file="${esc(it.file)}"><div class="g-media">${media}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
 }
 
-// rows of photos, split into separate galleries wherever a text block sits between them
-function gallery(kind, slug) {
-  const key = galleryKey(kind, slug);
-  const g = readGallery(key);
-  if (!g || !(g.rows || []).length) return '';
+// The page's own parts (video, description, credits…) are blocks; photo rows and text blocks sit
+// among them. A page's file in data/galleries/ lists them all in order. Without one, or for parts
+// it doesn't name yet, the usual order applies, with photos and text before the `anchor` block.
+const editorPages = {};
+function pageLayout(key, blocks) {
+  const rows = (readGallery(key) || {}).rows || [];
+  const named = rows.some((r) => r.layout === 'block');
+  let seq;
+  if (named) {
+    const have = new Set(blocks.map((b) => b.id));
+    seq = rows.filter((r) => r.layout !== 'block' || have.has(r.block));
+    const listed = new Set(seq.filter((r) => r.layout === 'block').map((r) => r.block));
+    blocks.forEach((b) => { if (!listed.has(b.id)) seq.push({ layout: 'block', block: b.id }); });
+  } else {
+    seq = [];
+    let placed = false;
+    blocks.forEach((b) => {
+      if (b.anchor && !placed) { seq.push(...rows); placed = true; }
+      seq.push({ layout: 'block', block: b.id });
+    });
+    if (!placed) seq.push(...rows);
+  }
+  // the opening video stays at the top
+  seq.sort((x, y) => (y.block === 'stage') - (x.block === 'stage'));
+  return { seq };
+}
+
+function pageBody(key, blocks) {
+  const { seq } = pageLayout(key, blocks);
+  const byId = Object.fromEntries(blocks.map((b) => [b.id, b]));
+  if (process.env.GALLERY_EDITOR) {
+    editorPages[key] = {
+      rows: seq,
+      blocks: Object.fromEntries(blocks.map((b) => [b.id, { label: b.label, preview: String(b.preview || '').slice(0, 140), empty: b.id !== 'stage' && !b.html }])),
+    };
+  }
   const out = [];
   let run = [];
   const flush = () => {
@@ -535,18 +561,26 @@ function gallery(kind, slug) {
 </section>`);
     run = [];
   };
-  g.rows.forEach((r, i) => {
+  seq.forEach((r, i) => {
+    if (r.layout === 'block') {
+      const b = byId[r.block];
+      if (!b || r.hidden || !b.html) return;
+      flush();
+      out.push(`<div class="page-block" data-g-row="${i}">${b.html}</div>`);
+      return;
+    }
     if (r.layout === 'text') {
       if (!r.text && !r.heading) return;
       flush();
       out.push(`<div class="g-text description" data-g-row="${i}">${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
       return;
     }
-    const layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
-    const items = (r.items || []).filter((it) => it && it.file);
+    let layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
+    const items = (r.items || []).filter((it) => it && it.file && existsSync(join('static', 'images', 'gallery', key, it.file)));
     // single-photo layouts show the first photo, large + small the first two
     const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
     items.splice(keep);
+    if (layout.startsWith('big-') && items.length < 2) layout = 'wide';
     const aspect = layout === 'grid' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
     const html = items.map((it) => galleryItem(key, it, { aspect })).filter(Boolean);
     if (!html.length) return;
@@ -575,20 +609,23 @@ function productionPage(c, i, list) {
     c.platform && `<li>Platform: ${esc(c.platform)}</li>`,
     c.role && `<li>${esc(c.role)}: ${esc(N.artistic)}</li>`,
   ].filter(Boolean).join('');
+  const links = [...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])];
+  const blocks = [
+    { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) },
+    { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
+    { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
+    { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: (c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('') },
+    { id: 'keyfact', label: 'Key fact', preview: c.keyFact, html: c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : '', anchor: true },
+    { id: 'credits', label: 'Credits', preview: c.creditBlocks ? c.creditBlocks.map((b) => b.heading).join(' · ') : (c.credits || []).join(' · '), html: c.creditBlocks
+      ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
+      : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : '' },
+  ];
   return `<article class="work">
   <header>
     <h1>${t(c)}</h1>
     <p class="work-meta">${esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]))}</p>
   </header>
-  ${embed({ title: c.title, video: c.video || c.link })}
-  ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
-  ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
-  ${(c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
-  ${gallery('production', c.slug)}
-  ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
-  ${c.creditBlocks
-    ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
-    : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}
+  ${pageBody(galleryKey('production', c.slug), blocks)}
   <nav class="prev-next">
     ${prev ? `<a href="/production/${prev.slug}/">← ${t(prev)}</a>` : `<a href="/production/">← ${esc(P.title)}</a>`}
     ${next ? `<a href="/production/${next.slug}/">${t(next)} →</a>` : '<span></span>'}
@@ -722,7 +759,7 @@ if (music) write('/music/', page({ title: 'Music', path: '/music/', body: musicP
 write('/production/', page({ title: P.title, path: '/production/', body: production(), voice: 'production' }));
 write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), voice: 'artistic' }));
 works.forEach((w, i) =>
-  write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: !!(w.loop || w.thumb) })));
+  { const wp = workPage(w, i); write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: wp.body, voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: wp.stage })); });
 if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
 {
   const list = productionOrder();
@@ -740,7 +777,7 @@ if (process.env.GALLERY_EDITOR) {
   const pages = [
     ...works.map((w) => ({ key: galleryKey('artistic', w.slug), title: w.title, year: w.year, url: `/artistic/${w.slug}/`, section: A.title })),
     ...productionOrder().map((c) => ({ key: galleryKey('production', c.slug), title: c.title, year: c.years, url: `/production/${c.slug}/`, section: P.title })),
-  ];
+  ].map((p) => ({ ...p, ...editorPages[p.key] }));
   mkdirSync(join(OUT, '__editor'), { recursive: true });
   writeFileSync(join(OUT, '__editor', 'pages.json'), JSON.stringify(pages));
 }
