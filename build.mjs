@@ -41,7 +41,22 @@ const findImage = (dir, name) => {
   }
   return '';
 };
-allWorks.forEach((w) => { w.still = w.still || findImage('works', w.slug); });
+const findVideo = (dir, name) => {
+  for (const ext of ['mp4', 'webm']) {
+    const rel = `images/${dir}/${name}.${ext}`;
+    if (existsSync(join('static', rel))) return rel;
+  }
+  return '';
+};
+// a work's moving image: a short muted loop at static/images/works/<slug>.mp4 (or the home hero one)
+// its still: static/images/works/<slug>.jpg, the home hero still, or the YouTube thumbnail
+const ytId = (v = '') => String(v).match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
+allWorks.forEach((w) => {
+  w.still = w.still || findImage('works', w.slug) || findImage('home/hero', w.slug);
+  w.loop = w.loop || findVideo('works', w.slug) || findVideo('home/hero', w.slug);
+  w.thumb = w.still ? `/${w.still}` : ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/hqdefault.jpg` : '';
+});
+const music = existsSync('data/music.json') ? read('music.json') : null;
 const cvExists = (path) => path && existsSync(join('static', path));
 const cvLink = (path, label) => (cvExists(path) ? `<a class="cv-link" href="/${esc(path)}">${esc(label)}</a>` : '');
 const para = (text, fallback) =>
@@ -83,6 +98,38 @@ function workRow(w, { titleOnly = false } = {}) {
 // thin waveform line used as a divider
 const WAVE = `<svg class="wave" viewBox="0 0 1184 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L40 24 L46 14 L52 34 L58 18 L64 30 L70 24 L180 24 L186 8 L192 40 L198 12 L204 36 L210 20 L216 28 L222 24 L420 24 L424 18 L428 30 L432 24 L600 24 L606 4 L612 44 L618 10 L624 38 L630 16 L636 32 L642 22 L648 26 L654 24 L880 24 L884 16 L888 32 L892 24 L1050 24 L1056 12 L1062 36 L1068 20 L1074 28 L1080 24 L1184 24"/></svg>`;
 
+// ---------- moving image ----------
+// a muted loop if the work has one, else its still drifting slowly, else an empty dark frame
+function mediaEl(w, { eager = false } = {}) {
+  if (w.loop)
+    return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
+  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" onerror="this.style.visibility='hidden'">`;
+  return `<div class="media media-empty" aria-hidden="true">${WAVE}</div>`;
+}
+const fmt = (w) => w.formatLine || (w.formats || []).join(', ');
+function tile(w) {
+  const href = w.href || `/artistic/${w.slug}/`;
+  return `<li class="tile" data-formats="${esc((w.formats || []).join('|'))}">
+  <a href="${esc(href)}">
+    <div class="tile-media">${mediaEl(w)}</div>
+    <div class="tile-cap"><span class="tile-title">${esc(w.title)}</span><span class="tile-meta">${esc(join_([w.year, fmt(w)]))}</span></div>
+  </a>
+</li>`;
+}
+// plays loops only while they are on screen; nothing moves for people who ask for reduced motion
+const AUTOPLAY_SCRIPT = `<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vids = document.querySelectorAll('video[data-autoplay]');
+  if (!('IntersectionObserver' in window)) { vids.forEach((v) => v.play().catch(() => {})); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.target.closest('.slide') && !e.target.closest('.slide.on')) return;
+    e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
+  }), { threshold: 0.25 });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>`;
+
 function workCard(w) {
   const img = w.still
     ? `<img src="/${esc(w.still)}" alt="" loading="lazy">`
@@ -120,10 +167,11 @@ const signature = (voice) => {
   return '';
 };
 
-function page({ title, body, path, description = site.description, voice = '', home = false }) {
+function page({ title, body, path, description = site.description, voice = '', home = false, stage = false }) {
   const nav = [
     ['/artistic/', A.title, 'v-art'],
     ['/production/', P.title, 'v-prod'],
+    ...(music ? [['/music/', 'Music', '']] : []),
     ['/about/', 'About & Contact', ''],
   ]
     .map(([href, label, cls]) => `<a href="${href}" class="${cls}"${path.startsWith(href) ? ' aria-current="page"' : ''}>${esc(label)}</a>`)
@@ -140,7 +188,7 @@ function page({ title, body, path, description = site.description, voice = '', h
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
   <link rel="stylesheet" href="/css/style.css?v=${CSS_VERSION}">
 </head>
-<body class="${home ? 'is-home' : ''} ${voice ? `voice-${voice}` : ''}">
+<body class="${join_([home && 'is-home', stage && 'has-stage', voice && `voice-${voice}`], ' ')}">
   <header class="site-header">
     <a class="site-title" href="/" aria-label="Home">${home ? `<span class="v-art">${esc(site.name)}</span>` : signature(voice) || `<span class="v-art">${esc(site.name)}</span>`}</a>
     <nav>
@@ -154,6 +202,7 @@ ${body}
     <p>${contactLinks()}</p>
     <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
   </footer>
+${AUTOPLAY_SCRIPT}
 </body>
 </html>
 `;
@@ -187,59 +236,75 @@ function heroPool() {
     .filter(Boolean);
 }
 
-const heroMedia = (h) =>
-  h.video
-    ? `<video class="hero-media" src="${esc(h.src)}" autoplay muted loop playsinline></video>`
-    : `<img class="hero-media" src="${esc(h.src)}" alt="" decoding="async">`;
-const heroNow = (h) => `Now showing — <a href="${esc(h.href)}"><em>${esc(h.title)}</em>, ${esc(h.year)}</a>`;
-
+// Full-screen stage: every file in the hero folder becomes a slide; they crossfade in turn,
+// starting from a different one on each visit.
 function home() {
   const pool = heroPool();
+  const slides = pool.map((h, i) => {
+    const w = allWorks.find((x) => `/artistic/${x.slug}/` === h.href);
+    const media = h.video
+      ? `<video class="media" src="${esc(h.src)}"${w && w.thumb ? ` poster="${esc(w.thumb)}"` : ''} muted loop playsinline preload="${i ? 'none' : 'auto'}" data-autoplay${i ? '' : ' autoplay'}></video>`
+      : `<img class="media drift" src="${esc(h.src)}" alt=""${i ? ' loading="lazy"' : ''} decoding="async">`;
+    return `<div class="slide${i ? '' : ' on'}" data-title="${esc(h.title)}" data-year="${esc(h.year)}" data-href="${esc(h.href)}" data-format="${esc(w ? fmt(w) : '')}" data-video="${h.video ? 1 : ''}">${media}</div>`;
+  });
   const first = pool[0];
-  const media = !first ? '' : pool.length > 1 ? `<noscript>${heroMedia(first)}</noscript>` : heroMedia(first);
-  const rotate = pool.length > 1
-    ? `<script>
-(() => {
-  const pool = ${JSON.stringify(pool.map((h) => ({ m: heroMedia(h), n: heroNow(h) }))).replace(/</g, '\\u003c')};
-  let last = null;
-  try { last = sessionStorage.getItem('hero'); } catch (e) {}
-  let i = Math.floor(Math.random() * pool.length);
-  if (String(i) === last) i = (i + 1) % pool.length;
-  try { sessionStorage.setItem('hero', i); } catch (e) {}
-  const hero = document.querySelector('.hero-frame');
-  hero.insertAdjacentHTML('afterbegin', pool[i].m);
-  hero.querySelector('.hero-now').innerHTML = pool[i].n;
-})();
-</script>`
-    : '';
-  return `<section class="home-hero">
-  <div class="hero-frame">
-    ${media}
-    <div class="hero-inner">
-      ${first ? `<p class="hero-now">${heroNow(first)}</p>` : ''}
-      <h1 class="hero-title">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
+  const firstW = first && allWorks.find((x) => `/artistic/${x.slug}/` === first.href);
+  const pad = (n) => String(n).padStart(2, '0');
+  const sel = works.slice(0, 7);
+  return `<section class="stage bleed" aria-label="Selected work">
+  <div class="slides">${slides.join('\n')}</div>
+  <div class="stage-cap">
+    <div class="stage-work">
+      ${pool.length > 1 ? `<p class="stage-count"><span class="stage-i">01</span> / ${pad(pool.length)}</p>` : ''}
+      ${first ? `<p class="stage-title"><a href="${esc(first.href)}">${esc(first.title)}</a></p>
+      <p class="stage-meta">${esc(join_([first.year, firstW ? fmt(firstW) : '']))}</p>` : ''}
     </div>
+    <h1 class="stage-line">${esc(HERO_LINE[0])} <em>${esc(HERO_LINE[1])}</em></h1>
   </div>
-    <div class="doors">
-      <a class="door door-artistic" href="/artistic/">
-        <span class="door-title v-art">${esc(A.title)} →</span>
-        <span class="door-line">${esc(A.intro)}</span>
-      </a>
-      <a class="door door-production" href="/production/">
-        <span class="door-title v-prod">${esc(P.title)} →</span>
-        <span class="door-line">${esc(P.intro)}</span>
-      </a>
-    </div>
+  <a class="stage-down" href="#works" aria-label="Scroll to works">↓</a>
 </section>
-${rotate}
-${WAVE}
-<section class="home-works">
-  <h2><a href="/artistic/">Recent works</a></h2>
-  <ul class="work-list">${works.slice(0, 5).map((w) => workRow(w, { titleOnly: true })).join('\n')}</ul>
-  <p class="home-more"><a href="/artistic/">All works →</a> <a href="/production/">Production credits →</a></p>
+${pool.length > 1 ? `<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const cap = document.querySelector('.stage-work');
+  const n = slides.length;
+  let i = Math.floor(Math.random() * n);
+  try { const s = sessionStorage.getItem('stage'); if (s !== null) i = (Number(s) + 1) % n || 0; } catch (e) {}
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (k) => {
+    i = (k + n) % n;
+    try { sessionStorage.setItem('stage', i); } catch (e) {}
+    slides.forEach((s, j) => {
+      s.classList.toggle('on', j === i);
+      const v = s.querySelector('video');
+      if (!v) return;
+      if (j === i && !still) { v.preload = 'auto'; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+    });
+    const d = slides[i].dataset;
+    cap.querySelector('.stage-i').textContent = String(i + 1).padStart(2, '0');
+    cap.querySelector('.stage-title a').textContent = d.title;
+    cap.querySelector('.stage-title a').href = d.href;
+    cap.querySelector('.stage-meta').textContent = [d.year, d.format].filter(Boolean).join(' · ');
+  };
+  show(i);
+  if (still) return;
+  let t;
+  const next = () => { clearTimeout(t); t = setTimeout(() => { show(i + 1); next(); }, slides[i].dataset.video ? 14000 : 7000); };
+  next();
+  document.querySelector('.stage').addEventListener('click', (e) => { if (e.target.closest('a')) return; show(i + 1); next(); });
+})();
+</script>` : ''}
+<section class="home-works" id="works">
+  <h2><a href="/artistic/">Selected works</a></h2>
+  <ul class="tiles">${sel.map(tile).join('\n')}</ul>
+  <p class="home-more"><a href="/artistic/">All works →</a></p>
 </section>
-<nav class="threads-strip" aria-label="Threads">${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('')}</nav>
-${STILL_SCRIPT}`;
+<nav class="doors" aria-label="Sections">
+  <a class="door" href="/artistic/"><span class="door-title">${esc(A.title)} →</span><span class="door-line">${esc(A.intro)}</span></a>
+  <a class="door" href="/production/"><span class="door-title">${esc(P.title)} →</span><span class="door-line">${esc(P.intro)}</span></a>
+  ${music ? `<a class="door" href="/music/"><span class="door-title">Music →</span><span class="door-line">${esc(music.line)}</span></a>` : ''}
+</nav>
+<nav class="threads-strip" aria-label="Threads">${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('')}</nav>`;
 }
 
 // shows a work's still faintly behind the list while its row is hovered
@@ -279,7 +344,7 @@ function indexRows() {
   const c = collective;
   if (!c) return works;
   const sortYear = Number(c.sortYear || String(c.years).match(/\d{4}(?!.*\d{4})/)?.[0] || 0);
-  const row = { slug: c.slug, title: c.title, year: c.years, formats: c.formats || ['Performance'], formatLine: c.formatLine || 'Performance group', still: c.still, sortYear };
+  const row = { slug: c.slug, title: c.title, year: c.years, formats: c.formats || ['Performance'], formatLine: c.formatLine || 'Performance group', still: c.still, thumb: c.still ? `/${c.still}` : '', sortYear };
   const i = works.findIndex((w) => (w.sortYear || 0) < sortYear);
   return i < 0 ? [...works, row] : [...works.slice(0, i), row, ...works.slice(i)];
 }
@@ -289,18 +354,17 @@ function artisticIndex() {
 <div class="filters" role="group" aria-label="Filter by format">
   <button type="button" aria-pressed="true" data-f="">All</button>${formats.map((f) => `<button type="button" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
 </div>
-<ul class="work-list">${indexRows().map(workRow).join('\n')}</ul>
+<ul class="tiles tiles-index">${indexRows().map(tile).join('\n')}</ul>
 <script>
 (() => {
   const buttons = document.querySelectorAll('.filters button');
   buttons.forEach((b) => b.addEventListener('click', () => {
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('.work-row').forEach((r) => { r.hidden = !!b.dataset.f && !r.dataset.formats.split('|').includes(b.dataset.f); });
+    document.querySelectorAll('.tile').forEach((r) => { r.hidden = !!b.dataset.f && !r.dataset.formats.split('|').includes(b.dataset.f); });
   }));
 })();
 </script>
-<p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>
-${STILL_SCRIPT}`;
+<p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>`;
 }
 
 // ---------- project page ----------
@@ -338,12 +402,21 @@ function workPage(w, i) {
   const next = works[i + 1];
   const ex = w.exhibitions.map((id) => exhibitionById[id]).filter(Boolean);
   const rel = related(w, 'work');
-  return `<article class="work">
-  <header>
-    <h1><em>${esc(w.title)}</em></h1>
-    <p class="work-meta">${esc(join_([w.year, (w.formatDetail || w.formatLine || w.formats.join(', ')), w.duration]))}</p>
+  const meta = esc(join_([w.year, (w.formatDetail || w.formatLine || w.formats.join(', ')), w.duration]));
+  const stage = w.loop || w.thumb;
+  return `${stage ? `<section class="work-stage bleed">
+  ${mediaEl(w, { eager: true })}
+  <header class="work-stage-cap">
+    <h1>${esc(w.title)}</h1>
+    <p class="work-meta">${meta}</p>
   </header>
-  ${embed(w)}
+</section>
+` : ''}<article class="work">
+  ${stage ? '' : `<header>
+    <h1><em>${esc(w.title)}</em></h1>
+    <p class="work-meta">${meta}</p>
+  </header>`}
+  ${w.video || w.audioEmbed ? embed(w) : stage ? '' : embed(w)}
   <div class="description">${para(w.description, 'Description to come.')}</div>
   ${(w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('')}
   ${linkList(w.links)}
@@ -462,6 +535,34 @@ ${para(t.description)}
 </div>`;
 }
 
+// ---------- music ----------
+// data/music.json: releases (each may point to an artistic work by `work` slug), live, label, listen links
+function musicPage() {
+  const m = music;
+  const rel = (m.releases || []).filter((r) => r.visible !== false).map((r) => {
+    const w = r.work && allWorks.find((x) => x.slug === r.work);
+    return { ...r, title: r.title || (w && w.title), year: r.year || (w && w.year), formats: [], formatLine: r.format,
+      href: r.work ? `/artistic/${r.work}/` : r.link || '', loop: w && w.loop, thumb: r.cover ? `/${r.cover}` : w ? w.thumb : '' };
+  });
+  return `<header class="music-head">
+  <h1>Music</h1>
+  ${para(m.intro)}
+</header>
+${rel.length ? `<section>
+  <h2 class="label">Releases</h2>
+  <ul class="tiles tiles-music">${rel.map((r) => tile(r)).join('\n')}</ul>
+</section>` : ''}
+${(m.live || []).length ? `<section>
+  <h2 class="label">Live</h2>
+  <ul class="credit-list">${m.live.map((l) => `<li class="credit"><div class="credit-line">${esc(l.title)}</div>${l.note ? `<div class="credit-sub">${esc(l.note)}</div>` : ''}</li>`).join('')}</ul>
+</section>` : ''}
+${m.label ? `<section>
+  <h2 class="label">Label</h2>
+  <p>${m.label.link ? `<a href="${esc(m.label.link)}" rel="noopener">${esc(m.label.name)}</a>` : esc(m.label.name)}${m.label.note ? ` · <span class="muted">${esc(m.label.note)}</span>` : ''}</p>
+</section>` : ''}
+${linkList(m.listen)}`;
+}
+
 // ---------- about ----------
 function about() {
   const a = site.about;
@@ -505,11 +606,12 @@ ${
 rmSync(OUT, { recursive: true, force: true });
 cpSync('static', OUT, { recursive: true });
 
-write('/', page({ title: '', path: '/', body: home(), home: true }));
+write('/', page({ title: '', path: '/', body: home(), home: true, stage: true }));
+if (music) write('/music/', page({ title: 'Music', path: '/music/', body: musicPage(), voice: 'music' }));
 write('/production/', page({ title: P.title, path: '/production/', body: production(), voice: 'production' }));
 write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), voice: 'artistic' }));
 works.forEach((w, i) =>
-  write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic' })));
+  write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: !!(w.loop || w.thumb) })));
 if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
 {
   const list = productionOrder();

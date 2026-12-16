@@ -21,7 +21,9 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 - Empty fields are simply left out of the page. Empty text that the page needs shows a grey placeholder.
 - CVs: put the PDFs at `static/cv/production-research.pdf` and `static/cv/artistic-practice.pdf`. The download links appear once the files exist.
 - Images: put stills in `static/images/` and set a work's `still` to e.g. `images/sepe.jpg`.
-- Homepage hero: put the selected images (or short muted .mp4 loops) in `static/images/home/hero/`, each named after its work's slug, e.g. `sepe.jpg`, `sepe-2.jpg`, `passing.mp4`. A different one is shown on each visit, with a "Now showing" link to that work. Only files in this folder are used.
+- Moving image: drop a short muted loop (5–15 s, about 1 MB, .mp4) at `static/images/works/<slug>.mp4` and a still at `static/images/works/<slug>.jpg`. The loop plays in the work's tile and at the top of its page; without one, the still drifts slowly; YouTube works fall back to their YouTube thumbnail.
+- Music page: `data/music.json` holds the releases (`work` points to an artistic work by slug, or give `title`, `year`, `link`, `cover`), live dates, the label and listen links.
+- Homepage hero: put the selected images (or short muted .mp4 loops) in `static/images/home/hero/`, each named after its work's slug, e.g. `sepe.jpg`, `sepe-2.jpg`, `passing.mp4`. They fill the whole screen and crossfade in turn, starting from a different one on each visit, with the work's title linking to it. Only files in this folder are used.
 
 ## Preview locally
 
