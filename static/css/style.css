@@ -466,6 +466,13 @@ main section > ul > li { padding: 0.15rem 0; }
 .gl-slides .g-count + .g-caption { margin-top: 0.2rem; }
 @media (hover: none) { .g-prev, .g-next { opacity: 0.7; width: 3rem; padding: 0 0.6rem; } }
 
+/* one large photo beside a column of the others, nothing cropped */
+.gl-stack .g-items > .g-item { flex: 1 1 0; min-width: 0; }
+.gl-stack .g-stack { flex: none; }
+.gl-stack .g-stack { display: flex; flex-direction: column; gap: var(--g-gap); }
+.gl-stack .g-stack .g-item { flex: none; }
+@media (max-width: 720px) { .gl-stack .g-items { flex-direction: column; } .gl-stack .g-items > .g-item { flex: none; } .gl-stack .g-stack { width: 100% !important; } }
+
 /* one large and one small photo; the small one is cropped to the large one's height */
 .gl-big-left .g-items, .gl-big-right .g-items { display: grid; grid-template-columns: 2fr 1fr; align-items: stretch; }
 .gl-big-right .g-items { grid-template-columns: 1fr 2fr; }

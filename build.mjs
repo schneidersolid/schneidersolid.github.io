@@ -459,7 +459,7 @@ function workPage(w, i) {
 // A page's gallery lives in data/galleries/<artistic|production>/<slug>.json and its photos in
 // static/images/gallery/<artistic|production>/<slug>/. Edit both with the gallery editor:
 // `node tools/gallery-editor.mjs`. Each row has a layout and one or more photos (or short .mp4 loops).
-const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'slides', 'big-left', 'big-right'];
+const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'slides', 'stack-left', 'stack-right', 'big-left', 'big-right'];
 const GALLERY_ASPECTS = { '3:2': '3 / 2', '4:3': '4 / 3', '1:1': '1 / 1', '4:5': '4 / 5', '2:3': '2 / 3', '16:9': '16 / 9' };
 const VIDEO_EXT = ['mp4', 'webm', 'mov'];
 
@@ -634,6 +634,25 @@ function pageBody(key, blocks) {
       run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}${players ? ' g-players' : ''}${x.bleed}" data-g-row="${i}" data-slides${x.attrs}${styleAttr(x.css)}>
     <div class="g-track"><div class="g-items" tabindex="0" aria-label="Slideshow">${html.join('')}</div>${html.length > 1 ? `<button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button>` : ''}</div>
     <p class="g-count">${html.length > 1 ? `1 / ${html.length}` : ''}</p>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
+  </div>`);
+      return;
+    }
+    if (layout.startsWith('stack-') && html.length > 1) {
+      // one large photo beside a column of the others, nothing cropped: the column's width is
+      // chosen so that its photos, stacked, come out exactly as tall as the large one
+      const ratio = (it) => {
+        if (it.url) return 16 / 9;
+        const f = join('static', 'images', 'gallery', key, it.file);
+        const sz = VIDEO_EXT.includes(it.file.split('.').pop().toLowerCase()) ? null : imageSize(f);
+        return sz ? sz.w / sz.h : 16 / 9;
+      };
+      const kept = items.filter((it) => galleryItem(key, it));
+      // big width W, column width w, gap g: W / rBig = w * sum(1 / r) + (n - 1) * g, and W + g + w = 100%
+      const rb = ratio(kept[0]), sum = kept.slice(1).reduce((a, it) => a + 1 / ratio(it), 0), n = kept.length - 1;
+      const x = boxAttrs(r);
+      const big = html[0], col = `<div class="g-stack" style="width:calc((100% - var(--g-gap) * ${(1 + rb * (n - 1)).toFixed(4)}) / ${(1 + rb * sum).toFixed(4)})">${html.slice(1).join('')}</div>`;
+      run.push(`<div class="g-row gl-stack gl-${layout}${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>
+    <div class="g-items">${layout === 'stack-left' ? big + col : col + big}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
   </div>`);
       return;
     }
