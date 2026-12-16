@@ -408,11 +408,19 @@ main section > ul > li { padding: 0.15rem 0; }
 }
 /* everything on a work page below the title is a column of blocks; each block brings its own
    space above and below (set per block in the page editor), and the two simply add up */
-.page-flow { display: flex; flex-direction: column; }
+.page-flow { display: flex; flex-direction: column; width: min(calc(100vw - 2 * var(--gap)), calc(var(--max-width) - 2 * var(--gap))); }
+.page-flow > .page-block { max-width: 56rem; }
+.page-flow .gallery { width: 100%; }
+/* a width chosen in the page editor: a share of the page width, sitting left, centre or right */
+.page-flow [data-w] { width: var(--w); max-width: none; }
+.page-flow [data-w="full"] { width: 100vw; }
+.page-flow [data-align="centre"] { align-self: center; }
+.page-flow [data-align="right"] { align-self: flex-end; }
+@media (max-width: 720px) { .page-flow [data-w]:not([data-w="full"]) { width: 100%; } }
 .flow-item { display: flow-root; margin: var(--above, 1.5rem) 0 var(--below, 1.5rem); }
 .flow-item > :first-child, .flow-item > :first-child > :first-child { margin-top: 0; }
 .flow-item > :last-child, .flow-item > :last-child > :last-child { margin-bottom: 0; }
-.gallery.flow-item { margin: 0.5rem 0; }
+.gallery.flow-item { margin: 0.5rem 0; display: flex; }
 .page-flow > .flow-item:first-child { margin-top: var(--above, 0px); }
 .g-row { margin: var(--above, clamp(0.75rem, 2vw, 1.5rem)) 0 var(--below, clamp(0.75rem, 2vw, 1.5rem)); }
 .g-items { display: flex; gap: var(--g-gap); align-items: flex-start; }

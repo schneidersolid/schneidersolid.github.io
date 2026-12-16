@@ -106,7 +106,7 @@
 </header>
 <main>
   <aside id="panel">
-    <p class="hint">This list is the page, top to bottom. Click Edit on a block to change its text. Drag blocks by ⋮⋮ (or use ↑↓) to change the order, and hide what you don't want. Drop photos or short videos anywhere on this panel to add them. New rows and text go below the block you selected. Every change saves and redraws the page on the right.</p>
+    <p class="hint">This list is the page, top to bottom. Width sets any block as a share of the page width, so a photo and a video at the same % line up exactly. Click Edit on a block to change its text. Drag blocks by ⋮⋮ (or use ↑↓) to change the order, and hide what you don't want. Drop photos or short videos anywhere on this panel to add them. New rows and text go below the block you selected. Every change saves and redraws the page on the right.</p>
     <details id="pagetext" open><summary>Title and details</summary><div class="text-fields" id="headFields"></div></details>
     <div id="rows"></div>
     <div class="adds"><button class="add-row" id="addRow">+ Photo row</button><button class="add-row" id="addText">+ Text between galleries</button></div>
@@ -199,7 +199,7 @@ function save() {
 }
 // keep only the fields that mean something for the layout
 function clean(r) {
-  const sp = (o) => { if (r.above) o.above = r.above; if (r.below) o.below = r.below; return o; };
+  const sp = (o) => { if (r.above) o.above = r.above; if (r.below) o.below = r.below; if (r.width) o.width = r.width; if (r.align && r.width && r.width !== 'full') o.align = r.align; return o; };
   if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; if (r.focus) b.focus = r.focus; return sp(b); }
   if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return sp(t); }
   const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
@@ -212,6 +212,8 @@ function clean(r) {
   if (r.layout === 'slides') { out.aspect = r.aspect || '3:2'; if (r.fit === 'crop') out.fit = 'crop'; }
   if (r.above) out.above = r.above;
   if (r.below) out.below = r.below;
+  if (r.width) out.width = r.width;
+  if (r.align && r.width && r.width !== 'full') out.align = r.align;
   if (r.caption) out.caption = r.caption;
   return out;
 }
@@ -399,8 +401,19 @@ function spaceEls(r) {
     x.onclick = (e) => e.stopPropagation();
     return el('label', {}, `${label} `, x);
   };
-  return [pick('above', 'Space above'), pick('below', 'below')];
+  const w = el('select', { title: 'Width, as a share of the page width' }, WIDTHS.map(([v, t]) => el('option', { value: v, textContent: t, selected: String(v) === String(r.width || '') })));
+  w.onchange = () => { r.width = w.value ? (w.value === 'full' ? 'full' : Number(w.value)) : undefined; change(); };
+  w.onclick = (e) => e.stopPropagation();
+  const out = [pick('above', 'Space above'), pick('below', 'below'), el('label', {}, 'Width ', w)];
+  if (r.width && r.width !== 'full') {
+    const a = el('select', {}, [['', 'left'], ['centre', 'centre'], ['right', 'right']].map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r.align || '') })));
+    a.onchange = () => { r.align = a.value || undefined; save(); };
+    a.onclick = (e) => e.stopPropagation();
+    out.push(el('label', {}, 'Sits ', a));
+  }
+  return out;
 }
+const WIDTHS = [['', 'auto'], ...[25, 33, 40, 50, 60, 66, 70, 75, 80, 90, 100].map((n) => [n, n + '%']), ['full', 'full screen']];
 
 // new rows go right below the selected block, or at the end
 const insertAt = () => (sel && rows[sel.r] ? sel.r + 1 : rows.length);

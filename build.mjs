@@ -574,6 +574,16 @@ const spaceVars = (r) => {
   return `${SPACE[above] ? `--above:${SPACE[above]};` : ''}${SPACE[r.below] ? `--below:${SPACE[r.below]};` : ''}`;
 };
 const styleAttr = (css) => (css ? ` style="${css}"` : '');
+// width of any block as a share of the page width (or full screen), and where it sits
+const boxAttrs = (r) => {
+  const w = r.width === 'full' ? 'full' : Number(r.width) > 0 && Number(r.width) <= 100 ? Math.round(Number(r.width)) : 0;
+  const al = ['centre', 'right'].includes(r.align) ? r.align : '';
+  return {
+    css: `${spaceVars(r)}${w && w !== 'full' ? `--w:${w}%;` : ''}`,
+    attrs: `${w ? ` data-w="${w}"` : ''}${al && w !== 'full' ? ` data-align="${al}"` : ''}`,
+    bleed: w === 'full' ? ' bleed' : '',
+  };
+};
 
 function pageBody(key, blocks) {
   const { seq } = pageLayout(key, blocks);
@@ -597,13 +607,15 @@ function pageBody(key, blocks) {
       const b = byId[r.block];
       if (!b || r.hidden || !b.html) return;
       flush();
-      out.push(`<div class="page-block flow-item" data-g-row="${i}"${styleAttr(spaceVars(r))}>${b.html}</div>`);
+      const x = boxAttrs(r);
+      out.push(`<div class="page-block flow-item${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>${b.html}</div>`);
       return;
     }
     if (r.layout === 'text') {
       if (!r.text && !r.heading) return;
       flush();
-      out.push(`<div class="g-text description flow-item" data-g-row="${i}"${styleAttr(spaceVars(r))}>${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
+      const x = boxAttrs(r);
+      out.push(`<div class="g-text description flow-item${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
       return;
     }
     let layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
@@ -618,14 +630,16 @@ function pageBody(key, blocks) {
     if (layout === 'slides') {
       slides = true;
       const players = items.some((it) => it.url);
-      run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}${players ? ' g-players' : ''}" data-g-row="${i}" data-slides${styleAttr(spaceVars(r))}>
+      const x = boxAttrs(r);
+      run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}${players ? ' g-players' : ''}${x.bleed}" data-g-row="${i}" data-slides${x.attrs}${styleAttr(x.css)}>
     <div class="g-track"><div class="g-items" tabindex="0" aria-label="Slideshow">${html.join('')}</div>${html.length > 1 ? `<button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button>` : ''}</div>
     <p class="g-count">${html.length > 1 ? `1 / ${html.length}` : ''}</p>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
   </div>`);
       return;
     }
-    const cols = styleAttr(`${layout === 'grid' ? `--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)};` : ''}${spaceVars(r)}`);
-    run.push(`<div class="g-row gl-${layout}${layout === 'full' ? ' bleed' : ''}" data-g-row="${i}"${cols}>
+    const x = boxAttrs(r);
+    const cols = `${x.attrs}${styleAttr(`${layout === 'grid' ? `--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)};` : ''}${x.css}`)}`;
+    run.push(`<div class="g-row gl-${layout}${layout === 'full' && !x.bleed ? ' bleed' : ''}${x.bleed}" data-g-row="${i}"${cols}>
     <div class="g-items">${html.join('')}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
   </div>`);
   });
