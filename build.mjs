@@ -289,7 +289,7 @@ ${pool.length > 1 ? `<script>
   show(i);
   if (still) return;
   let t;
-  const next = () => { clearTimeout(t); t = setTimeout(() => { show(i + 1); next(); }, slides[i].dataset.video ? 14000 : 7000); };
+  const next = () => { clearTimeout(t); t = setTimeout(() => { show(i + 1); next(); }, slides[i].dataset.video ? 28000 : 14000); };
   next();
   document.querySelector('.stage').addEventListener('click', (e) => { if (e.target.closest('a')) return; show(i + 1); next(); });
 })();
@@ -536,6 +536,70 @@ ${para(t.description)}
 }
 
 // ---------- music ----------
+// SoundCloud: the widget runs hidden and the page draws its own track list over it
+// (play/pause, time, a thin progress line). If the widget can't load, the plain player shows instead.
+function soundcloudPlayer(url) {
+  const src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&hide_related=true&color=%23ffffff`;
+  return `<section class="sc">
+  <h2 class="label">Listen</h2>
+  <ol class="sc-list"></ol>
+  <p class="sc-loading">Loading tracks from <a href="${esc(url)}" rel="noopener">SoundCloud</a>…</p>
+  <iframe class="sc-frame" src="${esc(src)}" allow="autoplay" title="SoundCloud player" loading="lazy"></iframe>
+</section>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(() => {
+  const box = document.querySelector('.sc');
+  const fallback = () => box.classList.add('sc-fallback');
+  if (!box || !window.SC) return fallback();
+  const list = box.querySelector('.sc-list');
+  const w = SC.Widget(box.querySelector('iframe'));
+  const time = (ms) => { const s = Math.round((ms || 0) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let cur = -1, done = false;
+  const timer = setTimeout(() => { if (!done) fallback(); }, 9000);
+  const render = (sounds) => {
+    done = true; clearTimeout(timer); box.classList.add('sc-ready');
+    sounds.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.className = 'sc-track';
+      li.innerHTML = '<button type="button" class="sc-play" aria-label="Play"></button><span class="sc-title"></span><span class="sc-time"></span><span class="sc-bar"><span></span></span>';
+      li.querySelector('.sc-title').textContent = s.title;
+      li.querySelector('.sc-time').textContent = time(s.duration || s.full_duration);
+      li.querySelector('.sc-play').addEventListener('click', () => { if (cur === i) w.toggle(); else { w.skip(i); } });
+      li.querySelector('.sc-bar').addEventListener('click', (e) => {
+        if (cur !== i) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        w.getDuration((d) => w.seekTo(d * (e.clientX - r.left) / r.width));
+      });
+      list.appendChild(li);
+    });
+  };
+  w.bind(SC.Widget.Events.READY, () => {
+    const load = (n) => w.getSounds((s) => {
+      if (s.some((x) => !x.title) && n < 10) return setTimeout(() => load(n + 1), 600);
+      render(s.filter((x) => x.title));
+    });
+    load(0);
+  });
+  const mark = (playing) => w.getCurrentSoundIndex((i) => {
+    cur = i;
+    [...list.children].forEach((li, j) => {
+      li.classList.toggle('on', j === i);
+      li.classList.toggle('playing', j === i && playing);
+      li.querySelector('.sc-play').setAttribute('aria-label', j === i && playing ? 'Pause' : 'Play');
+    });
+  });
+  w.bind(SC.Widget.Events.PLAY, () => mark(true));
+  w.bind(SC.Widget.Events.PAUSE, () => mark(false));
+  w.bind(SC.Widget.Events.FINISH, () => mark(false));
+  w.bind(SC.Widget.Events.PLAY_PROGRESS, (e) => {
+    const li = list.children[cur];
+    if (li) li.querySelector('.sc-bar span').style.width = (e.relativePosition * 100) + '%';
+  });
+})();
+</script>`;
+}
+
 // data/music.json: releases (each may point to an artistic work by `work` slug), live, label, listen links
 function musicPage() {
   const m = music;
@@ -548,6 +612,7 @@ function musicPage() {
   <h1>Music</h1>
   ${para(m.intro)}
 </header>
+${m.soundcloud ? soundcloudPlayer(m.soundcloud) : ''}
 ${rel.length ? `<section>
   <h2 class="label">Releases</h2>
   <ul class="tiles tiles-music">${rel.map((r) => tile(r)).join('\n')}</ul>

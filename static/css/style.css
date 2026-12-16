@@ -536,3 +536,34 @@ a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em
 .work-stage-cap { margin: 0 !important; align-self: stretch; width: 100%; }
 .site-footer p { max-width: none; }
 .home-works .tiles > .tile:nth-child(n+7) { display: none; }
+/* menu order: Artistic Practice, Music, Production & Research, About */
+.site-header nav a[href*="artistic"], .doors a[href*="artistic"] { order: 1; }
+.site-header nav a[href*="music"], .doors a[href*="music"] { order: 2; }
+.site-header nav a[href*="production"], .doors a[href*="production"] { order: 3; }
+.site-header nav a[href*="about"] { order: 4; }
+
+/* SoundCloud: a plain numbered track list drawn over the hidden widget */
+.sc-frame { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; }
+.sc-fallback .sc-frame { position: static; width: 100%; height: 450px; opacity: 1; pointer-events: auto; }
+.sc-ready .sc-loading, .sc-fallback .sc-loading { display: none; }
+.sc-loading { color: var(--muted); }
+.sc-list { counter-reset: sc; border-top: 1px solid var(--line); }
+.sc-track {
+  display: grid; grid-template-columns: 3ch 2rem minmax(0, 1fr) auto; align-items: center; column-gap: 1rem;
+  padding: 0.55rem 0 0.7rem; border-bottom: 1px solid var(--line); position: relative;
+}
+.sc-track::before { counter-increment: sc; content: counter(sc, decimal-leading-zero); color: var(--faint); }
+.sc-play {
+  width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: none;
+  color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 9px; line-height: 1;
+}
+.sc-play::before { content: "▶"; transform: translateX(1px); }
+.sc-track.playing .sc-play::before { content: "❚❚"; transform: none; letter-spacing: -1px; }
+.sc-play:hover, .sc-track.on .sc-play { border-color: #fff; }
+.sc-title { color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-track.on .sc-title { color: #fff; }
+.sc-time { color: var(--muted); }
+.sc-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 7px; cursor: pointer; display: flex; align-items: flex-end; }
+.sc-bar span { display: block; height: 1px; width: 0; background: #fff; }
+.sc-track:not(.on) .sc-bar { pointer-events: none; }
+.sc-list { padding: 0; margin: 0; list-style: none; }
