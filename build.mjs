@@ -512,7 +512,21 @@ function readGallery(key) {
   try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { console.warn(`! ${f}: ${e.message}`); return null; }
 }
 
+// a Vimeo or YouTube link as a gallery item: the player, 16:9
+function embedSrc(url) {
+  const v = String(url || '');
+  const vimeo = v.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
+  const yt = ytId(v) || v.match(/youtube\.com\/(?:shorts|embed)\/([\w-]{6,})/)?.[1];
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo}`;
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1`;
+  return '';
+}
 function galleryItem(key, it, { aspect = '', eager = false } = {}) {
+  if (it.url) {
+    const src = embedSrc(it.url);
+    if (!src) return '';
+    return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media"><iframe src="${esc(src)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(it.caption || 'Video')}"></iframe></div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+  }
   const rel = `images/gallery/${key}/${it.file}`;
   if (!existsSync(join('static', rel))) return '';
   const isVideo = VIDEO_EXT.includes(it.file.split('.').pop().toLowerCase());
@@ -593,7 +607,7 @@ function pageBody(key, blocks) {
       return;
     }
     let layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
-    const items = (r.items || []).filter((it) => it && it.file && existsSync(join('static', 'images', 'gallery', key, it.file)));
+    const items = (r.items || []).filter((it) => it && (it.url ? embedSrc(it.url) : it.file && existsSync(join('static', 'images', 'gallery', key, it.file))));
     // single-photo layouts show the first photo, large + small the first two
     const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
     items.splice(keep);
@@ -603,7 +617,8 @@ function pageBody(key, blocks) {
     if (!html.length) return;
     if (layout === 'slides') {
       slides = true;
-      run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}" data-g-row="${i}" data-slides${styleAttr(spaceVars(r))}>
+      const players = items.some((it) => it.url);
+      run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}${players ? ' g-players' : ''}" data-g-row="${i}" data-slides${styleAttr(spaceVars(r))}>
     <div class="g-track"><div class="g-items" tabindex="0" aria-label="Slideshow">${html.join('')}</div>${html.length > 1 ? `<button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button>` : ''}</div>
     <p class="g-count">${html.length > 1 ? `1 / ${html.length}` : ''}</p>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
   </div>`);
@@ -632,7 +647,15 @@ document.querySelectorAll('[data-slides]').forEach((row) => {
   row.querySelector('.g-prev')?.addEventListener('click', () => go(at() - 1));
   row.querySelector('.g-next')?.addEventListener('click', () => go(at() + 1));
   track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } });
-  track.addEventListener('scroll', () => { if (count && n > 1) count.textContent = (at() + 1) + ' / ' + n; }, { passive: true });
+  let shown = 0;
+  track.addEventListener('scroll', () => {
+    if (count && n > 1) count.textContent = (at() + 1) + ' / ' + n;
+    if (at() === shown) return;
+    // a video that slides away stops playing
+    const f = track.children[shown]?.querySelector('iframe');
+    if (f) { f.contentWindow.postMessage('{"method":"pause"}', '*'); f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }
+    shown = at();
+  }, { passive: true });
 });
 </script>`;
 

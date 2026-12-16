@@ -45,6 +45,11 @@
   .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .thumb.sel { outline: 2px solid var(--accent); }
   .thumb .cap { position: absolute; right: 2px; bottom: 1px; font-size: 10px; color: var(--accent); text-shadow: 0 0 3px #000; }
+  .thumb.link { display: grid; place-items: center; color: var(--muted); font-size: 11px; }
+  .thumb.link img { position: absolute; inset: 0; }
+  .thumb .play { position: absolute; left: 4px; bottom: 2px; color: #fff; font-size: 11px; text-shadow: 0 0 3px #000; }
+  .row-link { display: flex; gap: 6px; padding: 0 8px 8px; }
+  .row-link input { flex: 1; }
   .thumb.gone { display: grid; place-items: center; font-size: 10px; color: #ff7b6b; text-align: center; padding: 2px; }
   .marker { width: 3px; height: 50px; background: var(--accent); border-radius: 2px; flex: none; }
   .row-caption { padding: 0 8px 8px; }
@@ -198,7 +203,7 @@ function clean(r) {
   if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; if (r.focus) b.focus = r.focus; return sp(b); }
   if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return sp(t); }
   const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
-    const o = { file: it.file };
+    const o = it.url ? { url: it.url } : { file: it.file };
     if (it.caption) o.caption = it.caption;
     if (it.focus) o.focus = it.focus;
     return o;
@@ -258,15 +263,24 @@ function rowEl(r, ri) {
     opts.append(el('label', {}, 'Frame ', a), el('label', {}, 'Show ', f));
   }
   opts.append(...spaceEls(r));
-  const thumbs = el('div', { className: 'thumbs' }, r.items.map((it, i) => thumbEl(it.file, { r: ri, i, caption: it.caption })));
+  const thumbs = el('div', { className: 'thumbs' }, r.items.map((it, i) => thumbEl(it.url || it.file, { r: ri, i, caption: it.caption })));
   thumbs.dataset.row = ri;
   dropTarget(thumbs, ri);
   const want = meta[2];
   const warn = want && r.items.length > want ? el('div', { className: 'warn', textContent: `This layout shows ${want === 1 ? 'one photo' : 'two photos'}; the others are hidden.` })
     : r.layout === 'row' && r.items.length > 4 ? el('div', { className: 'warn', textContent: 'More than 4 side by side gets small. Try a grid.' }) : null;
+  const linkIn = el('input', { type: 'text', placeholder: 'Paste a Vimeo or YouTube link to add a video' });
+  const addLink = () => {
+    const u = linkIn.value.trim();
+    if (!/(vimeo\.com\/(video\/)?\d+|youtu\.be\/|youtube\.com\/(watch|shorts|embed))/.test(u)) return status('That doesn’t look like a Vimeo or YouTube link', 'err');
+    r.items.push({ url: u }); sel = { r: ri, i: r.items.length - 1 }; change();
+  };
+  linkIn.onkeydown = (e) => { if (e.key === 'Enter') addLink(); };
+  const linkBtn = el('button', { textContent: 'Add' }); linkBtn.onclick = (e) => { e.stopPropagation(); addLink(); };
+  const linkRow = el('div', { className: 'row-link' }, linkIn, linkBtn);
   const cap = el('input', { type: 'text', placeholder: 'Caption under the row (optional)', value: r.caption || '' });
   cap.oninput = () => { r.caption = cap.value; save(); };
-  box.append(head, opts, thumbs, warn || '', el('div', { className: 'row-caption' }, cap));
+  box.append(head, opts, thumbs, warn || '', linkRow, el('div', { className: 'row-caption' }, cap));
   box.onclick = (e) => { if (e.target === box || e.target.closest('.row-head') === head && e.target.tagName !== 'SELECT') { sel = { r: ri }; render(); scrollPreviewTo(ri); } };
   box.ondragover = (e) => { if (drag && drag.row != null) { e.preventDefault(); } };
   box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
@@ -275,7 +289,12 @@ function rowEl(r, ri) {
 
 function thumbEl(file, { r, i, tray, caption } = {}) {
   const t = el('div', { className: 'thumb', draggable: true, title: file });
-  if (!exists(file)) { t.classList.add('gone'); t.textContent = 'missing file'; }
+  const link = /^https?:/.test(file);
+  if (link) {
+    const yt = file.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/)?.[1];
+    t.classList.add('link');
+    t.append(yt ? el('img', { src: `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` }) : el('span', { textContent: /vimeo/.test(file) ? 'Vimeo' : 'Video' }), el('span', { className: 'play', textContent: '▶' }));
+  } else if (!exists(file)) { t.classList.add('gone'); t.textContent = 'missing file'; }
   else t.append(VIDEO.test(file) ? el('video', { src: src(file) + '#t=0.5', muted: true, preload: 'metadata' }) : el('img', { src: src(file), loading: 'lazy' }));
   if (caption) t.append(el('span', { className: 'cap', textContent: '¶' }));
   if (sel && sel.r === r && sel.i === i && !tray) t.classList.add('sel');
@@ -460,15 +479,15 @@ function renderDetail() {
   const b = (t, fn) => { const x = el('button', { textContent: t }); x.onclick = fn; return x; };
   const n = r.items.length;
   d.replaceChildren(
-    el('div', { className: 'file', textContent: `Row ${sel.r + 1}, photo ${sel.i + 1}: ${it.file}` }),
+    el('div', { className: 'file', textContent: `Row ${sel.r + 1}, item ${sel.i + 1}: ${it.url || it.file}` }),
     el('label', { className: 'field' }, 'Caption', cap),
-    crops ? el('div', { className: 'field' }, el('span', { textContent: 'Click the part that must stay in view when cropped' }), focusPicker(src(it.file), it.focus, (v) => { it.focus = v; change(); })) : '',
+    crops && !it.url ? el('div', { className: 'field' }, el('span', { textContent: 'Click the part that must stay in view when cropped' }), focusPicker(src(it.file), it.focus, (v) => { it.focus = v; change(); })) : '',
     el('div', { className: 'btns' },
       b('← Earlier', () => { if (sel.i > 0) { r.items.splice(sel.i - 1, 0, r.items.splice(sel.i, 1)[0]); sel.i--; change(); } }),
       b('Later →', () => { if (sel.i < n - 1) { r.items.splice(sel.i + 1, 0, r.items.splice(sel.i, 1)[0]); sel.i++; change(); } }),
       n > 1 ? b('Own row', () => { const [x] = r.items.splice(sel.i, 1); rows.splice(sel.r + 1, 0, { layout: 'wide', items: [x] }); sel = { r: sel.r + 1, i: 0 }; change(); }) : '',
-      b('Replace with a better file…', () => replacePick(it)),
-      key.startsWith('artistic/') && !VIDEO.test(it.file) ? b('Use as opening image', () => stillFrom(`/__api/still-from-gallery?file=${encodeURIComponent(it.file)}`)) : '',
+      it.url ? '' : b('Replace with a better file…', () => replacePick(it)),
+      key.startsWith('artistic/') && it.file && !VIDEO.test(it.file) ? b('Use as opening image', () => stillFrom(`/__api/still-from-gallery?file=${encodeURIComponent(it.file)}`)) : '',
       b('Take out of gallery', () => { r.items.splice(sel.i, 1); if (!r.items.length) rows.splice(sel.r, 1); sel = null; change(); }),
     ),
   );
