@@ -33,6 +33,31 @@ node build.mjs && python3 -m http.server 8000 -d _site
 
 Then open http://localhost:8000. Run `node build.mjs` again after each change.
 
+## Photo galleries
+
+Any work page (Artistic Practice or Production) can have a photo gallery under its description. Arrange it with the gallery editor, which shows the real page updating as you go:
+
+```bash
+node tools/gallery-editor.mjs
+```
+
+Then open http://localhost:4000, pick a page at the top, and drop photos (or short muted .mp4 loops) onto the left panel. Each row has a layout:
+
+| Layout | What it does |
+|---|---|
+| Full screen | One photo, edge to edge |
+| Page width | One photo, as wide as the page |
+| Narrower, centred / left / right | One photo at about two thirds of the width |
+| Side by side, uncropped | 2–4 photos at the same height, nothing cut off |
+| Grid, cropped | Equal cells in one shape (3:2, 1:1, 4:5…), choose the columns |
+| Large + small / Small + large | Two photos, the small one cropped to the large one's height |
+
+Drag thumbnails to reorder them or move them between rows; drag a row by its ⋮⋮ handle. Click a photo (in the panel or in the preview) for its caption and, for cropped layouts, which part to keep. Every change saves straight away. The Phone button shows the page at phone width.
+
+The editor writes `data/galleries/<artistic|production>/<slug>.json` and keeps the photos in `static/images/gallery/<artistic|production>/<slug>/`. Commit both to publish. The editor itself runs only on your computer and is not part of the site. Stop it with Ctrl+C.
+
+Resize photos before adding them (about 2400 px on the long side is plenty).
+
 ## Publish
 
 Commit and push to `main`.

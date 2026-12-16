@@ -419,6 +419,7 @@ function workPage(w, i) {
   ${w.video || w.audioEmbed ? embed(w) : stage ? '' : embed(w)}
   <div class="description">${para(w.description, 'Description to come.')}</div>
   ${(w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('')}
+  ${gallery('artistic', w.slug)}
   ${linkList(w.links)}
   ${
     w.credits && w.credits.length
@@ -449,6 +450,103 @@ function workPage(w, i) {
 </article>`;
 }
 
+// ---------- photo galleries ----------
+// A page's gallery lives in data/galleries/<artistic|production>/<slug>.json and its photos in
+// static/images/gallery/<artistic|production>/<slug>/. Edit both with the gallery editor:
+// `node tools/gallery-editor.mjs`. Each row has a layout and one or more photos (or short .mp4 loops).
+const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'big-left', 'big-right'];
+const GALLERY_ASPECTS = { '3:2': '3 / 2', '4:3': '4 / 3', '1:1': '1 / 1', '4:5': '4 / 5', '2:3': '2 / 3', '16:9': '16 / 9' };
+const GALLERY_FOCUS = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
+const VIDEO_EXT = ['mp4', 'webm', 'mov'];
+
+// width and height of a jpg/png/webp/gif, read from its header (JPEG rotation from EXIF counts)
+function imageSize(file) {
+  let b;
+  try { b = readFileSync(file); } catch { return null; }
+  if (b.length < 30) return null;
+  if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.toString('ascii', 0, 3) === 'GIF') return { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return { w: 1 + (n & 0x3fff), h: 1 + ((n >> 14) & 0x3fff) }; }
+    return null;
+  }
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  let i = 2, turn = false;
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m === 0xff) { i++; continue; }
+    const len = b.readUInt16BE(i + 2);
+    if (m === 0xe1 && b.toString('ascii', i + 4, i + 8) === 'Exif') {
+      try {
+        const t = i + 10, le = b.toString('ascii', t, t + 2) === 'II';
+        const u16 = (o) => (le ? b.readUInt16LE(o) : b.readUInt16BE(o));
+        const u32 = (o) => (le ? b.readUInt32LE(o) : b.readUInt32BE(o));
+        const ifd = t + u32(t + 4);
+        for (let k = 0, n = u16(ifd); k < n; k++) {
+          const e = ifd + 2 + k * 12;
+          if (u16(e) === 0x0112) turn = u16(e + 8) >= 5;
+        }
+      } catch {}
+    }
+    if ((m >= 0xc0 && m <= 0xcf) && ![0xc4, 0xc8, 0xcc].includes(m)) {
+      const h = b.readUInt16BE(i + 5), w = b.readUInt16BE(i + 7);
+      return turn ? { w: h, h: w } : { w, h };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+const galleryKey = (kind, slug) => `${kind}/${slug}`;
+function readGallery(key) {
+  const f = join('data', 'galleries', `${key}.json`);
+  if (!existsSync(f)) return null;
+  try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { console.warn(`! ${f}: ${e.message}`); return null; }
+}
+
+function galleryItem(key, it, { aspect = '', eager = false } = {}) {
+  const rel = `images/gallery/${key}/${it.file}`;
+  if (!existsSync(join('static', rel))) return '';
+  const isVideo = VIDEO_EXT.includes(it.file.split('.').pop().toLowerCase());
+  const size = isVideo ? null : imageSize(join('static', rel));
+  const ratio = it.ratio || (size ? size.w / size.h : 16 / 9);
+  const pos = GALLERY_FOCUS[it.focus] ? `object-position:${GALLERY_FOCUS[it.focus]};` : '';
+  const style = `--r:${ratio.toFixed(4)};${aspect ? `--a:${aspect};` : ''}`;
+  const media = isVideo
+    ? `<video src="/${esc(rel)}" muted loop playsinline preload="metadata" data-autoplay${pos ? ` style="${pos}"` : ''}></video>`
+    : `<img src="/${esc(rel)}" alt="${esc(it.alt || it.caption || '')}"${size ? ` width="${size.w}" height="${size.h}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async"${pos ? ` style="${pos}"` : ''}>`;
+  return `<figure class="g-item" style="${style}" data-file="${esc(it.file)}"><div class="g-media">${media}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+}
+
+function gallery(kind, slug) {
+  const key = galleryKey(kind, slug);
+  const g = readGallery(key);
+  if (!g || !(g.rows || []).length) return '';
+  const rows = g.rows
+    .map((r, i) => {
+      const layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
+      const items = (r.items || []).filter((it) => it && it.file);
+      // single-photo layouts show the first photo, large + small the first two
+      const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
+      items.splice(keep);
+      const aspect = layout === 'grid' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
+      const html = items.map((it) => galleryItem(key, it, { aspect })).filter(Boolean);
+      if (!html.length) return '';
+      const cols = layout === 'grid' ? ` style="--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)}"` : '';
+      return `<div class="g-row gl-${layout}${layout === 'full' ? ' bleed' : ''}${r.space ? ` g-space-${esc(r.space)}` : ''}" data-g-row="${i}"${cols}>
+    <div class="g-items">${html.join('')}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
+  </div>`;
+    })
+    .filter(Boolean);
+  return rows.length ? `<section class="gallery" aria-label="Photos">
+  ${rows.join('\n  ')}
+</section>` : '';
+}
+
 // ---------- production work page ----------
 const productionOrder = () => {
   const out = [];
@@ -474,6 +572,7 @@ function productionPage(c, i, list) {
   ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
   ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
   ${(c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
+  ${gallery('production', c.slug)}
   ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
   ${c.creditBlocks
     ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
@@ -623,6 +722,16 @@ threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: 
 write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
 write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
 write('404.html', page({ title: 'Page not found', path: '/404', body: `<h1>Page not found</h1>\n<p><a href="/">Back to the home page</a></p>` }));
+
+// the gallery editor (tools/gallery-editor.mjs) asks for the list of pages that can hold a gallery
+if (process.env.GALLERY_EDITOR) {
+  const pages = [
+    ...works.map((w) => ({ key: galleryKey('artistic', w.slug), title: w.title, year: w.year, url: `/artistic/${w.slug}/`, section: A.title })),
+    ...productionOrder().map((c) => ({ key: galleryKey('production', c.slug), title: c.title, year: c.years, url: `/production/${c.slug}/`, section: P.title })),
+  ];
+  mkdirSync(join(OUT, '__editor'), { recursive: true });
+  writeFileSync(join(OUT, '__editor', 'pages.json'), JSON.stringify(pages));
+}
 
 const count = 6 + credits.length + works.length + threads.length + (collective ? 1 : 0);
 console.log(`Built ${count} pages into ${OUT}/`);
