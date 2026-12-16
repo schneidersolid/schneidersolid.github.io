@@ -165,17 +165,46 @@ const server = createServer(async (req, res) => {
       const ok = await build();
       return send(res, ok ? 200 : 500, { ok });
     }
-    if (url.pathname === '/__api/still' && req.method === 'POST') {
+    if (url.pathname.startsWith('/__api/still') && req.method === 'POST') {
       // the opening image (or short loop) of an artistic page: static/images/works/<slug>.<ext>
       const [kind, slug] = key.split('/');
-      const ext = (cleanName(url.searchParams.get('name') || '').split('.').pop() || '');
-      if (kind !== 'artistic' || !ext) return send(res, 400, { error: 'Only photos (jpg, png, webp) and videos (mp4, webm) can be used here.' });
+      if (kind !== 'artistic') return send(res, 400, { error: 'Only Artistic Practice pages open with a full-screen image.' });
+      let ext, data;
+      if (url.pathname === '/__api/still') {
+        // a file from the computer
+        ext = cleanName(url.searchParams.get('name') || '').split('.').pop();
+        data = await body(req);
+      } else if (url.pathname === '/__api/still-from-gallery') {
+        const file = cleanName(url.searchParams.get('file') || '');
+        const src = join(photoDir(key), file);
+        if (!file || !existsSync(src)) return send(res, 404, { error: 'That photo is not in this page’s folder.' });
+        ext = file.split('.').pop();
+        data = readFileSync(src);
+      } else if (url.pathname === '/__api/still-from-video') {
+        const { rec } = record(key);
+        const v = String(rec?.video || '');
+        const vimeo = v.match(/vimeo\.com\/(\d+)/)?.[1];
+        const yt = v.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
+        const urls = [];
+        if (vimeo) {
+          const o = await (await fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(`https://vimeo.com/${vimeo}`)}&width=1920`)).json().catch(() => ({}));
+          if (o.thumbnail_url) urls.push(o.thumbnail_url.replace(/_\d+x\d+/, '_1920').replace(/-d_\d+x\d+/, '-d_1920'));
+          if (o.thumbnail_url) urls.push(o.thumbnail_url);
+        }
+        if (yt) urls.push(`https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`);
+        for (const u of urls) {
+          const r = await fetch(u).catch(() => null);
+          if (r && r.ok) { data = Buffer.from(await r.arrayBuffer()); ext = 'jpg'; break; }
+        }
+        if (!data) return send(res, 400, { error: urls.length ? 'Could not download a frame. Are you online?' : 'This page has no Vimeo or YouTube video to take a frame from.' });
+      }
+      if (!ext || !MEDIA.includes(ext)) return send(res, 400, { error: 'Only photos (jpg, png, webp) and videos (mp4, webm) can be used here.' });
       const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
       const dir = join(ROOT, 'static', 'images', 'works');
       mkdirSync(dir, { recursive: true });
       // the new file wins over any older one of the same kind
       for (const e of isVideo ? ['mp4', 'webm', 'mov'] : ['jpg', 'jpeg', 'png', 'webp', 'gif']) rmSync(join(dir, `${slug}.${e}`), { force: true });
-      writeFileSync(join(dir, `${slug}.${ext === 'mov' ? 'mp4' : ext}`), await body(req));
+      writeFileSync(join(dir, `${slug}.${ext === 'mov' ? 'mp4' : ext}`), data);
       await build();
       return send(res, 200, { ok: true });
     }

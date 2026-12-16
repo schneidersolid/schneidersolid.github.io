@@ -57,6 +57,8 @@ To split the photos into several galleries with text between them (gallery, text
 
 The page's own text can be edited there too: the title, year and line under it at the top (**Title and details**), and the description, credits, technical specs and key fact with **Edit** on their block. These changes go into `data/works.json` and `data/credits.json`. Credits are one per line as `Role: Name`; where a page groups its credits, each group starts with `## Heading`.
 
+On Artistic Practice pages the first card is the **opening image**: the full-screen picture behind the title. **Add/Replace image** takes a file (at least 1920 px wide), **Frame from the video** downloads the Vimeo or YouTube preview frame in full size, **Loop** takes a short muted .mp4, and a gallery photo's **Use as opening image** reuses that photo. They are saved as `static/images/works/<slug>.<ext>`. **Crop** (and, for cropped photo layouts, clicking a photo) lets you click the point that must stay in view.
+
 Every block (photos, text, video, credits…) has **Space above** and **below**: auto (the usual spacing), none, S, M, L or XL. The two add up, so for no gap between two blocks set the first one's *below* and the next one's *above* to none.
 
 Drag thumbnails to reorder them or move them between rows; drag a row by its ⋮⋮ handle. Click a photo (in the panel or in the preview) for its caption and, for cropped layouts, which part to keep. Every change saves straight away. The Phone button shows the page at phone width.

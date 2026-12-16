@@ -56,6 +56,12 @@
   .adds { display: flex; gap: 8px; }
   .add-row { flex: 1; padding: 8px; border-style: dashed; color: var(--muted); }
   .row.text { border-style: dashed; }
+  .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px 0 32px; }
+  .crop-wrap { padding: 8px 8px 0 32px; }
+  .focus-field { display: grid; gap: 6px; justify-items: start; }
+  .focus-pick { position: relative; cursor: crosshair; line-height: 0; width: 100%; }
+  .focus-pick img, .focus-pick video { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .focus-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent), 0 0 6px #000; pointer-events: none; }
   #pagetext { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
   #pagetext summary { cursor: pointer; padding: 8px 10px; font-weight: 500; }
   .text-fields label { display: grid; gap: 3px; }
@@ -189,7 +195,7 @@ function save() {
 // keep only the fields that mean something for the layout
 function clean(r) {
   const sp = (o) => { if (r.above) o.above = r.above; if (r.below) o.below = r.below; return o; };
-  if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; return sp(b); }
+  if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; if (r.focus) b.focus = r.focus; return sp(b); }
   if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return sp(t); }
   const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
     const o = { file: it.file };
@@ -396,11 +402,18 @@ function blockEl(r, ri) {
     el('span', { className: 'tag' }, el('b', { textContent: info.label }), info.empty ? el('span', { className: 'note', textContent: ' · empty on this page' }) : r.hidden ? el('span', { className: 'note', textContent: ' · hidden' }) : ''),
     pinned ? '' : btn('↑', 'Move up', () => move(ri, ri - 1)), pinned ? '' : btn('↓', 'Move down', () => move(ri, ri + 1)),
     btn(r.hidden ? 'Show' : 'Hide', r.hidden ? 'Show this on the page' : 'Hide this from the page', () => { r.hidden = !r.hidden; sel = { r: ri }; change(); }));
-  if (pinned && key.startsWith('artistic/')) {
-    head.insertBefore(btn('Replace image', 'Use a better still for the full-screen opening (at least 1920 px wide)', () => replaceStill('image/*')), head.lastChild);
-    head.insertBefore(btn('Loop', 'Use a short muted .mp4 loop for the opening', () => replaceStill('video/mp4,video/webm,video/quicktime')), head.lastChild);
+  let stageTools = null;
+  if (pinned) {
+    const has = !!info.image;
+    stageTools = el('div', { className: 'stage-tools' },
+      btn(has ? 'Replace image' : 'Add image', 'A still for the full-screen opening, at least 1920 px wide', () => replaceStill('image/*')),
+      info.video ? btn('Frame from the video', 'Download the video’s own preview frame in full size', () => stillFrom('/__api/still-from-video')) : '',
+      btn('Loop', 'A short muted .mp4 loop for the opening', () => replaceStill('video/mp4,video/webm,video/quicktime')),
+      has ? btn(cropOpen ? 'Done' : 'Crop', 'Choose which part stays in view', () => { cropOpen = !cropOpen; render(); }) : '');
   }
   box.append(head);
+  if (stageTools) box.append(stageTools);
+  if (pinned && cropOpen && info.image) box.append(el('div', { className: 'crop-wrap' }, focusPicker(info.image + (info.image.startsWith('/') ? `?v=${version}` : ''), r.focus, (v) => { r.focus = v; change(); })));
   if (info.preview) box.append(el('div', { className: 'preview-text', textContent: info.preview }));
   if (!r.hidden && !info.empty && !pinned) box.append(el('div', { className: 'row-opts' }, spaceEls(r)));
   const fld = fieldList.find((f) => f.block === r.block);
@@ -444,19 +457,18 @@ function renderDetail() {
   const cap = el('input', { type: 'text', value: it.caption || '', placeholder: 'Caption under this photo (optional)' });
   cap.oninput = () => { it.caption = cap.value; save(); };
   const crops = r.layout === 'grid' || r.layout.startsWith('big-') || (r.layout === 'slides' && r.fit === 'crop');
-  const focus = el('select', {}, FOCUS.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (it.focus || '') })));
-  focus.onchange = () => { it.focus = focus.value || undefined; save(); };
   const b = (t, fn) => { const x = el('button', { textContent: t }); x.onclick = fn; return x; };
   const n = r.items.length;
   d.replaceChildren(
     el('div', { className: 'file', textContent: `Row ${sel.r + 1}, photo ${sel.i + 1}: ${it.file}` }),
     el('label', { className: 'field' }, 'Caption', cap),
-    crops ? el('label', { className: 'field' }, 'When cropped, keep this part', focus) : '',
+    crops ? el('div', { className: 'field' }, el('span', { textContent: 'Click the part that must stay in view when cropped' }), focusPicker(src(it.file), it.focus, (v) => { it.focus = v; change(); })) : '',
     el('div', { className: 'btns' },
       b('← Earlier', () => { if (sel.i > 0) { r.items.splice(sel.i - 1, 0, r.items.splice(sel.i, 1)[0]); sel.i--; change(); } }),
       b('Later →', () => { if (sel.i < n - 1) { r.items.splice(sel.i + 1, 0, r.items.splice(sel.i, 1)[0]); sel.i++; change(); } }),
       n > 1 ? b('Own row', () => { const [x] = r.items.splice(sel.i, 1); rows.splice(sel.r + 1, 0, { layout: 'wide', items: [x] }); sel = { r: sel.r + 1, i: 0 }; change(); }) : '',
       b('Replace with a better file…', () => replacePick(it)),
+      key.startsWith('artistic/') && !VIDEO.test(it.file) ? b('Use as opening image', () => stillFrom(`/__api/still-from-gallery?file=${encodeURIComponent(it.file)}`)) : '',
       b('Take out of gallery', () => { r.items.splice(sel.i, 1); if (!r.items.length) rows.splice(sel.r, 1); sel = null; change(); }),
     ),
   );
@@ -482,6 +494,43 @@ function replacePick(it) {
   input.click();
 }
 
+let cropOpen = false;
+// click a point on the photo: that point stays in view however the photo is cropped
+function focusPicker(url, value, onSet) {
+  const m = String(value || '').match(/^([\d.]+)% ([\d.]+)%$/);
+  const named = { top: [50, 0], bottom: [50, 100], left: [0, 50], right: [100, 50] }[value];
+  const [x, y] = m ? [Number(m[1]), Number(m[2])] : named || [50, 50];
+  const dot = el('span', { className: 'focus-dot' });
+  dot.style.left = x + '%'; dot.style.top = y + '%';
+  const media = VIDEO.test(url) ? el('video', { src: url + '#t=0.5', muted: true, preload: 'metadata' }) : el('img', { src: url });
+  const box = el('div', { className: 'focus-pick', title: 'Click the part to keep in view' }, media, dot);
+  box.onclick = (e) => {
+    e.stopPropagation();
+    const b = media.getBoundingClientRect();
+    const px = Math.round(Math.min(100, Math.max(0, ((e.clientX - b.left) / b.width) * 100)));
+    const py = Math.round(Math.min(100, Math.max(0, ((e.clientY - b.top) / b.height) * 100)));
+    dot.style.left = px + '%'; dot.style.top = py + '%';
+    onSet(`${px}% ${py}%`);
+  };
+  const reset = el('button', { textContent: 'Centre' });
+  reset.onclick = (e) => { e.stopPropagation(); dot.style.left = '50%'; dot.style.top = '50%'; onSet(undefined); };
+  return el('div', { className: 'focus-field' }, box, reset);
+}
+async function refreshInfo() {
+  const fresh = await (await fetch('/__api/pages')).json();
+  blockInfo = (fresh.find((p) => p.key === key) || {}).blocks || blockInfo;
+  version++;
+  render();
+}
+async function stillFrom(path) {
+  status('Working…', 'busy');
+  const res = await fetch(`${path}${path.includes('?') ? '&' : '?'}key=${encodeURIComponent(key)}`, { method: 'POST' }).catch(() => null);
+  const out = res ? await res.json().catch(() => ({})) : {};
+  if (!res || !res.ok) return status(out.error || 'Could not do that', 'err');
+  await refreshInfo();
+  reloadPreview(false);
+  status('Opening image updated');
+}
 function replaceStill(accept) {
   const input = el('input', { type: 'file', accept });
   input.onchange = async () => {
@@ -491,8 +540,9 @@ function replaceStill(accept) {
     const res = await fetch(`/__api/still?key=${encodeURIComponent(key)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
     const out = await res.json().catch(() => ({}));
     if (!res.ok) return status(out.error || 'Could not replace it', 'err');
+    await refreshInfo();
     reloadPreview(false);
-    status('Opening replaced');
+    status('Opening image updated');
   };
   input.click();
 }

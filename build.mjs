@@ -50,11 +50,19 @@ const findVideo = (dir, name) => {
 };
 // a work's moving image: a short muted loop at static/images/works/<slug>.mp4 (or the home hero one)
 // its still: static/images/works/<slug>.jpg, the home hero still, or the YouTube thumbnail
+// a crop focus: a named side (top, left…) or a point picked in the editor, e.g. "30% 65%"
+const FOCUS_NAMES = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
+const focusCss = (f) => FOCUS_NAMES[f] || (/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(f || '') ? f : '');
 const ytId = (v = '') => String(v).match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
 allWorks.forEach((w) => {
   w.still = w.still || findImage('works', w.slug) || findImage('home/hero', w.slug);
   w.loop = w.loop || findVideo('works', w.slug) || findVideo('home/hero', w.slug);
   w.thumb = w.still ? `/${w.still}` : ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/maxresdefault.jpg` : '';
+  // which part of the opening image stays in view when it's cropped, set in the page editor
+  try {
+    const rows = JSON.parse(readFileSync(join('data', 'galleries', 'artistic', `${w.slug}.json`), 'utf8')).rows || [];
+    w.focus = focusCss(rows.find((r) => r.block === 'stage')?.focus);
+  } catch { w.focus = ''; }
 });
 const music = existsSync('data/music.json') ? read('music.json') : null;
 const cvExists = (path) => path && existsSync(join('static', path));
@@ -102,8 +110,8 @@ const WAVE = `<svg class="wave" viewBox="0 0 1184 48" preserveAspectRatio="none"
 // a muted loop if the work has one, else its still drifting slowly, else an empty dark frame
 function mediaEl(w, { eager = false } = {}) {
   if (w.loop)
-    return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
-  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" onerror="${YT_FALLBACK}">`;
+    return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''}${w.focus ? ` style="object-position:${w.focus}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
+  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${w.focus ? ` style="object-position:${w.focus}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async" onerror="${YT_FALLBACK}">`;
   return `<div class="media media-empty" aria-hidden="true">${WAVE}</div>`;
 }
 // YouTube's full-HD frame first; the smaller one for videos that don't have it
@@ -416,7 +424,7 @@ function workPage(w, i) {
       }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
     : '';
   const blocks = [
-    hasStage && { id: 'stage', label: 'Opening video with title (full screen)', preview: w.loop ? w.loop.split('/').pop() : 'still image', html: '' },
+    { id: 'stage', label: 'Opening image with title (full screen)', preview: w.loop ? `loop: ${w.loop.split('/').pop()}` : w.still ? w.still.split('/').pop() : w.thumb ? 'frame from YouTube' : 'no image yet: add one to open the page full screen', image: w.thumb, video: !!(w.video && !w.audioEmbed), html: '' },
     { id: 'video', label: w.video ? 'Main video' : 'Audio player', preview: w.video || w.audioEmbed, html: w.video || w.audioEmbed ? embed(w) : stageOn ? '' : embed(w) },
     { id: 'description', label: 'Description', preview: w.description, html: `<div class="description">${para(w.description, 'Description to come.')}</div>` },
     { id: 'videos', label: 'More videos', preview: (w.videos || []).map((v) => v.title).join(' · '), html: (w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('') },
@@ -453,7 +461,6 @@ function workPage(w, i) {
 // `node tools/gallery-editor.mjs`. Each row has a layout and one or more photos (or short .mp4 loops).
 const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'slides', 'big-left', 'big-right'];
 const GALLERY_ASPECTS = { '3:2': '3 / 2', '4:3': '4 / 3', '1:1': '1 / 1', '4:5': '4 / 5', '2:3': '2 / 3', '16:9': '16 / 9' };
-const GALLERY_FOCUS = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
 const VIDEO_EXT = ['mp4', 'webm', 'mov'];
 
 // width and height of a jpg/png/webp/gif, read from its header (JPEG rotation from EXIF counts)
@@ -511,7 +518,7 @@ function galleryItem(key, it, { aspect = '', eager = false } = {}) {
   const isVideo = VIDEO_EXT.includes(it.file.split('.').pop().toLowerCase());
   const size = isVideo ? null : imageSize(join('static', rel));
   const ratio = it.ratio || (size ? size.w / size.h : 16 / 9);
-  const pos = GALLERY_FOCUS[it.focus] ? `object-position:${GALLERY_FOCUS[it.focus]};` : '';
+  const pos = focusCss(it.focus) ? `object-position:${focusCss(it.focus)};` : '';
   const style = `--r:${ratio.toFixed(4)};${aspect ? `--a:${aspect};` : ''}`;
   const media = isVideo
     ? `<video src="/${esc(rel)}" muted loop playsinline preload="metadata" data-autoplay${pos ? ` style="${pos}"` : ''}></video>`
@@ -560,7 +567,7 @@ function pageBody(key, blocks) {
   if (process.env.GALLERY_EDITOR) {
     editorPages[key] = {
       rows: seq,
-      blocks: Object.fromEntries(blocks.map((b) => [b.id, { label: b.label, preview: String(b.preview || '').slice(0, 140), empty: b.id !== 'stage' && !b.html }])),
+      blocks: Object.fromEntries(blocks.map((b) => [b.id, { label: b.label, preview: String(b.preview || '').slice(0, 140), empty: b.id !== 'stage' && !b.html, image: b.image, video: b.video }])),
     };
   }
   const out = [];
