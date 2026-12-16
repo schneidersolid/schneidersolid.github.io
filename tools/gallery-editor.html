@@ -396,6 +396,10 @@ function blockEl(r, ri) {
     el('span', { className: 'tag' }, el('b', { textContent: info.label }), info.empty ? el('span', { className: 'note', textContent: ' · empty on this page' }) : r.hidden ? el('span', { className: 'note', textContent: ' · hidden' }) : ''),
     pinned ? '' : btn('↑', 'Move up', () => move(ri, ri - 1)), pinned ? '' : btn('↓', 'Move down', () => move(ri, ri + 1)),
     btn(r.hidden ? 'Show' : 'Hide', r.hidden ? 'Show this on the page' : 'Hide this from the page', () => { r.hidden = !r.hidden; sel = { r: ri }; change(); }));
+  if (pinned && key.startsWith('artistic/')) {
+    head.insertBefore(btn('Replace image', 'Use a better still for the full-screen opening (at least 1920 px wide)', () => replaceStill('image/*')), head.lastChild);
+    head.insertBefore(btn('Loop', 'Use a short muted .mp4 loop for the opening', () => replaceStill('video/mp4,video/webm,video/quicktime')), head.lastChild);
+  }
   box.append(head);
   if (info.preview) box.append(el('div', { className: 'preview-text', textContent: info.preview }));
   if (!r.hidden && !info.empty && !pinned) box.append(el('div', { className: 'row-opts' }, spaceEls(r)));
@@ -452,10 +456,45 @@ function renderDetail() {
       b('← Earlier', () => { if (sel.i > 0) { r.items.splice(sel.i - 1, 0, r.items.splice(sel.i, 1)[0]); sel.i--; change(); } }),
       b('Later →', () => { if (sel.i < n - 1) { r.items.splice(sel.i + 1, 0, r.items.splice(sel.i, 1)[0]); sel.i++; change(); } }),
       n > 1 ? b('Own row', () => { const [x] = r.items.splice(sel.i, 1); rows.splice(sel.r + 1, 0, { layout: 'wide', items: [x] }); sel = { r: sel.r + 1, i: 0 }; change(); }) : '',
+      b('Replace with a better file…', () => replacePick(it)),
       b('Take out of gallery', () => { r.items.splice(sel.i, 1); if (!r.items.length) rows.splice(sel.r, 1); sel = null; change(); }),
     ),
   );
   d.hidden = false;
+}
+
+// ---------- swapping one photo for another file, keeping its place, caption and crop ----------
+function replacePick(it) {
+  const input = el('input', { type: 'file', accept: 'image/*,video/mp4,video/webm,video/quicktime' });
+  input.onchange = async () => {
+    const f = input.files[0];
+    if (!f) return;
+    status('Replacing…', 'busy');
+    const res = await fetch(`/__api/upload?key=${encodeURIComponent(key)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) return status(out.error || `Could not add ${f.name}`, 'err');
+    it.file = out.file;
+    version++;
+    await refreshPhotos();
+    change();
+    status('Replaced. The old file is under "Not used yet".');
+  };
+  input.click();
+}
+
+function replaceStill(accept) {
+  const input = el('input', { type: 'file', accept });
+  input.onchange = async () => {
+    const f = input.files[0];
+    if (!f) return;
+    status('Replacing…', 'busy');
+    const res = await fetch(`/__api/still?key=${encodeURIComponent(key)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) return status(out.error || 'Could not replace it', 'err');
+    reloadPreview(false);
+    status('Opening replaced');
+  };
+  input.click();
 }
 
 // ---------- adding files ----------

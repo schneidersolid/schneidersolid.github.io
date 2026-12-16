@@ -165,6 +165,20 @@ const server = createServer(async (req, res) => {
       const ok = await build();
       return send(res, ok ? 200 : 500, { ok });
     }
+    if (url.pathname === '/__api/still' && req.method === 'POST') {
+      // the opening image (or short loop) of an artistic page: static/images/works/<slug>.<ext>
+      const [kind, slug] = key.split('/');
+      const ext = (cleanName(url.searchParams.get('name') || '').split('.').pop() || '');
+      if (kind !== 'artistic' || !ext) return send(res, 400, { error: 'Only photos (jpg, png, webp) and videos (mp4, webm) can be used here.' });
+      const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
+      const dir = join(ROOT, 'static', 'images', 'works');
+      mkdirSync(dir, { recursive: true });
+      // the new file wins over any older one of the same kind
+      for (const e of isVideo ? ['mp4', 'webm', 'mov'] : ['jpg', 'jpeg', 'png', 'webp', 'gif']) rmSync(join(dir, `${slug}.${e}`), { force: true });
+      writeFileSync(join(dir, `${slug}.${ext === 'mov' ? 'mp4' : ext}`), await body(req));
+      await build();
+      return send(res, 200, { ok: true });
+    }
     if (url.pathname === '/__api/upload' && req.method === 'POST') {
       let name = cleanName(url.searchParams.get('name') || '');
       if (!name) return send(res, 400, { error: 'Only photos (jpg, png, webp, gif) and videos (mp4, webm, mov) can be added.' });

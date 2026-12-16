@@ -54,7 +54,7 @@ const ytId = (v = '') => String(v).match(/(?:youtu\.be\/|youtube\.com\/watch\?v=
 allWorks.forEach((w) => {
   w.still = w.still || findImage('works', w.slug) || findImage('home/hero', w.slug);
   w.loop = w.loop || findVideo('works', w.slug) || findVideo('home/hero', w.slug);
-  w.thumb = w.still ? `/${w.still}` : ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/hqdefault.jpg` : '';
+  w.thumb = w.still ? `/${w.still}` : ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/maxresdefault.jpg` : '';
 });
 const music = existsSync('data/music.json') ? read('music.json') : null;
 const cvExists = (path) => path && existsSync(join('static', path));
@@ -103,9 +103,11 @@ const WAVE = `<svg class="wave" viewBox="0 0 1184 48" preserveAspectRatio="none"
 function mediaEl(w, { eager = false } = {}) {
   if (w.loop)
     return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
-  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" onerror="this.style.visibility='hidden'">`;
+  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" onerror="${YT_FALLBACK}">`;
   return `<div class="media media-empty" aria-hidden="true">${WAVE}</div>`;
 }
+// YouTube's full-HD frame first; the smaller one for videos that don't have it
+const YT_FALLBACK = "if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}else{this.style.visibility='hidden'}";
 const fmt = (w) => w.formatLine || (w.formats || []).join(', ');
 function tile(w) {
   const href = w.href || `/artistic/${w.slug}/`;
