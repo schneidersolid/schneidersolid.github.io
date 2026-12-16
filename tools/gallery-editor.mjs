@@ -33,6 +33,69 @@ const cleanName = (n) => {
   return MEDIA.includes(ext) ? `${stem}.${ext === 'jpeg' ? 'jpg' : ext}` : '';
 };
 
+
+// ---------- the page's own text, kept in data/works.json and data/credits.json ----------
+const slugify = (t) =>
+  String(t).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function record(key) {
+  const [kind, slug] = key.split('/');
+  const file = join(ROOT, 'data', kind === 'artistic' ? 'works.json' : 'credits.json');
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  const rec = kind === 'artistic'
+    ? data.works.find((w) => w.slug === slug)
+    : data.credits.find((c) => !c.noPage && !c.page && (c.slug || slugify(c.title)) === slug);
+  return { kind, file, data, rec };
+}
+const blocksToText = (bs) => bs.map((b) => [`## ${b.heading}`, ...b.lines].join('\n')).join('\n\n');
+const textToBlocks = (t) =>
+  String(t).split(/\n(?=## )/).map((part) => {
+    const [h, ...lines] = part.trim().split('\n');
+    return { heading: h.replace(/^##\s*/, '').trim(), lines: lines.map((l) => l.trim()).filter(Boolean) };
+  }).filter((b) => b.heading || b.lines.length);
+const toLines = (t) => String(t).split('\n').map((l) => l.trim()).filter(Boolean);
+function fields(key) {
+  const { kind, rec } = record(key);
+  if (!rec) return [];
+  if (kind === 'artistic') {
+    return [
+      { id: 'title', label: 'Title', type: 'line', value: rec.title || '' },
+      { id: 'year', label: 'Year', type: 'line', value: rec.year || '' },
+      { id: 'formatDetail', label: 'Line under the title', type: 'line', value: rec.formatDetail || rec.formatLine || (rec.formats || []).join(', ') },
+      { id: 'duration', label: 'Duration', type: 'line', value: rec.duration || '' },
+      { id: 'description', label: 'Description', type: 'text', value: rec.description || '', block: 'description', hint: 'Leave an empty line between paragraphs.' },
+      { id: 'credits', label: 'Credits', type: 'text', value: (rec.credits && rec.credits.length ? rec.credits : [rec.role && `${rec.role}: ${rec.creditedAs}`, ...(rec.collaborators || [])].filter(Boolean)).join('\n'), block: 'credits', hint: 'One credit per line, as Role: Name.' },
+      { id: 'techSpecs', label: 'Technical specs', type: 'text', value: rec.techSpecs || '', block: 'specs' },
+    ];
+  }
+  return [
+    { id: 'title', label: 'Title', type: 'line', value: rec.title || '' },
+    { id: 'pageYears', label: 'Years', type: 'line', value: rec.pageYears || rec.years || '' },
+    { id: 'pageFormat', label: 'Line under the title', type: 'line', value: rec.pageFormat || rec.format || '' },
+    { id: 'description', label: 'Description', type: 'text', value: rec.description || '', block: 'description', hint: 'Leave an empty line between paragraphs.' },
+    { id: 'keyFact', label: 'Key fact', type: 'line', value: rec.keyFact || '', block: 'keyfact' },
+    rec.creditBlocks
+      ? { id: 'creditBlocks', label: 'Credits', type: 'text', value: blocksToText(rec.creditBlocks), block: 'credits', hint: 'Start each group with ## and its heading, then one credit per line as Role: Name.' }
+      : { id: 'credits', label: 'Credits', type: 'text', value: (rec.credits && rec.credits.length ? rec.credits : [rec.director && `Director: ${rec.director}`, rec.platform && `Platform: ${rec.platform}`, rec.role && `${rec.role}: Alisa Lyudinshina`].filter(Boolean)).join('\n'), block: 'credits', hint: 'One credit per line, as Role: Name.' },
+  ];
+}
+function setField(key, id, value) {
+  const { kind, file, data, rec } = record(key);
+  const allowed = fields(key).map((f) => f.id);
+  if (!rec || !allowed.includes(id)) throw new Error('unknown field');
+  value = String(value);
+  if (id === 'credits') {
+    rec.credits = toLines(value);
+  } else if (id === 'creditBlocks') rec.creditBlocks = textToBlocks(value);
+  else if (id === 'title' || id === 'year') {
+    // a production page's address comes from its title: keep the address when the title changes
+    if (id === 'title' && kind === 'production' && !rec.slug) rec.slug = key.split('/')[1];
+    rec[id] = value.trim();
+  }
+  else rec[id] = value.replace(/\s+$/, '');
+  writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
+}
+
 let building = Promise.resolve();
 const build = () =>
   (building = building.then(
@@ -81,6 +144,13 @@ const server = createServer(async (req, res) => {
       return send(res, 200, JSON.parse(readFileSync(join(SITE, '__editor', 'pages.json'), 'utf8')));
     }
     if (url.pathname.startsWith('/__api/') && !validKey(key)) return send(res, 400, { error: 'bad page' });
+    if (url.pathname === '/__api/fields' && req.method === 'GET') return send(res, 200, fields(key));
+    if (url.pathname === '/__api/fields' && req.method === 'POST') {
+      const { id, value } = JSON.parse((await body(req, 2e6)).toString('utf8'));
+      setField(key, id, value);
+      const ok = await build();
+      return send(res, ok ? 200 : 500, { ok });
+    }
     if (url.pathname === '/__api/gallery' && req.method === 'GET') {
       return send(res, 200, { gallery: readGallery(key), photos: listPhotos(key) });
     }

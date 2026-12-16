@@ -55,6 +55,8 @@ Then open http://localhost:4000 and pick a page at the top. The list on the left
 
 To split the photos into several galleries with text between them (gallery, text, gallery, text…), add a text block with **+ Text between galleries** and move it where you want it. It takes an optional heading and paragraphs separated by an empty line.
 
+The page's own text can be edited there too: the title, year and line under it at the top (**Title and details**), and the description, credits, technical specs and key fact with **Edit** on their block. These changes go into `data/works.json` and `data/credits.json`. Credits are one per line as `Role: Name`; where a page groups its credits, each group starts with `## Heading`.
+
 Every block (photos, text, video, credits…) has **Space above** and **below**: auto (the usual spacing), none, S, M, L or XL. The two add up, so for no gap between two blocks set the first one's *below* and the next one's *above* to none.
 
 Drag thumbnails to reorder them or move them between rows; drag a row by its ⋮⋮ handle. Click a photo (in the panel or in the preview) for its caption and, for cropped layouts, which part to keep. Every change saves straight away. The Phone button shows the page at phone width.

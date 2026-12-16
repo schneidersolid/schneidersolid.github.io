@@ -56,6 +56,11 @@
   .adds { display: flex; gap: 8px; }
   .add-row { flex: 1; padding: 8px; border-style: dashed; color: var(--muted); }
   .row.text { border-style: dashed; }
+  #pagetext { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
+  #pagetext summary { cursor: pointer; padding: 8px 10px; font-weight: 500; }
+  .text-fields label { display: grid; gap: 3px; }
+  .text-fields .fhint { color: var(--muted); font-size: 11px; }
+  .row.block .text-fields { padding: 6px 8px 0 32px; }
   .row.block { background: #161a1f; padding-bottom: 7px; }
   .row.block .tag { flex: 1; min-width: 0; }
   .row.block .tag b { font-weight: 500; }
@@ -90,7 +95,8 @@
 </header>
 <main>
   <aside id="panel">
-    <p class="hint">This list is the page, top to bottom. Drag blocks by ⋮⋮ (or use ↑↓) to change the order, and hide what you don't want. Drop photos or short videos anywhere on this panel to add them. New rows and text go below the block you selected. Every change saves and redraws the page on the right.</p>
+    <p class="hint">This list is the page, top to bottom. Click Edit on a block to change its text. Drag blocks by ⋮⋮ (or use ↑↓) to change the order, and hide what you don't want. Drop photos or short videos anywhere on this panel to add them. New rows and text go below the block you selected. Every change saves and redraws the page on the right.</p>
+    <details id="pagetext" open><summary>Title and details</summary><div class="text-fields" id="headFields"></div></details>
     <div id="rows"></div>
     <div class="adds"><button class="add-row" id="addRow">+ Photo row</button><button class="add-row" id="addText">+ Text between galleries</button></div>
     <div id="tray">
@@ -122,7 +128,7 @@ const VIDEO = /\.(mp4|webm|mov)$/i;
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.flat().forEach((k) => k != null && e.append(k)); return e; };
 
-let blockInfo = {}, pages = [], key = '', rows = [], photos = [], sel = null; // sel = { r, i } or { r }
+let fieldList = [], blockInfo = {}, pages = [], key = '', rows = [], photos = [], sel = null; // sel = { r, i } or { r }
 let version = 0;
 
 const status = (t, cls = '') => { const s = $('#status'); s.textContent = t; s.className = cls; };
@@ -154,6 +160,7 @@ async function openPage(k) {
   // older files said space: tight / loose
   rows.forEach((r) => { if (r.space && !r.above) r.above = r.space === 'tight' ? '0' : 'l'; delete r.space; });
   photos = data.photos;
+  fieldList = await (await fetch(`/__api/fields?key=${encodeURIComponent(k)}`)).json();
   render();
   reloadPreview(false);
   status(rows.length ? 'Ready' : 'No gallery on this page yet');
@@ -201,6 +208,7 @@ const change = () => { render(); save(); };
 
 // ---------- left panel ----------
 function render() {
+  renderHead();
   const box = $('#rows');
   box.replaceChildren(...rows.map((r, ri) => rowEl(r, ri)));
   if (!rows.length) box.append(el('p', { className: 'hint', textContent: 'Nothing here yet. Drop photos here, or click a photo under "Not used yet" to start a row.' }));
@@ -331,6 +339,32 @@ function move(a, b) {
   change();
 }
 
+// ---------- the page's own text ----------
+const openFields = new Set();
+const fieldTimers = {};
+function fieldEl(f, { bare = false } = {}) {
+  const input = f.type === 'text'
+    ? el('textarea', { rows: Math.min(14, Math.max(4, f.value.split('\n').length + 1)), value: f.value })
+    : el('input', { type: 'text', value: f.value });
+  input.onclick = (e) => e.stopPropagation();
+  input.oninput = () => {
+    f.value = input.value;
+    if (f.block && blockInfo[f.block]) { blockInfo[f.block].preview = f.value.slice(0, 140); blockInfo[f.block].empty = !f.value.trim(); }
+    status('Saving…', 'busy');
+    clearTimeout(fieldTimers[f.id]);
+    fieldTimers[f.id] = setTimeout(async () => {
+      const res = await fetch(`/__api/fields?key=${encodeURIComponent(key)}`, { method: 'POST', body: JSON.stringify({ id: f.id, value: f.value }) }).catch(() => null);
+      if (!res || !res.ok) return status('Could not save the text. Is the editor still running in Terminal?', 'err');
+      reloadPreview(true);
+      status('Saved');
+    }, 600);
+  };
+  return el('label', {}, bare ? '' : el('span', { textContent: f.label }), input, f.hint ? el('span', { className: 'fhint', textContent: f.hint }) : '');
+}
+function renderHead() {
+  $('#headFields').replaceChildren(...fieldList.filter((f) => !f.block).map((f) => fieldEl(f)));
+}
+
 // space above and below a block; Auto keeps the usual spacing
 const SPACES = [['', 'auto'], ['0', 'none'], ['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']];
 function spaceEls(r) {
@@ -365,6 +399,11 @@ function blockEl(r, ri) {
   box.append(head);
   if (info.preview) box.append(el('div', { className: 'preview-text', textContent: info.preview }));
   if (!r.hidden && !info.empty && !pinned) box.append(el('div', { className: 'row-opts' }, spaceEls(r)));
+  const fld = fieldList.find((f) => f.block === r.block);
+  if (fld && !r.hidden) {
+    if (openFields.has(r.block)) box.append(el('div', { className: 'text-fields' }, fieldEl(fld, { bare: true })));
+    head.insertBefore(btn(openFields.has(r.block) ? 'Done' : 'Edit', 'Edit this text', () => { openFields.has(r.block) ? openFields.delete(r.block) : openFields.add(r.block); sel = { r: ri }; render(); if (openFields.has(r.block)) document.querySelector(`.row[data-row="${ri}"] textarea, .row[data-row="${ri}"] .text-fields input`)?.focus(); }), head.lastChild);
+  }
   box.onclick = () => { sel = { r: ri }; render(); scrollPreviewTo(ri); };
   box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
   box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
