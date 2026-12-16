@@ -709,7 +709,15 @@ function productionPage(c, i, list) {
     c.role && `<li>${esc(c.role)}: ${esc(N.artistic)}</li>`,
   ].filter(Boolean).join('');
   const links = [...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])];
+  // an opening image or loop of its own: static/images/production/<slug>.jpg / .mp4 (added in the page editor)
+  const key = galleryKey('production', c.slug);
+  const still = findImage('production', c.slug), loop = findVideo('production', c.slug);
+  const rows = (readGallery(key) || {}).rows || [];
+  const stageOn = !!(still || loop) && !rows.some((r) => r.block === 'stage' && r.hidden);
+  const media = { loop, thumb: still ? `/${still}` : '', focus: focusCss(rows.find((r) => r.block === 'stage')?.focus) };
+  const meta = esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]));
   const blocks = [
+    { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: !!(c.video || c.link), html: '' },
     { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) },
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
@@ -719,17 +727,25 @@ function productionPage(c, i, list) {
       ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
       : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : '' },
   ];
-  return `<article class="work">
-  <header>
+  const body = `${stageOn ? `<section class="work-stage bleed">
+  ${mediaEl(media, { eager: true })}
+  <header class="work-stage-cap">
     <h1>${t(c)}</h1>
-    <p class="work-meta">${esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]))}</p>
+    <p class="work-meta">${meta}</p>
   </header>
-  ${pageBody(galleryKey('production', c.slug), blocks)}
+</section>
+` : ''}<article class="work">
+  ${stageOn ? '' : `<header>
+    <h1>${t(c)}</h1>
+    <p class="work-meta">${meta}</p>
+  </header>`}
+  ${pageBody(key, blocks)}
   <nav class="prev-next">
     ${prev ? `<a href="/production/${prev.slug}/">← ${t(prev)}</a>` : `<a href="/production/">← ${esc(P.title)}</a>`}
     ${next ? `<a href="/production/${next.slug}/">${t(next)} →</a>` : '<span></span>'}
   </nav>
 </article>`;
+  return { body, stage: stageOn };
 }
 
 function linkList(links = []) {
@@ -862,7 +878,7 @@ works.forEach((w, i) =>
 if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
 {
   const list = productionOrder();
-  list.forEach((c, i) => write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: productionPage(c, i, list), voice: 'production', description: c.description || site.description })));
+  list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: pp.body, stage: pp.stage, voice: 'production', description: c.description || site.description })); });
 }
 // old production URLs keep working after a rename
 credits.forEach((c) => (c.oldSlugs || []).forEach((o) => write(`/production/${o}/`, `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/production/${c.slug}/"><link rel="canonical" href="/production/${c.slug}/"><title>${esc(c.title)}</title>`)));

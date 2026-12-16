@@ -166,9 +166,8 @@ const server = createServer(async (req, res) => {
       return send(res, ok ? 200 : 500, { ok });
     }
     if (url.pathname.startsWith('/__api/still') && req.method === 'POST') {
-      // the opening image (or short loop) of an artistic page: static/images/works/<slug>.<ext>
+      // the opening image (or loop) of a page: static/images/works/<slug>.<ext> (artistic) or images/production/
       const [kind, slug] = key.split('/');
-      if (kind !== 'artistic') return send(res, 400, { error: 'Only Artistic Practice pages open with a full-screen image.' });
       let ext, data;
       if (url.pathname === '/__api/still') {
         // a file from the computer
@@ -182,7 +181,7 @@ const server = createServer(async (req, res) => {
         data = readFileSync(src);
       } else if (url.pathname === '/__api/still-from-video') {
         const { rec } = record(key);
-        const v = String(rec?.video || '');
+        const v = String(rec?.video || rec?.link || '');
         const vimeo = v.match(/vimeo\.com\/(\d+)/)?.[1];
         const yt = v.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
         const urls = [];
@@ -200,7 +199,7 @@ const server = createServer(async (req, res) => {
       }
       if (!ext || !MEDIA.includes(ext)) return send(res, 400, { error: 'Only photos (jpg, png, webp) and videos (mp4, webm) can be used here.' });
       const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
-      const dir = join(ROOT, 'static', 'images', 'works');
+      const dir = join(ROOT, 'static', 'images', kind === 'artistic' ? 'works' : 'production');
       mkdirSync(dir, { recursive: true });
       // the new file wins over any older one of the same kind
       for (const e of isVideo ? ['mp4', 'webm', 'mov'] : ['jpg', 'jpeg', 'png', 'webp', 'gif']) rmSync(join(dir, `${slug}.${e}`), { force: true });

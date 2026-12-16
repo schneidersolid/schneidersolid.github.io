@@ -502,7 +502,7 @@ function renderDetail() {
       b('Later →', () => { if (sel.i < n - 1) { r.items.splice(sel.i + 1, 0, r.items.splice(sel.i, 1)[0]); sel.i++; change(); } }),
       n > 1 ? b('Own row', () => { const [x] = r.items.splice(sel.i, 1); rows.splice(sel.r + 1, 0, { layout: 'wide', items: [x] }); sel = { r: sel.r + 1, i: 0 }; change(); }) : '',
       it.url ? '' : b('Replace with a better file…', () => replacePick(it)),
-      key.startsWith('artistic/') && it.file && !VIDEO.test(it.file) ? b('Use as opening image', () => stillFrom(`/__api/still-from-gallery?file=${encodeURIComponent(it.file)}`)) : '',
+      it.file && !VIDEO.test(it.file) ? b('Use as opening image', () => stillFrom(`/__api/still-from-gallery?file=${encodeURIComponent(it.file)}`)) : '',
       b('Take out of gallery', () => { r.items.splice(sel.i, 1); if (!r.items.length) rows.splice(sel.r, 1); sel = null; change(); }),
     ),
   );
