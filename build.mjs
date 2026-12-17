@@ -407,6 +407,17 @@ function embed(w) {
   return '';
 }
 
+// One exhibition as a stand-alone block: kind, title, venue, address, dates, curator.
+function exItem(e) {
+  const venue = e.address ? e.venue : join_([e.venue, e.city], ', ');
+  const line = (cls, v) => (v ? `<span class="${cls}">${esc(v)}</span>` : '');
+  return `<div class="ex-item">${line('ex-kind', e.kind)}${
+    e.link ? `<a class="ex-title" href="${esc(e.link)}" rel="noopener">${esc(e.title)}</a>` : line('ex-title', e.title)
+  }${line('ex-venue', venue)}${line('ex-addr', e.address)}${line('ex-when', e.dates || e.year)}${
+    e.curator ? line('ex-cur', `${/,/.test(e.curator) ? 'Curators' : 'Curator'}: ${e.curator}`) : ''
+  }</div>`;
+}
+
 function workPage(w, i) {
   const prev = works[i - 1];
   const next = works[i + 1];
@@ -426,12 +437,14 @@ function workPage(w, i) {
   const blocks = [
     { id: 'stage', label: 'Opening image with title (full screen)', preview: w.loop ? `loop: ${w.loop.split('/').pop()}` : w.still ? w.still.split('/').pop() : w.thumb ? 'frame from YouTube' : 'no image yet: add one to open the page full screen', image: w.thumb, video: !!(w.video && !w.audioEmbed), html: '' },
     { id: 'video', label: w.video ? 'Main video' : 'Audio player', preview: w.video || w.audioEmbed, html: w.video || w.audioEmbed ? embed(w) : stageOn ? '' : embed(w) },
-    { id: 'description', label: 'Description', preview: w.description, html: `<div class="description">${para(w.description, 'Description to come.')}</div>` },
+    { id: 'description', label: 'Description (with exhibitions on the right)', preview: w.description, html: ex.length
+      ? `<div class="desc-row"><div class="description">${para(w.description, 'Description to come.')}</div><aside class="ex-side" aria-label="Exhibitions">${ex.map(exItem).join('')}</aside></div>`
+      : `<div class="description">${para(w.description, 'Description to come.')}</div>` },
     { id: 'videos', label: 'More videos', preview: (w.videos || []).map((v) => v.title).join(' · '), html: (w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('') },
     { id: 'links', label: 'Links', preview: (w.links || []).map((l) => l.label).join(' · '), html: linkList(w.links), anchor: true },
     { id: 'credits', label: 'Credits', preview: (w.credits || []).join(' · '), html: creditsHtml },
     { id: 'specs', label: 'Technical specs', preview: w.techSpecs, html: w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : '' },
-    { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: ex.length ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${ex.map((e) => `<li>${esc(join_([e.title, e.venue, e.city, e.year], ', '))}</li>`).join('')}</ul></section>` : '' },
+    { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: '' }, // shown beside the description
     { id: 'related', label: 'Related', preview: w.threads.join(' · '), html: w.threads.length ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>` : '' },
   ].filter(Boolean);
   const body = `${stageOn ? `<section class="work-stage bleed">
