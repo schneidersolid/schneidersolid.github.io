@@ -768,27 +768,27 @@ function linkList(links = []) {
 }
 
 function collectivePage(c) {
+  const key = galleryKey('artistic', c.slug);
+  const prods = c.productions.length
+    ? `<ul class="credit-list">${c.productions
+        .map((p) => `<li class="credit"><div class="credit-line"><em>${esc(p.title)}</em>${p.year ? ` · ${esc(p.year)}` : ''}</div>${p.note ? `<div class="credit-sub">${esc(p.note)}</div>` : ''}</li>`)
+        .join('')}</ul>`
+    : '<p class="todo">The nine productions are listed here.</p>';
+  const blocks = [
+    { id: 'still', label: 'Photo under the title', preview: c.still, html: c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : '' },
+    { id: 'description', label: 'Description', preview: c.description, html: `<div class="description">${para(c.description, 'Description of the group to come.')}</div>` },
+    { id: 'credits', label: 'Credits', preview: (c.credits || []).join(' · ') || c.role, html: c.credits && c.credits.length
+      ? `<section><h2>Credits</h2><ul>${c.credits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
+      : c.role ? `<section><h2>Credits</h2><ul><li>${esc(c.role)}: ${esc(N.artistic)}</li></ul></section>` : '' },
+    { id: 'links', label: 'Links', preview: (c.links || []).map((l) => l.label).join(' · '), html: linkList(c.links), anchor: true },
+    { id: 'productions', label: 'Productions', preview: c.productions.map((p) => p.title).join(' · '), html: `<section><h2>Productions</h2>${prods}</section>` },
+  ];
   return `<article class="work">
   <header>
     <h1>${esc(c.title)}</h1>
     <p class="work-meta">${esc(join_([c.years, 'Collective']))}</p>
   </header>
-  ${c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : ''}
-  <div class="description">${para(c.description, 'Description of the group to come.')}</div>
-  ${c.credits && c.credits.length
-    ? `<section><h2>Credits</h2><ul>${c.credits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
-    : c.role ? `<section><h2>Credits</h2><ul><li>${esc(c.role)}: ${esc(N.artistic)}</li></ul></section>` : ''}
-  ${linkList(c.links)}
-  <section>
-    <h2>Productions</h2>
-    ${
-      c.productions.length
-        ? `<ul class="credit-list">${c.productions
-            .map((p) => `<li class="credit"><div class="credit-line"><em>${esc(p.title)}</em>${p.year ? ` · ${esc(p.year)}` : ''}</div>${p.note ? `<div class="credit-sub">${esc(p.note)}</div>` : ''}</li>`)
-            .join('')}</ul>`
-        : '<p class="todo">The nine productions are listed here.</p>'
-    }
-  </section>
+  ${pageBody(key, blocks)}
   <nav class="prev-next"><a href="/artistic/">← ${esc(A.title)}</a><span></span></nav>
 </article>`;
 }
@@ -969,6 +969,7 @@ write('404.html', page({ title: 'Page not found', path: '/404', body: `<h1>Page 
 if (process.env.GALLERY_EDITOR) {
   const pages = [
     ...works.map((w) => ({ key: galleryKey('artistic', w.slug), title: w.title, year: w.year, url: `/artistic/${w.slug}/`, section: A.title })),
+    ...(collective ? [{ key: galleryKey('artistic', collective.slug), title: collective.title, year: collective.years, url: `/artistic/${collective.slug}/`, section: A.title }] : []),
     ...productionOrder().map((c) => ({ key: galleryKey('production', c.slug), title: c.title, year: c.years, url: `/production/${c.slug}/`, section: P.title })),
   ].map((p) => ({ ...p, ...editorPages[p.key] }));
   mkdirSync(join(OUT, '__editor'), { recursive: true });
