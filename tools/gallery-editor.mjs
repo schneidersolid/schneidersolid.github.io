@@ -141,6 +141,8 @@ const server = createServer(async (req, res) => {
       return send(res, 200, readFileSync(join(ROOT, 'tools', 'gallery-editor.html')), 'text/html; charset=utf-8');
     }
     if (url.pathname === '/__api/pages') {
+      // a plain `node build.mjs` (run while the editor is open) wipes this list: rebuild it
+      if (!existsSync(join(SITE, '__editor', 'pages.json'))) await build();
       return send(res, 200, JSON.parse(readFileSync(join(SITE, '__editor', 'pages.json'), 'utf8')));
     }
     if (url.pathname.startsWith('/__api/') && !validKey(key)) return send(res, 400, { error: 'bad page' });
