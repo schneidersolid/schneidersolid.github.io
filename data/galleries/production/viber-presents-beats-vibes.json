@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "hidden": true
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
+      "layout": "block",
+      "block": "keyfact"
+    },
+    {
+      "layout": "slides",
+      "items": [
+        {
+          "file": "viber-beats-vibes.mp4"
+        },
+        {
+          "file": "beats-vibes.mp4"
+        },
+        {
+          "file": "beats-vibes-2.mp4"
+        },
+        {
+          "file": "beats-vibes-3-2.mp4"
+        },
+        {
+          "file": "beats-vibes-4-3-2.mp4"
+        },
+        {
+          "file": "beats-vibes-noize-mc.mp4"
+        }
+      ],
+      "aspect": "16:9",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    },
+    {
+      "layout": "row",
+      "items": []
+    }
+  ]
+}

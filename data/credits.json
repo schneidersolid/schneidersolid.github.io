@@ -61,9 +61,9 @@
       "featured": true,
       "visible": true,
       "format": "Documentary feature, 135 min",
-      "description": "The Corridors of Power is a riveting examination of how American leaders have responded to reports of genocide, war crimes and mass atrocities after the fall of the Soviet Union, when America stood as the only global superpower. By combining in-depth interviews with rare archival footage and state-of-the-art CGI animations, Moreh gives viewers the unique opportunity to peek behind the scenes and behind the headlines to better understand not the “what,” but the “why.” Featuring interviews with esteemed luminaries of US politics, the film reveals how our past mistakes can dictate our future.",
+      "description": "The Corridors of Power is a riveting examination of how American leaders have responded to reports of genocide, war crimes and mass atrocities after the fall of the Soviet Union, when America stood as the only global superpower. By combining in-depth interviews with rare archival footage and state-of-the-art CGI animations, the director Dror Moreh gives viewers the unique opportunity to peek behind the scenes and behind the headlines to better understand not the “what,” but the “why.” Featuring interviews with esteemed luminaries of US politics, the film reveals how our past mistakes can dictate our future.",
       "pageYears": "2022–2024",
-      "pageFormat": "Documentary feature (135 min) and series",
+      "pageFormat": "Documentary feature and series",
       "creditBlocks": [
         {
           "heading": "The Corridors of Power, feature film (2022)",
@@ -115,6 +115,8 @@
       "description": "The epic behind-the-scenes story of the United States' 30-year effort to secure peace in the Middle East. Recounted from the unique perspective of the American mediators on the frontlines.",
       "credits": [
         "Director: Dror Moreh",
+        "Featured Negotiators:",
+        "Dennis Ross, Martin Indyk, Gamal Helal, Aaron David Miller, Daniel Kurtzer, Robert Malley",
         "Producers: Teddy Leifer, Dror Moreh",
         "Director of photography: Kobi Zaig-Mendez",
         "Editor: Oron Adar",
@@ -180,7 +182,13 @@
         }
       ],
       "credits": [
-        "Producer: Alisa Lyudinshina",
+        "Producers: Furqat Palvanzade, Yana Krylova, Alisa Lyudinshina, Sasha Mademuaselle",
+        "Editors: Eva Hartog, Jonathan Brown",
+        "Interviews & Texts: Aron Ouzilevski, Nikita Velichko",
+        "Copyeditor: Sarah Crowther",
+        "Video Editor: Rostislav Smirnyagin",
+        "Photo Editor: Yulia Novikova",
+        "Camera: Misha Khursevich, Stas Galaktionov, Zhenya Petrushanskiy, Kirill Synkov, Vadim Braidov, Alisa Aiv, Pasha Limonov, Anna Kabisova, Sasha Kulak, Dmitri Kuvaldin, Vlad Kobets, Alexei Vasiliev, Regina Urazaeva, Lelya Normik, Ilya Batrakov, Anton Ivanyuk, Emile Khafizov, Seyan Tsidenov",
         "Publisher: The Moscow Times"
       ]
     },
@@ -329,7 +337,7 @@
       "featured": false,
       "visible": true,
       "format": "Online broadcast, archive & documentary series",
-      "description": "Boiler Room is a global online music broadcasting platform. The concept of Future Shift event and broadcast was emerging post-internet scene in Russia featuring three main underground music communities - YungRussia, Hyperboloid Records and より多くの愛. A party for 1500 guests was held at a secret location with Clams Casino as headliner and a live stream of the event. Various art installations were spread out through the venue. The live broadcast has drawn audience of 500 000 active users, and is now available to watch as an archive.",
+      "description": "In Russia, a new generation of musicians grew up online and found its audience there. Future Shift, a Boiler Room event and broadcast with adidas Originals, gave that scene a stage through three of its communities: YungRussia, Hyperboloid Records and より多くの愛.\n\nAt its centre was a night for 1,500 guests at a secret location, with Clams Casino headlining and art installations threaded through the venue. Boiler Room broadcast it live to an audience of 500,000, and the set remains online as an archive.",
       "episodes": [
         {
           "title": "Live broadcast: Clams Casino",
@@ -338,18 +346,18 @@
         {
           "title": "Part 1: YungRussia",
           "video": "https://www.youtube.com/watch?v=ANlS9IdRVb0",
-          "text": "In the first of our Future Shift documentary series we speak to the artists who make up one of Russia's most vital collectives - YungRussia.",
-          "intro": "As a part of the Future Shift campaign a digital platform was launched, featuring a series of web-documentaries. Each one tells a story of the artist communities who performed at the main Boiler Room event, explaining the phenomena of extreme popularity across the country of the groups of really young musicians enabled by the internet."
+          "text": "The first film in the Future Shift documentary series meets the artists behind YungRussia, one of Russia's most vital collectives.",
+          "intro": "Alongside the event, a digital platform presented a series of short documentaries, one for each community on the bill. Together they trace how the internet carried a generation of very young musicians to a sudden, nationwide following."
         },
         {
           "title": "Part 2: Hyperboloid",
           "video": "https://www.youtube.com/watch?v=2GMNXrnaGM0",
-          "text": "In the second part of our Future Shift film series we speak to the faces behind Moscow’s famous Hyperboloid Records. In this episode we hear from the likes of Pixelord, Dmitry Garin, Sergey Saburov and Summer of Haze about how the internet has affected their rise to the forefront of Russia’s underground electronic scene."
+          "text": "The second film in the series goes behind Moscow’s Hyperboloid Records. Pixelord, Dmitry Garin, Sergey Saburov and Summer of Haze talk about how the internet shaped their rise to the forefront of Russia’s underground electronic scene."
         },
         {
           "title": "Part 3: より多くの愛",
           "video": "https://www.youtube.com/watch?v=4Q7v2UBerGs",
-          "text": "In the third part of our Future Shift film series with Adidas Originals, we meet the faces behind Moscow-based experimental electronic community よ り 多 く の 愛, which became famous for their parties W17chøu7 (Witchout) and Skotoboynia (Slaughterhouse).\n\nThey’ve gathered a huge following for their famous raves in Moscow's industrial zones, with 100% of the music created by their own union of artists. Thanks to the bright style and unbanal concept, the community has gained wide recognition in Russia and beyond. Today, they have expanded the limits of their parties and become a distinctive scene in their own right."
+          "text": "The third film, made with adidas Originals, meets the people behind the Moscow-based experimental electronic community より多くの愛, known for their parties W17chøu7 (Witchout) and Skotoboynia (Slaughterhouse).\n\nTheir raves in Moscow’s industrial zones drew a huge following, with all the music made by the community’s own artists. Its bold style and unusual concepts brought wide recognition in Russia and beyond, and the parties grew into a distinctive scene of their own."
         }
       ],
       "creditBlocks": [
@@ -416,7 +424,9 @@
         }
       ],
       "credits": [
-        "Producer, photographer: Alisa Lyudinshina"
+        "Producers: Alisa Lyudinshina, Furqat Palvanzade",
+        "Camera: Ruslan Fedotow",
+        "Post production: Yana Krylova"
       ]
     },
     {

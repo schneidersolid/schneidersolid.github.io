@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "description",
+      "above": "l",
+      "below": "l"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "above": "m",
+      "below": "xl",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
+      "layout": "slides",
+      "items": [
+        {
+          "file": "image-52151684221668103382734-k8hpqf3j.jpg"
+        },
+        {
+          "file": "19730289189-470081d499-o.jpg"
+        },
+        {
+          "file": "reag-pl-19880119-nsc-meet-c44868.jpg"
+        }
+      ],
+      "aspect": "16:9",
+      "above": "xl",
+      "below": "xl",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "keyfact"
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    }
+  ]
+}

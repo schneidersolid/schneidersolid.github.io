@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "above": "l",
+      "below": "l",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
+      "layout": "block",
+      "block": "keyfact"
+    },
+    {
+      "layout": "slides",
+      "items": [
+        {
+          "file": "media-publicwebassets-mm-thehumanfactor-onesheet-c82f0483-fa24-eb11-a9cf-0edcbcd33718.jpg"
+        },
+        {
+          "file": "c38ace47ebfaec2a8fbc21705919bbe97cbea9a5a835bc097a97604827009b01-sx1080-fmjpg.jpg"
+        }
+      ],
+      "aspect": "16:9",
+      "above": "xl",
+      "below": "xl",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    }
+  ]
+}

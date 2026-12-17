@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "below": "xl"
+    },
+    {
+      "layout": "block",
+      "block": "videos"
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "slides",
+      "items": [
+        {
+          "file": "image-2.jpg"
+        },
+        {
+          "file": "image-1.jpg"
+        },
+        {
+          "file": "image-4.jpg"
+        }
+      ],
+      "aspect": "16:9",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    },
+    {
+      "layout": "block",
+      "block": "specs"
+    },
+    {
+      "layout": "block",
+      "block": "exhibitions"
+    },
+    {
+      "layout": "block",
+      "block": "related"
+    }
+  ]
+}

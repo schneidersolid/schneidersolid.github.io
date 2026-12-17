@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "description",
+      "above": "m",
+      "below": "m"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "below": "m"
+    },
+    {
+      "layout": "block",
+      "block": "links",
+      "below": "0"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
+      "layout": "block",
+      "block": "keyfact",
+      "below": "0"
+    },
+    {
+      "layout": "slides",
+      "items": [
+        {
+          "file": "screen-shot-2018-01-12-at-18-42-08.png"
+        },
+        {
+          "file": "screen-shot-2018-01-12-at-18-41-32.png"
+        },
+        {
+          "file": "mv5bodexn2y5mjytodiyzc00yjizltk1nwmtyta2ntm5zmq0y2ywxkeyxkfqcgc-v1.jpg"
+        },
+        {
+          "file": "mv5bymexzdhhywytyzkzoc00njzjlthkogmtyte5nja2zme1y2jmxkeyxkfqcgc-v1.jpg"
+        }
+      ],
+      "aspect": "3:2"
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    }
+  ]
+}
