@@ -391,6 +391,10 @@ const relatedItem = (r) =>
     ? `<li><a href="/artistic/${r.w.slug}/"><em>${esc(r.w.title)}</em></a>, ${esc(r.w.year)}</li>`
     : `<li>${creditTitle(r.c)} <span class="section-mark">${esc(P.title)}</span></li>`;
 
+// hide the title, channel name and avatar on embedded players (YouTube no longer lets a site hide its title bar)
+const VIMEO_CLEAN = 'title=0&byline=0&portrait=0&dnt=1';
+const YT_CLEAN = 'rel=0&iv_load_policy=3&playsinline=1';
+
 function embed(w) {
   const v = String(w.video || '');
   const vimeo = v.match(/vimeo\.com\/(\d+)/)?.[1];
@@ -398,9 +402,9 @@ function embed(w) {
   const frame = (src) =>
     `<div class="embed"><iframe src="${src}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
   const dm = v.match(/dailymotion\.com\/(?:embed\/)?video\/([\w]+)/)?.[1];
-  if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}`);
-  if (dm) return frame(`https://www.dailymotion.com/embed/video/${dm}`);
-  if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt}`);
+  if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}?${VIMEO_CLEAN}`);
+  if (dm) return frame(`https://www.dailymotion.com/embed/video/${dm}?ui-start-screen-info=false&queue-enable=false`);
+  if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt}?${YT_CLEAN}`);
   if (w.audioEmbed)
     return `<div class="embed embed-audio"><iframe src="${esc(w.audioEmbed)}" title="${esc(w.title)}" loading="lazy"></iframe></div>`;
   if (w.still) return `<img class="hero" src="/${esc(w.still)}" alt="">`;
@@ -530,8 +534,8 @@ function embedSrc(url) {
   const v = String(url || '');
   const vimeo = v.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
   const yt = ytId(v) || v.match(/youtube\.com\/(?:shorts|embed)\/([\w-]{6,})/)?.[1];
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo}`;
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1`;
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo}?${VIMEO_CLEAN}`;
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&${YT_CLEAN}`;
   return '';
 }
 function galleryItem(key, it, { aspect = '', eager = false } = {}) {
