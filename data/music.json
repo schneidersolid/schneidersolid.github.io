@@ -1,6 +1,6 @@
 {
   "line": "Albums, recordings and live sets as schneider solid.",
-  "intro": "Alisa performs and sings as schneider solid, working with field recordings, analog synth drones, noise and layered voice. She is a co-founder of the experimental music label Cancelled Records.",
+  "intro": "Alisa performs and sings as schneider solid, working with field recordings, analog synth drones, noise and layered voice.",
   "soundcloud": "https://soundcloud.com/alisa-schneider",
   "releases": [
     {
@@ -14,16 +14,6 @@
     {
       "work": "from-this-place",
       "format": "Vinyl EP, 25 min"
-    }
-  ],
-  "live": [
-    {
-      "title": "Habait Theatre",
-      "note": "Jerusalem"
-    },
-    {
-      "title": "Performance Conference, Visual Theatre School",
-      "note": "Jerusalem"
     }
   ],
   "label": {
