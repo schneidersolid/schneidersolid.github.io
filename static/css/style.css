@@ -709,3 +709,29 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 .has-stage:not(.is-home) .work-stage-cap h1 { color: #fff; margin: 0 0 0.4rem; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
 .has-stage:not(.is-home) .work-stage-cap .work-meta { color: rgba(255,255,255,0.8); }
 @media (prefers-reduced-motion: reduce) { .has-stage:not(.is-home) .work-stage .drift { animation: none; } }
+
+/* Vimeo players: Vimeo's own buttons are off (controls=0); these plain controls sit on top */
+.vb-ui { position: absolute; inset: 0; z-index: 2; }
+.vb-hit { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: pointer; }
+.vb-big { position: absolute; left: 50%; top: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border: 1px solid rgba(255,255,255,0.8); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .2s; display: grid; place-items: center; color: #fff; }
+.vb-big::before { content: "▶"; font-size: 14px; transform: translateX(2px); }
+.vb-paused .vb-big { opacity: 1; }
+.vb-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0.9rem; background: linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0)); opacity: 0; transition: opacity .2s; }
+.vb:hover .vb-bar, .vb-paused .vb-bar, .vb-bar:focus-within { opacity: 1; }
+.vb-bar button { background: none; border: 0; padding: 0.2rem 0; color: #fff; cursor: pointer; font-size: 11px; }
+.vb-play::before { content: "▶"; }
+.vb:not(.vb-paused) .vb-play::before { content: "❚❚"; letter-spacing: -1px; }
+.vb-track { flex: 1; height: 13px; display: flex; align-items: center; cursor: pointer; }
+.vb-track::before { content: ""; position: absolute; }
+.vb-track { background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)) no-repeat center / 100% 1px; }
+.vb-fill { display: block; height: 1px; width: 0; background: #fff; }
+.vb-time { color: rgba(255,255,255,0.8); font-size: 11px; white-space: nowrap; }
+.vb:fullscreen { background: #000; }
+
+/* YouTube cover: the still with a thin play button, swapped for the player on click */
+.yt-cover { position: absolute; inset: 0; background: #000; }
+.yt-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-play { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; cursor: pointer; }
+.yt-play::before { content: "▶"; position: absolute; left: 50%; top: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border: 1px solid rgba(255,255,255,0.8); border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 14px; text-indent: 3px; background: rgba(0,0,0,0.15); transition: background .2s; }
+.yt-play:hover::before, .yt-play:focus-visible::before { background: rgba(0,0,0,0.45); }
+.g-embed iframe, .embed iframe { color-scheme: light; }
