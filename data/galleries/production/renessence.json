@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "video"
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
+      "layout": "block",
+      "block": "keyfact"
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    }
+  ]
+}
