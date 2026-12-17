@@ -126,6 +126,65 @@ function tile(w) {
   </a>
 </li>`;
 }
+// Vimeo players without Vimeo's own buttons: a quiet play button, progress bar, time, sound and full screen
+const VIMEO_SCRIPT = `<script>
+(() => {
+  const frames = [...document.querySelectorAll('iframe[src*="player.vimeo.com"][src*="controls=0"]')];
+  if (!frames.length) return;
+  const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  const s = document.createElement('script');
+  s.src = 'https://player.vimeo.com/api/player.js';
+  s.onload = () => frames.forEach((f) => {
+    const box = f.parentElement;
+    box.classList.add('vb', 'vb-paused');
+    const ui = document.createElement('div');
+    ui.className = 'vb-ui';
+    ui.innerHTML = '<button type="button" class="vb-hit" aria-label="Play"></button><span class="vb-big" aria-hidden="true"></span>'
+      + '<div class="vb-bar"><button type="button" class="vb-play" aria-label="Play"></button>'
+      + '<div class="vb-track"><span class="vb-fill"></span></div><span class="vb-time">0:00</span>'
+      + '<button type="button" class="vb-mute" aria-label="Mute">sound</button><button type="button" class="vb-full" aria-label="Full screen">full</button></div>';
+    box.appendChild(ui);
+    const p = new Vimeo.Player(f);
+    let dur = 0, playing = false;
+    p.getDuration().then((d) => { dur = d; ui.querySelector('.vb-time').textContent = fmt(d); });
+    const toggle = () => (playing ? p.pause() : p.play()).catch(() => {});
+    ui.querySelector('.vb-hit').addEventListener('click', toggle);
+    ui.querySelector('.vb-play').addEventListener('click', toggle);
+    p.on('play', () => { playing = true; box.classList.remove('vb-paused'); });
+    p.on('pause', () => { playing = false; box.classList.add('vb-paused'); });
+    p.on('ended', () => { playing = false; box.classList.add('vb-paused'); });
+    p.on('timeupdate', (e) => {
+      ui.querySelector('.vb-fill').style.width = (e.percent * 100) + '%';
+      ui.querySelector('.vb-time').textContent = fmt(e.seconds) + ' / ' + fmt(e.duration);
+    });
+    ui.querySelector('.vb-track').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      if (dur) p.setCurrentTime(dur * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
+    });
+    const mute = ui.querySelector('.vb-mute');
+    mute.addEventListener('click', () => p.getMuted().then((m) => { p.setMuted(!m); mute.textContent = m ? 'sound' : 'muted'; }));
+    ui.querySelector('.vb-full').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+    });
+  });
+  document.head.appendChild(s);
+})();
+</script>`;
+// YouTube covers: a click puts the player in place of the still
+const YT_SCRIPT = `<script>
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.yt-play');
+  if (!b) return;
+  const c = b.closest('.yt-cover');
+  const f = document.createElement('iframe');
+  f.src = c.dataset.src;
+  f.title = c.dataset.title || 'Video';
+  f.allow = 'autoplay; fullscreen; picture-in-picture';
+  f.allowFullscreen = true;
+  c.replaceWith(f);
+});
+</script>`;
 // plays loops only while they are on screen; nothing moves for people who ask for reduced motion
 const AUTOPLAY_SCRIPT = `<script>
 (() => {
@@ -213,6 +272,8 @@ ${body}
     <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
   </footer>
 ${AUTOPLAY_SCRIPT}
+${VIMEO_SCRIPT}
+${YT_SCRIPT}
 </body>
 </html>
 `;
@@ -392,19 +453,28 @@ const relatedItem = (r) =>
     : `<li>${creditTitle(r.c)} <span class="section-mark">${esc(P.title)}</span></li>`;
 
 // hide the title, channel name and avatar on embedded players (YouTube no longer lets a site hide its title bar)
-const VIMEO_CLEAN = 'title=0&byline=0&portrait=0&dnt=1';
+// controls=0 also hides Vimeo's like / watch later / share buttons on the right; VIMEO_SCRIPT draws our own plain controls
+const VIMEO_CLEAN = 'title=0&byline=0&portrait=0&dnt=1&controls=0';
 const YT_CLEAN = 'rel=0&iv_load_policy=3&playsinline=1';
+
+// YouTube: first a cover (the video's own still or the page's chosen still) with the same thin play button as the
+// Vimeo players, so no YouTube title bar or channel name shows; a click swaps in the player, already playing
+const ytCover = (id, title, still = '', extra = '') => {
+  const img = still ? `/${esc(still)}` : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&${extra}${YT_CLEAN}`;
+  return `<div class="yt-cover" data-src="${esc(src)}" data-title="${esc(title)}"><img src="${img}" alt="" loading="lazy" decoding="async" onerror="if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}"><button type="button" class="yt-play" aria-label="Play video: ${esc(title)}"></button></div>`;
+};
 
 function embed(w) {
   const v = String(w.video || '');
   const vimeo = v.match(/vimeo\.com\/(\d+)/)?.[1];
   const yt = v.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
   const frame = (src) =>
-    `<div class="embed"><iframe src="${src}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
+    `<div class="embed"><iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
   const dm = v.match(/dailymotion\.com\/(?:embed\/)?video\/([\w]+)/)?.[1];
   if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}?${VIMEO_CLEAN}`);
   if (dm) return frame(`https://www.dailymotion.com/embed/video/${dm}?ui-start-screen-info=false&queue-enable=false`);
-  if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt}?${YT_CLEAN}`);
+  if (yt) return `<div class="embed">${ytCover(yt, w.title, w.coverStill)}</div>`;
   if (w.audioEmbed)
     return `<div class="embed embed-audio"><iframe src="${esc(w.audioEmbed)}" title="${esc(w.title)}" loading="lazy"></iframe></div>`;
   if (w.still) return `<img class="hero" src="/${esc(w.still)}" alt="">`;
@@ -542,7 +612,9 @@ function galleryItem(key, it, { aspect = '', eager = false } = {}) {
   if (it.url) {
     const src = embedSrc(it.url);
     if (!src) return '';
-    return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media"><iframe src="${esc(src)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(it.caption || 'Video')}"></iframe></div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+    const ytv = src.includes('youtube-nocookie') ? src.match(/embed\/([\w-]+)/)[1] : '';
+    if (ytv) return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media">${ytCover(ytv, it.caption || 'Video', '', 'enablejsapi=1&')}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+    return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media"><iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(it.caption || 'Video')}"></iframe></div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
   }
   const rel = `images/gallery/${key}/${it.file}`;
   if (!existsSync(join('static', rel))) return '';
