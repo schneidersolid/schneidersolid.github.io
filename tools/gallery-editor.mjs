@@ -43,7 +43,7 @@ function record(key) {
   const file = join(ROOT, 'data', kind === 'artistic' ? 'works.json' : 'credits.json');
   const data = JSON.parse(readFileSync(file, 'utf8'));
   const rec = kind === 'artistic'
-    ? data.works.find((w) => w.slug === slug)
+    ? data.works.find((w) => w.slug === slug) || (data.collective && data.collective.slug === slug ? data.collective : null)
     : data.credits.find((c) => !c.noPage && !c.page && (c.slug || slugify(c.title)) === slug);
   return { kind, file, data, rec };
 }
@@ -57,6 +57,15 @@ const toLines = (t) => String(t).split('\n').map((l) => l.trim()).filter(Boolean
 function fields(key) {
   const { kind, rec } = record(key);
   if (!rec) return [];
+  if (kind === 'artistic' && rec.productions) {
+    // the collective (ВАСЯRUN)
+    return [
+      { id: 'title', label: 'Title', type: 'line', value: rec.title || '' },
+      { id: 'years', label: 'Years', type: 'line', value: rec.years || '' },
+      { id: 'description', label: 'Description', type: 'text', value: rec.description || '', block: 'description', hint: 'Leave an empty line between paragraphs.' },
+      { id: 'credits', label: 'Credits', type: 'text', value: (rec.credits && rec.credits.length ? rec.credits : [rec.role && `${rec.role}: Alisa Lyudinshina`].filter(Boolean)).join('\n'), block: 'credits', hint: 'One credit per line, as Role: Name.' },
+    ];
+  }
   if (kind === 'artistic') {
     return [
       { id: 'title', label: 'Title', type: 'line', value: rec.title || '' },
@@ -87,7 +96,7 @@ function setField(key, id, value) {
   if (id === 'credits') {
     rec.credits = toLines(value);
   } else if (id === 'creditBlocks') rec.creditBlocks = textToBlocks(value);
-  else if (id === 'title' || id === 'year') {
+  else if (id === 'title' || id === 'year' || id === 'years') {
     // a production page's address comes from its title: keep the address when the title changes
     if (id === 'title' && kind === 'production' && !rec.slug) rec.slug = key.split('/')[1];
     rec[id] = value.trim();
