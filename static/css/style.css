@@ -678,3 +678,34 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 @media (max-width: 900px) {
   .desc-row { grid-template-columns: 1fr; row-gap: 2rem; }
 }
+
+/* ================= work pages: full-screen head image (as on 16 Dec) ================= */
+/* the head image fills the screen edge to edge, drifts slowly, and carries the title;
+   the menu floats over it. Everything below keeps the minimal style. */
+.has-stage:not(.is-home) .site-header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20; margin: 0; border-bottom: 0;
+}
+.has-stage:not(.is-home) .site-header::before {
+  display: block; content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0));
+}
+.has-stage:not(.is-home) .site-header a, .has-stage:not(.is-home) .site-header nav a,
+.has-stage:not(.is-home) .site-header .site-title, .has-stage:not(.is-home) .site-header .site-title * { color: #fff !important; }
+.has-stage:not(.is-home) main { padding-top: 0; }
+.has-stage:not(.is-home) .work-stage {
+  position: relative; display: block; width: 100vw; max-width: none; margin-left: calc(50% - 50vw);
+  height: 88vh; height: 88svh; min-height: 26rem; overflow: hidden; background: #000; margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.has-stage:not(.is-home) .work-stage > .media { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; }
+.has-stage:not(.is-home) .work-stage .drift { animation: drift 24s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.has-stage:not(.is-home) .work-stage::after {
+  display: block; content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.75) 100%);
+}
+.has-stage:not(.is-home) .work-stage-cap {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; width: auto; max-width: var(--max-width); margin: 0 auto !important;
+  padding: 0 var(--gap) clamp(1.5rem, 4vw, 3rem); border: 0; display: block; text-shadow: 0 1px 14px rgba(0,0,0,0.5);
+}
+.has-stage:not(.is-home) .work-stage-cap h1 { color: #fff; margin: 0 0 0.4rem; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
+.has-stage:not(.is-home) .work-stage-cap .work-meta { color: rgba(255,255,255,0.8); }
+@media (prefers-reduced-motion: reduce) { .has-stage:not(.is-home) .work-stage .drift { animation: none; } }
