@@ -769,12 +769,19 @@ function linkList(links = []) {
 
 function collectivePage(c) {
   const key = galleryKey('artistic', c.slug);
+  // an opening image or loop: static/images/works/<slug>.jpg / .mp4 (added in the page editor)
+  const still = findImage('works', c.slug), loop = findVideo('works', c.slug);
+  const rows = (readGallery(key) || {}).rows || [];
+  const stageOn = !!(still || loop) && !rows.some((r) => r.block === 'stage' && r.hidden);
+  const media = { loop, thumb: still ? `/${still}` : '', focus: focusCss(rows.find((r) => r.block === 'stage')?.focus) };
+  const meta = esc(join_([c.years, 'Collective']));
   const prods = c.productions.length
     ? `<ul class="credit-list">${c.productions
         .map((p) => `<li class="credit"><div class="credit-line"><em>${esc(p.title)}</em>${p.year ? ` · ${esc(p.year)}` : ''}</div>${p.note ? `<div class="credit-sub">${esc(p.note)}</div>` : ''}</li>`)
         .join('')}</ul>`
     : '<p class="todo">The nine productions are listed here.</p>';
   const blocks = [
+    { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: false, html: '' },
     { id: 'still', label: 'Photo under the title', preview: c.still, html: c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : '' },
     { id: 'description', label: 'Description', preview: c.description, html: `<div class="description">${para(c.description, 'Description of the group to come.')}</div>` },
     { id: 'credits', label: 'Credits', preview: (c.credits || []).join(' · ') || c.role, html: c.credits && c.credits.length
@@ -783,14 +790,22 @@ function collectivePage(c) {
     { id: 'links', label: 'Links', preview: (c.links || []).map((l) => l.label).join(' · '), html: linkList(c.links), anchor: true },
     { id: 'productions', label: 'Productions', preview: c.productions.map((p) => p.title).join(' · '), html: `<section><h2>Productions</h2>${prods}</section>` },
   ];
-  return `<article class="work">
-  <header>
+  const body = `${stageOn ? `<section class="work-stage bleed">
+  ${mediaEl(media, { eager: true })}
+  <header class="work-stage-cap">
     <h1>${esc(c.title)}</h1>
-    <p class="work-meta">${esc(join_([c.years, 'Collective']))}</p>
+    <p class="work-meta">${meta}</p>
   </header>
+</section>
+` : ''}<article class="work">
+  ${stageOn ? '' : `<header>
+    <h1>${esc(c.title)}</h1>
+    <p class="work-meta">${meta}</p>
+  </header>`}
   ${pageBody(key, blocks)}
   <nav class="prev-next"><a href="/artistic/">← ${esc(A.title)}</a><span></span></nav>
 </article>`;
+  return { body, stage: stageOn };
 }
 
 // ---------- threads ----------
@@ -953,7 +968,7 @@ write('/production/', page({ title: P.title, path: '/production/', body: product
 write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), voice: 'artistic' }));
 works.forEach((w, i) =>
   { const wp = workPage(w, i); write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: wp.body, voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: wp.stage })); });
-if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
+if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', ...(() => { const cp = collectivePage(collective); return { body: cp.body, stage: cp.stage }; })(), voice: 'artistic' }));
 {
   const list = productionOrder();
   list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: pp.body, stage: pp.stage, voice: 'production', description: c.description || site.description })); });
