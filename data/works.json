@@ -354,7 +354,7 @@
     "slug": "vasyarun",
     "title": "ВАСЯRUN",
     "years": "2013–2018",
-    "description": "ВАСЯRUN is a performance group and social experiment at the edges of theatre, music and contemporary art. Teenagers cast on the streets of Moscow, many from underserved neighbourhoods, work alongside visual artists, hip-hop performers, choreographers, video artists and theorists.\n\nIts work has been shown at MMOMA, the Theatre of Nations, mumok in Vienna and the Göteborg International Biennial for Contemporary Art, and featured in 032c.\n\nFounded by Alina Gutkina and Alisa Lyudinshina.",
+    "description": "ВАСЯRUN is a performance group and social experiment at the edges of theatre, music and contemporary art. Teenagers cast on the streets of Moscow, many from underserved neighbourhoods, work alongside visual artists, hip-hop performers, choreographers, video artists and theorists.\n\nIts work has been shown at MMOMA, the Theatre of Nations, mumok in Vienna and the Göteborg International Biennial for Contemporary Art, and featured in 032c and The Calvert Journal.\n\nFounded by Alina Gutkina and Alisa Lyudinshina.",
     "still": "",
     "productions": [
       {
@@ -408,6 +408,10 @@
       {
         "label": "032c feature",
         "url": "http://032c.com/2014/vasya-run-a-russian-graffiti-performance-turns-into-a-program-for-spiritual-emancipation/"
+      },
+      {
+        "label": "The Calvert Journal feature",
+        "url": "https://www.new-east-archive.org/features/show/4424/vasya-run-moscow-street-theatre-performance"
       }
     ]
   }
