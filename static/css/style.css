@@ -661,19 +661,20 @@ a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em
 .sc-track:not(.on) .sc-bar { pointer-events: none; }
 .sc-list { padding: 0; margin: 0; list-style: none; }
 
-/* exhibitions: each one its own item, dates left, details right */
-.ex-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.ex-item {
-  display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); column-gap: 2rem;
-  padding: 0.9rem 0 1rem; border-bottom: 1px solid var(--line);
-}
-.ex-when { color: var(--muted); }
-.ex-what { display: flex; flex-direction: column; gap: 0.15rem; }
-.ex-kind { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+/* exhibitions: stand-alone blocks in a column to the right of the description */
+.page-flow > .page-block:has(.desc-row) { max-width: none; }
+.desc-row { display: grid; grid-template-columns: minmax(0, 40rem) minmax(15rem, 20rem); column-gap: 4rem; align-items: start; }
+.desc-row .description { max-width: none; }
+.ex-side { display: flex; flex-direction: column; gap: 0.75rem; }
+.ex-item { border: 1px solid var(--line); padding: 0.85rem 1rem 0.95rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.ex-item .ex-title { margin-bottom: 0.35rem; }
+.ex-item .ex-when { margin-top: 0.35rem; }
+.ex-when { color: var(--text); }
+.ex-kind { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
 .ex-title { color: var(--text); }
 a.ex-title { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .ex-venue { color: var(--soft); }
 .ex-addr, .ex-cur { color: var(--muted); }
-@media (max-width: 600px) {
-  .ex-item { grid-template-columns: 1fr; row-gap: 0.35rem; }
+@media (max-width: 900px) {
+  .desc-row { grid-template-columns: 1fr; row-gap: 2rem; }
 }
