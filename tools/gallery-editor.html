@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page editor</title>
+<style>
+  :root { --bg: #0b0b0b; --panel: #141414; --card: #1c1c1c; --line: #2c2c2c; --text: #ece7dd; --muted: #9a9488; --accent: #e3b260; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.45 Inter, system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); display: grid; grid-template-rows: auto 1fr; }
+  button, select, input { font: inherit; color: inherit; }
+  button { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  select, input[type=text] { background: #0f0f0f; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; min-width: 0; }
+  label { color: var(--muted); }
+
+  header { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 13px; font-weight: 500; margin: 0 8px 0 0; white-space: nowrap; }
+  #page { max-width: 340px; }
+  #status { margin-left: auto; color: var(--muted); white-space: nowrap; }
+  #status.busy { color: var(--accent); }
+  #status.err { color: #ff7b6b; }
+  header a { color: var(--muted); }
+
+  main { display: grid; grid-template-columns: 400px 1fr; min-height: 0; }
+  aside { border-right: 1px solid var(--line); overflow-y: auto; padding: 12px; background: var(--panel); position: relative; }
+  aside.drop::after { content: "Drop to add to this page"; position: absolute; inset: 6px; border: 2px dashed var(--accent); border-radius: 10px; display: grid; place-items: center; color: var(--accent); background: rgba(0,0,0,.7); font-size: 15px; pointer-events: none; }
+  .hint { color: var(--muted); margin: 0 0 12px; }
+  h2 { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 18px 0 8px; }
+
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
+  .row.sel { border-color: var(--accent); }
+  .row.dragging { opacity: .4; }
+  .row-head { display: flex; gap: 6px; align-items: center; padding: 7px 8px 0; }
+  .grip { cursor: grab; color: var(--muted); padding: 0 2px; user-select: none; }
+  .num { color: var(--muted); width: 16px; }
+  .row-head select { flex: 1; }
+  .row-head button { padding: 2px 7px; }
+  .row-opts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 6px 8px 0 32px; }
+  .row-opts:empty { display: none; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; min-height: 66px; }
+  .thumb { position: relative; width: 64px; height: 50px; border-radius: 4px; overflow: hidden; background: #000; cursor: grab; outline: 1px solid transparent; flex: none; }
+  .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .thumb.sel { outline: 2px solid var(--accent); }
+  .thumb .cap { position: absolute; right: 2px; bottom: 1px; font-size: 10px; color: var(--accent); text-shadow: 0 0 3px #000; }
+  .thumb.link { display: grid; place-items: center; color: var(--muted); font-size: 11px; }
+  .thumb.link img { position: absolute; inset: 0; }
+  .thumb .play { position: absolute; left: 4px; bottom: 2px; color: #fff; font-size: 11px; text-shadow: 0 0 3px #000; }
+  .row-link { display: flex; gap: 6px; padding: 0 8px 8px; }
+  .row-link input { flex: 1; }
+  .thumb.gone { display: grid; place-items: center; font-size: 10px; color: #ff7b6b; text-align: center; padding: 2px; }
+  .marker { width: 3px; height: 50px; background: var(--accent); border-radius: 2px; flex: none; }
+  .row-caption { padding: 0 8px 8px; }
+  .row-caption input { width: 100%; }
+  .warn { color: var(--accent); font-size: 12px; padding: 0 8px 6px 32px; }
+
+  #tray .thumbs { background: var(--card); border: 1px dashed var(--line); border-radius: 8px; }
+  #tray .empty { color: var(--muted); padding: 10px; }
+  .adds { display: flex; gap: 8px; }
+  .add-row { flex: 1; padding: 8px; border-style: dashed; color: var(--muted); }
+  .row.text { border-style: dashed; }
+  .stage-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px 0 32px; }
+  .crop-wrap { padding: 8px 8px 0 32px; }
+  .focus-field { display: grid; gap: 6px; justify-items: start; }
+  .focus-pick { position: relative; cursor: crosshair; line-height: 0; width: 100%; }
+  .focus-pick img, .focus-pick video { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .focus-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent), 0 0 6px #000; pointer-events: none; }
+  #pagetext { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
+  #pagetext summary { cursor: pointer; padding: 8px 10px; font-weight: 500; }
+  .text-fields label { display: grid; gap: 3px; }
+  .text-fields .fhint { color: var(--muted); font-size: 11px; }
+  .row.block .text-fields { padding: 6px 8px 0 32px; }
+  .row.block { background: #161a1f; padding-bottom: 7px; }
+  .row.block .tag { flex: 1; min-width: 0; }
+  .row.block .tag b { font-weight: 500; }
+  .row.block .note { color: var(--muted); }
+  .row.block.off, .row.block.empty { opacity: .5; }
+  .preview-text { color: var(--muted); font-size: 12px; padding: 3px 8px 0 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row.text .tag { flex: 1; color: var(--muted); }
+  .text-fields { display: grid; gap: 6px; padding: 8px; }
+  .text-fields input, .text-fields textarea { width: 100%; background: #0f0f0f; border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; color: inherit; resize: vertical; }
+
+  #detail { background: var(--card); border: 1px solid var(--accent); border-radius: 8px; padding: 10px; margin-top: 12px; display: grid; gap: 8px; }
+  #detail[hidden] { display: none; }
+  #detail .file { color: var(--muted); word-break: break-all; }
+  #detail .field { display: grid; gap: 3px; }
+  #detail .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  section.preview { min-width: 0; min-height: 0; display: grid; place-items: stretch center; background: #222; overflow: auto; }
+  iframe { border: 0; background: #000; width: 100%; height: 100%; display: block; }
+  .phone iframe { width: 390px; height: min(844px, 100%); margin: 0 auto; box-shadow: 0 0 0 1px #444; align-self: center; }
+  .empty-preview { color: var(--muted); align-self: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Page editor</h1>
+  <select id="page" aria-label="Page"></select>
+  <button id="desk" class="on" title="Preview at computer width">Desktop</button>
+  <button id="phone" title="Preview at phone width">Phone</button>
+  <button id="jump" title="Scroll the preview to the gallery">Go to gallery</button>
+  <a id="open" target="_blank" href="#">Open page ↗</a>
+  <span id="status">Loading…</span>
+</header>
+<main>
+  <aside id="panel">
+    <p class="hint">This list is the page, top to bottom. Width sets any block as a share of the page width, so a photo and a video at the same % line up exactly. Click Edit on a block to change its text. Drag blocks by ⋮⋮ (or use ↑↓) to change the order, and hide what you don't want. Drop photos or short videos anywhere on this panel to add them. New rows and text go below the block you selected. Every change saves and redraws the page on the right.</p>
+    <details id="pagetext" open><summary>Title and details</summary><div class="text-fields" id="headFields"></div></details>
+    <div id="rows"></div>
+    <div class="adds"><button class="add-row" id="addRow">+ Photo row</button><button class="add-row" id="addText">+ Text between galleries</button></div>
+    <div id="tray">
+      <h2>Not used yet</h2>
+      <div class="thumbs" data-tray></div>
+    </div>
+    <div id="detail" hidden></div>
+    <h2>Add files</h2>
+    <p class="hint"><button id="pick">Choose files…</button> <input id="file" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime" hidden></p>
+  </aside>
+  <section class="preview" id="pv"><iframe id="frame" title="Page preview"></iframe></section>
+</main>
+<script>
+const LAYOUTS = [
+  ['full', 'Full screen, one photo', 1],
+  ['wide', 'Page width, one photo', 1],
+  ['centre', 'Narrower, centred', 1],
+  ['left', 'Narrower, on the left', 1],
+  ['right', 'Narrower, on the right', 1],
+  ['row', 'Side by side, uncropped', 0],
+  ['grid', 'Grid, cropped', 0],
+  ['slides', 'Slideshow, click through', 0],
+  ['stack-left', 'Large + column, uncropped', 0],
+  ['stack-right', 'Column + large, uncropped', 0],
+  ['big-left', 'Large + small', 2],
+  ['big-right', 'Small + large', 2],
+];
+const ASPECTS = ['3:2', '4:3', '1:1', '4:5', '2:3', '16:9'];
+const FOCUS = [['', 'Centre'], ['top', 'Top'], ['bottom', 'Bottom'], ['left', 'Left'], ['right', 'Right']];
+const VIDEO = /\.(mp4|webm|mov)$/i;
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.flat().forEach((k) => k != null && e.append(k)); return e; };
+
+let fieldList = [], blockInfo = {}, pages = [], key = '', rows = [], photos = [], sel = null; // sel = { r, i } or { r }
+let version = 0;
+
+const status = (t, cls = '') => { const s = $('#status'); s.textContent = t; s.className = cls; };
+const src = (file) => `/images/gallery/${key}/${encodeURIComponent(file)}?v=${version}`;
+const used = () => new Set(rows.flatMap((r) => r.items.map((it) => it.file)));
+const exists = (file) => photos.some((p) => p.file === file);
+
+async function loadPages() {
+  pages = await (await fetch('/__api/pages')).json();
+  const groups = {};
+  pages.forEach((p) => (groups[p.section] ||= []).push(p));
+  $('#page').replaceChildren(...Object.entries(groups).map(([g, ps]) =>
+    el('optgroup', { label: g }, ps.map((p) => el('option', { value: p.key, textContent: `${p.title}${p.year ? `, ${p.year}` : ''}` })))));
+  const want = decodeURIComponent(location.hash.slice(1));
+  await openPage(pages.some((p) => p.key === want) ? want : pages[0].key);
+}
+
+async function openPage(k) {
+  key = k; sel = null;
+  $('#page').value = k;
+  history.replaceState(null, '', '#' + encodeURIComponent(k));
+  const page = pages.find((p) => p.key === k);
+  $('#open').href = page.url;
+  const fresh = await (await fetch('/__api/pages')).json();
+  const pg = fresh.find((p) => p.key === k) || page;
+  blockInfo = pg.blocks || {};
+  const data = await (await fetch(`/__api/gallery?key=${encodeURIComponent(k)}`)).json();
+  rows = (pg.rows || data.gallery.rows || []).map((r) => ({ ...r, items: r.items || [] }));
+  // older files said space: tight / loose
+  rows.forEach((r) => { if (r.space && !r.above) r.above = r.space === 'tight' ? '0' : 'l'; delete r.space; });
+  photos = data.photos;
+  fieldList = await (await fetch(`/__api/fields?key=${encodeURIComponent(k)}`)).json();
+  render();
+  reloadPreview(false);
+  status(rows.length ? 'Ready' : 'No gallery on this page yet');
+}
+
+async function refreshPhotos() {
+  const data = await (await fetch(`/__api/gallery?key=${encodeURIComponent(key)}`)).json();
+  photos = data.photos;
+}
+
+// ---------- saving ----------
+let saveTimer, saving = Promise.resolve();
+function save() {
+  status('Saving…', 'busy');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const body = JSON.stringify({ rows: rows.map(clean) });
+    saving = saving.then(async () => {
+      const res = await fetch(`/__api/gallery?key=${encodeURIComponent(key)}`, { method: 'POST', body });
+      if (!res.ok) return status('Could not save. Is the editor still running in Terminal?', 'err');
+      reloadPreview(true);
+      status('Saved', '');
+    }).catch(() => status('Could not save. Is the editor still running in Terminal?', 'err'));
+  }, 250);
+}
+// keep only the fields that mean something for the layout
+function clean(r) {
+  const sp = (o) => { if (r.above) o.above = r.above; if (r.below) o.below = r.below; if (r.width) o.width = r.width; if (r.align && r.width && r.width !== 'full') o.align = r.align; return o; };
+  if (r.layout === 'block') { const b = { layout: 'block', block: r.block }; if (r.hidden) b.hidden = true; if (r.focus) b.focus = r.focus; return sp(b); }
+  if (r.layout === 'text') { const t = { layout: 'text' }; if (r.heading) t.heading = r.heading; t.text = r.text || ''; return sp(t); }
+  const out = { layout: r.layout || 'wide', items: r.items.map((it) => {
+    const o = it.url ? { url: it.url } : { file: it.file };
+    if (it.caption) o.caption = it.caption;
+    if (it.focus) o.focus = it.focus;
+    return o;
+  }) };
+  if (r.layout === 'grid') { out.aspect = r.aspect || '3:2'; if (r.columns) out.columns = Number(r.columns); }
+  if (r.layout === 'slides') { out.aspect = r.aspect || '3:2'; if (r.fit === 'crop') out.fit = 'crop'; }
+  if (r.above) out.above = r.above;
+  if (r.below) out.below = r.below;
+  if (r.width) out.width = r.width;
+  if (r.align && r.width && r.width !== 'full') out.align = r.align;
+  if (r.caption) out.caption = r.caption;
+  return out;
+}
+const change = () => { render(); save(); };
+
+// ---------- left panel ----------
+function render() {
+  renderHead();
+  const box = $('#rows');
+  box.replaceChildren(...rows.map((r, ri) => rowEl(r, ri)));
+  if (!rows.length) box.append(el('p', { className: 'hint', textContent: 'Nothing here yet. Drop photos here, or click a photo under "Not used yet" to start a row.' }));
+  const u = used();
+  const free = photos.filter((p) => !u.has(p.file));
+  const tray = $('[data-tray]');
+  tray.replaceChildren(...free.map((p) => thumbEl(p.file, { tray: true })));
+  if (!free.length) tray.append(el('div', { className: 'empty', textContent: photos.length ? 'Every photo is in the gallery.' : 'No photos for this page yet.' }));
+  renderDetail();
+  highlight();
+}
+
+function rowEl(r, ri) {
+  if (r.layout === 'block') return blockEl(r, ri);
+  if (r.layout === 'text') return textEl(r, ri);
+  const meta = LAYOUTS.find((l) => l[0] === r.layout) || LAYOUTS[1];
+  const box = el('div', { className: 'row' + (sel && sel.r === ri && sel.i == null ? ' sel' : '') });
+  box.dataset.row = ri;
+  const layout = el('select', { title: 'Layout of this row' }, LAYOUTS.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === r.layout })));
+  layout.onchange = () => { r.layout = layout.value; sel = { r: ri }; change(); };
+  const grip = el('span', { className: 'grip', textContent: '⋮⋮', title: 'Drag to move this row', draggable: true });
+  grip.ondragstart = (e) => { drag = { row: ri }; e.dataTransfer.setData('text/plain', 'row'); box.classList.add('dragging'); };
+  grip.ondragend = () => box.classList.remove('dragging');
+  const btn = (t, title, fn) => { const b = el('button', { textContent: t, title }); b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
+  const head = el('div', { className: 'row-head' }, grip, el('span', { className: 'num', textContent: ri + 1 }), layout,
+    btn('↑', 'Move row up', () => move(ri, ri - 1)), btn('↓', 'Move row down', () => move(ri, ri + 1)),
+    btn('✕', 'Remove row (its photos go back to "Not used yet")', () => { rows.splice(ri, 1); sel = null; change(); }));
+  const opts = el('div', { className: 'row-opts' });
+  if (r.layout === 'grid') {
+    const a = el('select', {}, ASPECTS.map((v) => el('option', { value: v, textContent: v, selected: v === (r.aspect || '3:2') })));
+    a.onchange = () => { r.aspect = a.value; change(); };
+    const c = el('select', {}, [['', 'auto'], ...[1, 2, 3, 4, 5, 6].map((n) => [n, n])].map(([v, t]) => el('option', { value: v, textContent: t, selected: String(v) === String(r.columns || '') })));
+    c.onchange = () => { r.columns = c.value ? Number(c.value) : undefined; change(); };
+    opts.append(el('label', {}, 'Shape ', a), el('label', {}, 'Columns ', c));
+  }
+  if (r.layout === 'slides') {
+    const a = el('select', {}, ASPECTS.map((v) => el('option', { value: v, textContent: v, selected: v === (r.aspect || '3:2') })));
+    a.onchange = () => { r.aspect = a.value; change(); };
+    const f = el('select', {}, [['', 'whole photo'], ['crop', 'fill (crop)']].map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r.fit || '') })));
+    f.onchange = () => { r.fit = f.value || undefined; change(); };
+    opts.append(el('label', {}, 'Frame ', a), el('label', {}, 'Show ', f));
+  }
+  opts.append(...spaceEls(r));
+  const thumbs = el('div', { className: 'thumbs' }, r.items.map((it, i) => thumbEl(it.url || it.file, { r: ri, i, caption: it.caption })));
+  thumbs.dataset.row = ri;
+  dropTarget(thumbs, ri);
+  const want = meta[2];
+  const warn = want && r.items.length > want ? el('div', { className: 'warn', textContent: `This layout shows ${want === 1 ? 'one photo' : 'two photos'}; the others are hidden.` })
+    : r.layout === 'row' && r.items.length > 4 ? el('div', { className: 'warn', textContent: 'More than 4 side by side gets small. Try a grid.' }) : null;
+  const linkIn = el('input', { type: 'text', placeholder: 'Paste a Vimeo or YouTube link to add a video' });
+  const addLink = () => {
+    const u = linkIn.value.trim();
+    if (!/(vimeo\.com\/(video\/)?\d+|youtu\.be\/|youtube\.com\/(watch|shorts|embed))/.test(u)) return status('That doesn’t look like a Vimeo or YouTube link', 'err');
+    r.items.push({ url: u }); sel = { r: ri, i: r.items.length - 1 }; change();
+  };
+  linkIn.onkeydown = (e) => { if (e.key === 'Enter') addLink(); };
+  const linkBtn = el('button', { textContent: 'Add' }); linkBtn.onclick = (e) => { e.stopPropagation(); addLink(); };
+  const linkRow = el('div', { className: 'row-link' }, linkIn, linkBtn);
+  const cap = el('input', { type: 'text', placeholder: 'Caption under the row (optional)', value: r.caption || '' });
+  cap.oninput = () => { r.caption = cap.value; save(); };
+  box.append(head, opts, thumbs, warn || '', linkRow, el('div', { className: 'row-caption' }, cap));
+  box.onclick = (e) => { if (e.target === box || e.target.closest('.row-head') === head && e.target.tagName !== 'SELECT') { sel = { r: ri }; render(); scrollPreviewTo(ri); } };
+  box.ondragover = (e) => { if (drag && drag.row != null) { e.preventDefault(); } };
+  box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
+  return box;
+}
+
+function thumbEl(file, { r, i, tray, caption } = {}) {
+  const t = el('div', { className: 'thumb', draggable: true, title: file });
+  const link = /^https?:/.test(file);
+  if (link) {
+    const yt = file.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{6,})/)?.[1];
+    t.classList.add('link');
+    t.append(yt ? el('img', { src: `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` }) : el('span', { textContent: /vimeo/.test(file) ? 'Vimeo' : 'Video' }), el('span', { className: 'play', textContent: '▶' }));
+  } else if (!exists(file)) { t.classList.add('gone'); t.textContent = 'missing file'; }
+  else t.append(VIDEO.test(file) ? el('video', { src: src(file) + '#t=0.5', muted: true, preload: 'metadata' }) : el('img', { src: src(file), loading: 'lazy' }));
+  if (caption) t.append(el('span', { className: 'cap', textContent: '¶' }));
+  if (sel && sel.r === r && sel.i === i && !tray) t.classList.add('sel');
+  t.ondragstart = (e) => { drag = { file, from: tray ? null : { r, i } }; e.dataTransfer.setData('text/plain', file); e.dataTransfer.effectAllowed = 'move'; };
+  t.ondragend = () => { drag = null; clearMarker(); };
+  t.onclick = (e) => {
+    e.stopPropagation();
+    if (tray) { const k = insertAt(); rows.splice(k, 0, { layout: 'wide', items: [{ file }] }); sel = { r: k, i: 0 }; pendingRow = k; change(); }
+    else { sel = { r, i }; render(); scrollPreviewTo(r); }
+  };
+  return t;
+}
+
+// ---------- drag and drop ----------
+let pendingRow = null, drag = null, marker = el('div', { className: 'marker' });
+const clearMarker = () => marker.remove();
+function slotAt(box, x, y) {
+  const kids = [...box.querySelectorAll('.thumb')];
+  for (let k = 0; k < kids.length; k++) {
+    const b = kids[k].getBoundingClientRect();
+    if (y < b.bottom && (x < b.left + b.width / 2 || y < b.top)) return k;
+  }
+  return kids.length;
+}
+function dropTarget(box, ri) {
+  box.ondragover = (e) => {
+    if (!drag || drag.row != null) return;
+    e.preventDefault(); e.stopPropagation();
+    const k = slotAt(box, e.clientX, e.clientY);
+    const kids = box.querySelectorAll('.thumb');
+    k < kids.length ? box.insertBefore(marker, kids[k]) : box.append(marker);
+  };
+  box.ondragleave = (e) => { if (!box.contains(e.relatedTarget)) clearMarker(); };
+  box.ondrop = (e) => {
+    if (!drag || drag.row != null) return;
+    e.preventDefault(); e.stopPropagation();
+    let k = slotAt(box, e.clientX, e.clientY);
+    clearMarker();
+    const { file, from } = drag; drag = null;
+    let item = { file };
+    if (from) {
+      item = rows[from.r].items.splice(from.i, 1)[0];
+      if (from.r === ri && from.i < k) k--;
+    }
+    rows[ri].items.splice(k, 0, item);
+    sel = { r: ri, i: k };
+    change();
+  };
+}
+// dropping a thumbnail on the tray takes it out of the gallery
+const trayBox = $('[data-tray]');
+trayBox.ondragover = (e) => { if (drag && drag.from) e.preventDefault(); };
+trayBox.ondrop = (e) => {
+  if (!drag || !drag.from) return;
+  e.preventDefault();
+  rows[drag.from.r].items.splice(drag.from.i, 1); drag = null; sel = null; change();
+};
+
+function move(a, b) {
+  if (rows[0] && rows[0].block === 'stage' && b === 0) b = 1;
+  if (rows[a] && rows[a].block === 'stage') return;
+  if (b < 0 || b >= rows.length || a === b) return;
+  const [r] = rows.splice(a, 1);
+  rows.splice(b, 0, r);
+  sel = { r: b };
+  pendingRow = b;
+  change();
+}
+
+// ---------- the page's own text ----------
+const openFields = new Set();
+const fieldTimers = {};
+function fieldEl(f, { bare = false } = {}) {
+  const input = f.type === 'text'
+    ? el('textarea', { rows: Math.min(14, Math.max(4, f.value.split('\n').length + 1)), value: f.value })
+    : el('input', { type: 'text', value: f.value });
+  input.onclick = (e) => e.stopPropagation();
+  input.oninput = () => {
+    f.value = input.value;
+    if (f.block && blockInfo[f.block]) { blockInfo[f.block].preview = f.value.slice(0, 140); blockInfo[f.block].empty = !f.value.trim(); }
+    status('Saving…', 'busy');
+    clearTimeout(fieldTimers[f.id]);
+    fieldTimers[f.id] = setTimeout(async () => {
+      const res = await fetch(`/__api/fields?key=${encodeURIComponent(key)}`, { method: 'POST', body: JSON.stringify({ id: f.id, value: f.value }) }).catch(() => null);
+      if (!res || !res.ok) return status('Could not save the text. Is the editor still running in Terminal?', 'err');
+      reloadPreview(true);
+      status('Saved');
+    }, 600);
+  };
+  return el('label', {}, bare ? '' : el('span', { textContent: f.label }), input, f.hint ? el('span', { className: 'fhint', textContent: f.hint }) : '');
+}
+function renderHead() {
+  $('#headFields').replaceChildren(...fieldList.filter((f) => !f.block).map((f) => fieldEl(f)));
+}
+
+// space above and below a block; Auto keeps the usual spacing
+const SPACES = [['', 'auto'], ['0', 'none'], ['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']];
+function spaceEls(r) {
+  const pick = (k, label) => {
+    const x = el('select', { title: `Space ${label.toLowerCase()} this block` }, SPACES.map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r[k] || '') })));
+    x.onchange = () => { r[k] = x.value || undefined; save(); };
+    x.onclick = (e) => e.stopPropagation();
+    return el('label', {}, `${label} `, x);
+  };
+  const w = el('select', { title: 'Width, as a share of the page width' }, WIDTHS.map(([v, t]) => el('option', { value: v, textContent: t, selected: String(v) === String(r.width || '') })));
+  w.onchange = () => { r.width = w.value ? (w.value === 'full' ? 'full' : Number(w.value)) : undefined; change(); };
+  w.onclick = (e) => e.stopPropagation();
+  const out = [pick('above', 'Space above'), pick('below', 'below'), el('label', {}, 'Width ', w)];
+  if (r.width && r.width !== 'full') {
+    const a = el('select', {}, [['', 'left'], ['centre', 'centre'], ['right', 'right']].map(([v, t]) => el('option', { value: v, textContent: t, selected: v === (r.align || '') })));
+    a.onchange = () => { r.align = a.value || undefined; save(); };
+    a.onclick = (e) => e.stopPropagation();
+    out.push(el('label', {}, 'Sits ', a));
+  }
+  return out;
+}
+const WIDTHS = [['', 'auto'], ...[25, 33, 40, 50, 60, 66, 70, 75, 80, 90, 100].map((n) => [n, n + '%']), ['full', 'full screen']];
+
+// new rows go right below the selected block, or at the end
+const insertAt = () => (sel && rows[sel.r] ? sel.r + 1 : rows.length);
+$('#addRow').onclick = () => { const k = insertAt(); rows.splice(k, 0, { layout: 'row', items: [] }); sel = { r: k }; render(); document.querySelector(`.row[data-row="${k}"]`)?.scrollIntoView({ block: 'nearest' }); };
+$('#addText').onclick = () => { const k = insertAt(); rows.splice(k, 0, { layout: 'text', heading: '', text: '', items: [] }); sel = { r: k }; render(); document.querySelector(`.row[data-row="${k}"] textarea`)?.focus(); };
+
+// a part of the page itself (video, description, credits…): move it or hide it
+function blockEl(r, ri) {
+  const info = blockInfo[r.block] || { label: r.block, preview: '' };
+  const pinned = r.block === 'stage';
+  const box = el('div', { className: 'row block' + (r.hidden ? ' off' : '') + (info.empty ? ' empty' : '') + (sel && sel.r === ri ? ' sel' : '') });
+  box.dataset.row = ri;
+  const btn = (t, title, fn) => { const b = el('button', { textContent: t, title }); b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
+  const grip = el('span', { className: 'grip', textContent: pinned ? '' : '⋮⋮', title: pinned ? 'Always at the top' : 'Drag to move', draggable: !pinned });
+  grip.ondragstart = (e) => { drag = { row: ri }; e.dataTransfer.setData('text/plain', 'row'); box.classList.add('dragging'); };
+  grip.ondragend = () => box.classList.remove('dragging');
+  const head = el('div', { className: 'row-head' }, grip, el('span', { className: 'num', textContent: ri + 1 }),
+    el('span', { className: 'tag' }, el('b', { textContent: info.label }), info.empty ? el('span', { className: 'note', textContent: ' · empty on this page' }) : r.hidden ? el('span', { className: 'note', textContent: ' · hidden' }) : ''),
+    pinned ? '' : btn('↑', 'Move up', () => move(ri, ri - 1)), pinned ? '' : btn('↓', 'Move down', () => move(ri, ri + 1)),
+    btn(r.hidden ? 'Show' : 'Hide', r.hidden ? 'Show this on the page' : 'Hide this from the page', () => { r.hidden = !r.hidden; sel = { r: ri }; change(); }));
+  let stageTools = null;
+  if (pinned) {
+    const has = !!info.image;
+    stageTools = el('div', { className: 'stage-tools' },
+      btn(has ? 'Replace image' : 'Add image', 'A still for the full-screen opening, at least 1920 px wide', () => replaceStill('image/*')),
+      info.video ? btn('Frame from the video', 'Download the video’s own preview frame in full size', () => stillFrom('/__api/still-from-video')) : '',
+      btn('Loop', 'A short muted .mp4 loop for the opening', () => replaceStill('video/mp4,video/webm,video/quicktime')),
+      has ? btn(cropOpen ? 'Done' : 'Crop', 'Choose which part stays in view', () => { cropOpen = !cropOpen; render(); }) : '');
+  }
+  box.append(head);
+  if (stageTools) box.append(stageTools);
+  if (pinned && cropOpen && info.image) box.append(el('div', { className: 'crop-wrap' }, focusPicker(info.image + (info.image.startsWith('/') ? `?v=${version}` : ''), r.focus, (v) => { r.focus = v; change(); })));
+  if (info.preview) box.append(el('div', { className: 'preview-text', textContent: info.preview }));
+  if (!r.hidden && !info.empty && !pinned) box.append(el('div', { className: 'row-opts' }, spaceEls(r)));
+  const fld = fieldList.find((f) => f.block === r.block);
+  if (fld && !r.hidden) {
+    if (openFields.has(r.block)) box.append(el('div', { className: 'text-fields' }, fieldEl(fld, { bare: true })));
+    head.insertBefore(btn(openFields.has(r.block) ? 'Done' : 'Edit', 'Edit this text', () => { openFields.has(r.block) ? openFields.delete(r.block) : openFields.add(r.block); sel = { r: ri }; render(); if (openFields.has(r.block)) document.querySelector(`.row[data-row="${ri}"] textarea, .row[data-row="${ri}"] .text-fields input`)?.focus(); }), head.lastChild);
+  }
+  box.onclick = () => { sel = { r: ri }; render(); scrollPreviewTo(ri); };
+  box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
+  box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
+  return box;
+}
+
+// a text block: everything above it and below it become separate galleries
+function textEl(r, ri) {
+  const box = el('div', { className: 'row text' + (sel && sel.r === ri ? ' sel' : '') });
+  box.dataset.row = ri;
+  const grip = el('span', { className: 'grip', textContent: '⋮⋮', title: 'Drag to move this text', draggable: true });
+  grip.ondragstart = (e) => { drag = { row: ri }; e.dataTransfer.setData('text/plain', 'row'); box.classList.add('dragging'); };
+  grip.ondragend = () => box.classList.remove('dragging');
+  const btn = (t, title, fn) => { const b = el('button', { textContent: t, title }); b.onclick = (e) => { e.stopPropagation(); fn(); }; return b; };
+  const head = el('div', { className: 'row-head' }, grip, el('span', { className: 'num', textContent: ri + 1 }), el('span', { className: 'tag', textContent: 'Text' }),
+    btn('↑', 'Move up', () => move(ri, ri - 1)), btn('↓', 'Move down', () => move(ri, ri + 1)),
+    btn('✕', 'Remove this text', () => { rows.splice(ri, 1); sel = null; change(); }));
+  const h = el('input', { type: 'text', placeholder: 'Heading (optional)', value: r.heading || '' });
+  h.oninput = () => { r.heading = h.value; save(); };
+  const t = el('textarea', { rows: 5, placeholder: 'Text. Leave an empty line between paragraphs.', value: r.text || '' });
+  t.oninput = () => { r.text = t.value; save(); };
+  t.onfocus = h.onfocus = () => { if (!sel || sel.r !== ri) { sel = { r: ri }; document.querySelectorAll('.row.sel').forEach((n) => n.classList.remove('sel')); box.classList.add('sel'); renderDetail(); scrollPreviewTo(ri); } };
+  box.append(head, el('div', { className: 'row-opts' }, spaceEls(r)), el('div', { className: 'text-fields' }, h, t));
+  box.ondragover = (e) => { if (drag && drag.row != null) e.preventDefault(); };
+  box.ondrop = (e) => { if (drag && drag.row != null) { e.preventDefault(); move(drag.row, ri); drag = null; } };
+  return box;
+}
+
+// ---------- one selected photo ----------
+function renderDetail() {
+  const d = $('#detail');
+  if (!sel || sel.i == null || !rows[sel.r] || !rows[sel.r].items[sel.i]) { d.hidden = true; return; }
+  const r = rows[sel.r], it = r.items[sel.i];
+  const cap = el('input', { type: 'text', value: it.caption || '', placeholder: 'Caption under this photo (optional)' });
+  cap.oninput = () => { it.caption = cap.value; save(); };
+  const crops = r.layout === 'grid' || r.layout.startsWith('big-') || (r.layout === 'slides' && r.fit === 'crop');
+  const b = (t, fn) => { const x = el('button', { textContent: t }); x.onclick = fn; return x; };
+  const n = r.items.length;
+  d.replaceChildren(
+    el('div', { className: 'file', textContent: `Row ${sel.r + 1}, item ${sel.i + 1}: ${it.url || it.file}` }),
+    el('label', { className: 'field' }, 'Caption', cap),
+    crops && !it.url ? el('div', { className: 'field' }, el('span', { textContent: 'Click the part that must stay in view when cropped' }), focusPicker(src(it.file), it.focus, (v) => { it.focus = v; change(); })) : '',
+    el('div', { className: 'btns' },
+      b('← Earlier', () => { if (sel.i > 0) { r.items.splice(sel.i - 1, 0, r.items.splice(sel.i, 1)[0]); sel.i--; change(); } }),
+      b('Later →', () => { if (sel.i < n - 1) { r.items.splice(sel.i + 1, 0, r.items.splice(sel.i, 1)[0]); sel.i++; change(); } }),
+      n > 1 ? b('Own row', () => { const [x] = r.items.splice(sel.i, 1); rows.splice(sel.r + 1, 0, { layout: 'wide', items: [x] }); sel = { r: sel.r + 1, i: 0 }; change(); }) : '',
+      it.url ? '' : b('Replace with a better file…', () => replacePick(it)),
+      it.file && !VIDEO.test(it.file) ? b('Use as opening image', () => stillFrom(`/__api/still-from-gallery?file=${encodeURIComponent(it.file)}`)) : '',
+      b('Take out of gallery', () => { r.items.splice(sel.i, 1); if (!r.items.length) rows.splice(sel.r, 1); sel = null; change(); }),
+    ),
+  );
+  d.hidden = false;
+}
+
+// ---------- swapping one photo for another file, keeping its place, caption and crop ----------
+function replacePick(it) {
+  const input = el('input', { type: 'file', accept: 'image/*,video/mp4,video/webm,video/quicktime' });
+  input.onchange = async () => {
+    const f = input.files[0];
+    if (!f) return;
+    status('Replacing…', 'busy');
+    const res = await fetch(`/__api/upload?key=${encodeURIComponent(key)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) return status(out.error || `Could not add ${f.name}`, 'err');
+    it.file = out.file;
+    version++;
+    await refreshPhotos();
+    change();
+    status('Replaced. The old file is under "Not used yet".');
+  };
+  input.click();
+}
+
+let cropOpen = false;
+// click a point on the photo: that point stays in view however the photo is cropped
+function focusPicker(url, value, onSet) {
+  const m = String(value || '').match(/^([\d.]+)% ([\d.]+)%$/);
+  const named = { top: [50, 0], bottom: [50, 100], left: [0, 50], right: [100, 50] }[value];
+  const [x, y] = m ? [Number(m[1]), Number(m[2])] : named || [50, 50];
+  const dot = el('span', { className: 'focus-dot' });
+  dot.style.left = x + '%'; dot.style.top = y + '%';
+  const media = VIDEO.test(url) ? el('video', { src: url + '#t=0.5', muted: true, preload: 'metadata' }) : el('img', { src: url });
+  const box = el('div', { className: 'focus-pick', title: 'Click the part to keep in view' }, media, dot);
+  box.onclick = (e) => {
+    e.stopPropagation();
+    const b = media.getBoundingClientRect();
+    const px = Math.round(Math.min(100, Math.max(0, ((e.clientX - b.left) / b.width) * 100)));
+    const py = Math.round(Math.min(100, Math.max(0, ((e.clientY - b.top) / b.height) * 100)));
+    dot.style.left = px + '%'; dot.style.top = py + '%';
+    onSet(`${px}% ${py}%`);
+  };
+  const reset = el('button', { textContent: 'Centre' });
+  reset.onclick = (e) => { e.stopPropagation(); dot.style.left = '50%'; dot.style.top = '50%'; onSet(undefined); };
+  return el('div', { className: 'focus-field' }, box, reset);
+}
+async function refreshInfo() {
+  const fresh = await (await fetch('/__api/pages')).json();
+  blockInfo = (fresh.find((p) => p.key === key) || {}).blocks || blockInfo;
+  version++;
+  render();
+}
+async function stillFrom(path) {
+  status('Working…', 'busy');
+  const res = await fetch(`${path}${path.includes('?') ? '&' : '?'}key=${encodeURIComponent(key)}`, { method: 'POST' }).catch(() => null);
+  const out = res ? await res.json().catch(() => ({})) : {};
+  if (!res || !res.ok) return status(out.error || 'Could not do that', 'err');
+  await refreshInfo();
+  reloadPreview(false);
+  status('Opening image updated');
+}
+function replaceStill(accept) {
+  const input = el('input', { type: 'file', accept });
+  input.onchange = async () => {
+    const f = input.files[0];
+    if (!f) return;
+    status('Replacing…', 'busy');
+    const res = await fetch(`/__api/still?key=${encodeURIComponent(key)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) return status(out.error || 'Could not replace it', 'err');
+    await refreshInfo();
+    reloadPreview(false);
+    status('Opening image updated');
+  };
+  input.click();
+}
+
+// ---------- adding files ----------
+async function upload(files) {
+  files = [...files];
+  if (!files.length) return;
+  let n = 0;
+  for (const f of files) {
+    status(`Adding ${++n} of ${files.length}…`, 'busy');
+    const res = await fetch(`/__api/upload?key=${encodeURIComponent(key)}&name=${encodeURIComponent(f.name)}`, { method: 'POST', body: f });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) { status(out.error || `Could not add ${f.name}`, 'err'); continue; }
+  }
+  version++;
+  await refreshPhotos();
+  render();
+  reloadPreview(true);
+  status(`Added ${files.length === 1 ? 'one file' : files.length + ' files'}. They are under "Not used yet".`);
+}
+const panel = $('#panel');
+panel.addEventListener('dragover', (e) => { if (!drag && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); panel.classList.add('drop'); } });
+panel.addEventListener('dragleave', (e) => { if (!panel.contains(e.relatedTarget)) panel.classList.remove('drop'); });
+panel.addEventListener('drop', (e) => { panel.classList.remove('drop'); if (e.dataTransfer.files.length) { e.preventDefault(); upload(e.dataTransfer.files); } });
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('drop', (e) => e.preventDefault());
+$('#pick').onclick = () => $('#file').click();
+$('#file').onchange = (e) => { upload(e.target.files); e.target.value = ''; };
+
+// ---------- preview ----------
+const frame = $('#frame');
+function reloadPreview(keepScroll) {
+  const page = pages.find((p) => p.key === key);
+  let y = 0;
+  try { y = keepScroll ? frame.contentWindow.scrollY : 0; } catch {}
+  frame.onload = () => {
+    const w = frame.contentWindow;
+    if (keepScroll) w.scrollTo(0, y);
+    if (pendingRow != null) { const ri = pendingRow; pendingRow = null; w.document.querySelector(`[data-g-row="${ri}"]`)?.scrollIntoView({ block: 'center' }); }
+    w.document.querySelectorAll('[data-g-row]').forEach((row) => {
+      row.style.cursor = 'pointer';
+      row.addEventListener('click', (e) => {
+        const ri = Number(row.dataset.gRow);
+        const fig = e.target.closest('.g-item');
+        const i = fig ? [...row.querySelectorAll('.g-item')].indexOf(fig) : null;
+        sel = i != null && i >= 0 ? { r: ri, i } : { r: ri };
+        render();
+        document.querySelector(`.row[data-row="${ri}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    });
+    highlight();
+  };
+  frame.src = `${page.url}?editor=${Date.now()}`;
+}
+function highlight() {
+  let doc;
+  try { doc = frame.contentDocument; } catch { return; }
+  if (!doc) return;
+  doc.querySelectorAll('[data-g-row], .g-item').forEach((n) => { n.style.outline = ''; n.style.outlineOffset = ''; });
+  if (!sel) return;
+  const row = doc.querySelector(`[data-g-row="${sel.r}"]`);
+  if (!row) return;
+  const target = sel.i != null ? row.querySelectorAll('.g-item')[sel.i] : row;
+  if (target) { target.style.outline = '2px solid #e3b260'; target.style.outlineOffset = '4px'; }
+}
+function scrollPreviewTo(ri) {
+  const row = frame.contentDocument?.querySelector(`[data-g-row="${ri}"]`);
+  row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  highlight();
+}
+$('#jump').onclick = () => frame.contentDocument?.querySelector('.gallery, .g-text')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+$('#desk').onclick = () => { $('#pv').classList.remove('phone'); $('#desk').classList.add('on'); $('#phone').classList.remove('on'); };
+$('#phone').onclick = () => { $('#pv').classList.add('phone'); $('#phone').classList.add('on'); $('#desk').classList.remove('on'); };
+$('#page').onchange = (e) => openPage(e.target.value);
+
+loadPages().catch(() => status('Could not reach the editor. Start it with: node tools/gallery-editor.mjs', 'err'));
+</script>
+</body>

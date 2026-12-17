@@ -50,11 +50,19 @@ const findVideo = (dir, name) => {
 };
 // a work's moving image: a short muted loop at static/images/works/<slug>.mp4 (or the home hero one)
 // its still: static/images/works/<slug>.jpg, the home hero still, or the YouTube thumbnail
+// a crop focus: a named side (top, left…) or a point picked in the editor, e.g. "30% 65%"
+const FOCUS_NAMES = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
+const focusCss = (f) => FOCUS_NAMES[f] || (/^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(f || '') ? f : '');
 const ytId = (v = '') => String(v).match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/)?.[1];
 allWorks.forEach((w) => {
   w.still = w.still || findImage('works', w.slug) || findImage('home/hero', w.slug);
   w.loop = w.loop || findVideo('works', w.slug) || findVideo('home/hero', w.slug);
-  w.thumb = w.still ? `/${w.still}` : ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/hqdefault.jpg` : '';
+  w.thumb = w.still ? `/${w.still}` : ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/maxresdefault.jpg` : '';
+  // which part of the opening image stays in view when it's cropped, set in the page editor
+  try {
+    const rows = JSON.parse(readFileSync(join('data', 'galleries', 'artistic', `${w.slug}.json`), 'utf8')).rows || [];
+    w.focus = focusCss(rows.find((r) => r.block === 'stage')?.focus);
+  } catch { w.focus = ''; }
 });
 const music = existsSync('data/music.json') ? read('music.json') : null;
 const cvExists = (path) => path && existsSync(join('static', path));
@@ -102,10 +110,12 @@ const WAVE = `<svg class="wave" viewBox="0 0 1184 48" preserveAspectRatio="none"
 // a muted loop if the work has one, else its still drifting slowly, else an empty dark frame
 function mediaEl(w, { eager = false } = {}) {
   if (w.loop)
-    return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
-  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" onerror="this.style.visibility='hidden'">`;
+    return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''}${w.focus ? ` style="object-position:${w.focus}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
+  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${w.focus ? ` style="object-position:${w.focus}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async" onerror="${YT_FALLBACK}">`;
   return `<div class="media media-empty" aria-hidden="true">${WAVE}</div>`;
 }
+// YouTube's full-HD frame first; the smaller one for videos that don't have it
+const YT_FALLBACK = "if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}else{this.style.visibility='hidden'}";
 const fmt = (w) => w.formatLine || (w.formats || []).join(', ');
 function tile(w) {
   const href = w.href || `/artistic/${w.slug}/`;
@@ -289,7 +299,7 @@ ${pool.length > 1 ? `<script>
   show(i);
   if (still) return;
   let t;
-  const next = () => { clearTimeout(t); t = setTimeout(() => { show(i + 1); next(); }, slides[i].dataset.video ? 14000 : 7000); };
+  const next = () => { clearTimeout(t); t = setTimeout(() => { show(i + 1); next(); }, slides[i].dataset.video ? 28000 : 14000); };
   next();
   document.querySelector('.stage').addEventListener('click', (e) => { if (e.target.closest('a')) return; show(i + 1); next(); });
 })();
@@ -403,8 +413,28 @@ function workPage(w, i) {
   const ex = w.exhibitions.map((id) => exhibitionById[id]).filter(Boolean);
   const rel = related(w, 'work');
   const meta = esc(join_([w.year, (w.formatDetail || w.formatLine || w.formats.join(', ')), w.duration]));
-  const stage = w.loop || w.thumb;
-  return `${stage ? `<section class="work-stage bleed">
+  const key = galleryKey('artistic', w.slug);
+  const hasStage = !!(w.loop || w.thumb);
+  const stageOn = hasStage && !((readGallery(key) || {}).rows || []).some((r) => r.block === 'stage' && r.hidden);
+  const creditsHtml = w.credits && w.credits.length
+    ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
+    : w.role || w.collaborators.length
+    ? `<section><h2>Credits</h2><ul>${
+        w.role ? `<li>${esc(w.role)}: ${esc(w.creditedAs)}</li>` : ''
+      }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
+    : '';
+  const blocks = [
+    { id: 'stage', label: 'Opening image with title (full screen)', preview: w.loop ? `loop: ${w.loop.split('/').pop()}` : w.still ? w.still.split('/').pop() : w.thumb ? 'frame from YouTube' : 'no image yet: add one to open the page full screen', image: w.thumb, video: !!(w.video && !w.audioEmbed), html: '' },
+    { id: 'video', label: w.video ? 'Main video' : 'Audio player', preview: w.video || w.audioEmbed, html: w.video || w.audioEmbed ? embed(w) : stageOn ? '' : embed(w) },
+    { id: 'description', label: 'Description', preview: w.description, html: `<div class="description">${para(w.description, 'Description to come.')}</div>` },
+    { id: 'videos', label: 'More videos', preview: (w.videos || []).map((v) => v.title).join(' · '), html: (w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('') },
+    { id: 'links', label: 'Links', preview: (w.links || []).map((l) => l.label).join(' · '), html: linkList(w.links), anchor: true },
+    { id: 'credits', label: 'Credits', preview: (w.credits || []).join(' · '), html: creditsHtml },
+    { id: 'specs', label: 'Technical specs', preview: w.techSpecs, html: w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : '' },
+    { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: ex.length ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${ex.map((e) => `<li>${esc(join_([e.title, e.venue, e.city, e.year], ', '))}</li>`).join('')}</ul></section>` : '' },
+    { id: 'related', label: 'Related', preview: w.threads.join(' · '), html: w.threads.length ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>` : '' },
+  ].filter(Boolean);
+  const body = `${stageOn ? `<section class="work-stage bleed">
   ${mediaEl(w, { eager: true })}
   <header class="work-stage-cap">
     <h1>${esc(w.title)}</h1>
@@ -412,42 +442,255 @@ function workPage(w, i) {
   </header>
 </section>
 ` : ''}<article class="work">
-  ${stage ? '' : `<header>
+  ${stageOn ? '' : `<header>
     <h1><em>${esc(w.title)}</em></h1>
     <p class="work-meta">${meta}</p>
   </header>`}
-  ${w.video || w.audioEmbed ? embed(w) : stage ? '' : embed(w)}
-  <div class="description">${para(w.description, 'Description to come.')}</div>
-  ${(w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('')}
-  ${linkList(w.links)}
-  ${
-    w.credits && w.credits.length
-      ? `<section><h2>Credits</h2><ul>${w.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>`
-      : w.role || w.collaborators.length
-      ? `<section><h2>Credits</h2><ul>${
-          w.role ? `<li>${esc(w.role)}: ${esc(w.creditedAs)}</li>` : ''
-        }${w.collaborators.map((c) => `<li>${esc(/:/.test(c) ? c : `With ${c}`)}</li>`).join('')}</ul></section>`
-      : ''
-  }
-  ${w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : ''}
-  ${
-    ex.length
-      ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${ex
-          .map((e) => `<li>${esc(join_([e.title, e.venue, e.city, e.year], ', '))}</li>`)
-          .join('')}</ul></section>`
-      : ''
-  }
-  ${
-    w.threads.length
-      ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>`
-      : ''
-  }
+  ${pageBody(key, blocks)}
   <nav class="prev-next">
     ${prev ? `<a href="/artistic/${prev.slug}/">← <em>${esc(prev.title)}</em></a>` : '<span></span>'}
     ${next ? `<a href="/artistic/${next.slug}/"><em>${esc(next.title)}</em> →</a>` : '<span></span>'}
   </nav>
 </article>`;
+  return { body, stage: stageOn };
 }
+
+// ---------- photo galleries ----------
+// A page's gallery lives in data/galleries/<artistic|production>/<slug>.json and its photos in
+// static/images/gallery/<artistic|production>/<slug>/. Edit both with the gallery editor:
+// `node tools/gallery-editor.mjs`. Each row has a layout and one or more photos (or short .mp4 loops).
+const GALLERY_LAYOUTS = ['full', 'wide', 'centre', 'left', 'right', 'row', 'grid', 'slides', 'stack-left', 'stack-right', 'big-left', 'big-right'];
+const GALLERY_ASPECTS = { '3:2': '3 / 2', '4:3': '4 / 3', '1:1': '1 / 1', '4:5': '4 / 5', '2:3': '2 / 3', '16:9': '16 / 9' };
+const VIDEO_EXT = ['mp4', 'webm', 'mov'];
+
+// width and height of a jpg/png/webp/gif, read from its header (JPEG rotation from EXIF counts)
+function imageSize(file) {
+  let b;
+  try { b = readFileSync(file); } catch { return null; }
+  if (b.length < 30) return null;
+  if (b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.toString('ascii', 0, 3) === 'GIF') return { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return { w: 1 + (n & 0x3fff), h: 1 + ((n >> 14) & 0x3fff) }; }
+    return null;
+  }
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  let i = 2, turn = false;
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m === 0xff) { i++; continue; }
+    const len = b.readUInt16BE(i + 2);
+    if (m === 0xe1 && b.toString('ascii', i + 4, i + 8) === 'Exif') {
+      try {
+        const t = i + 10, le = b.toString('ascii', t, t + 2) === 'II';
+        const u16 = (o) => (le ? b.readUInt16LE(o) : b.readUInt16BE(o));
+        const u32 = (o) => (le ? b.readUInt32LE(o) : b.readUInt32BE(o));
+        const ifd = t + u32(t + 4);
+        for (let k = 0, n = u16(ifd); k < n; k++) {
+          const e = ifd + 2 + k * 12;
+          if (u16(e) === 0x0112) turn = u16(e + 8) >= 5;
+        }
+      } catch {}
+    }
+    if ((m >= 0xc0 && m <= 0xcf) && ![0xc4, 0xc8, 0xcc].includes(m)) {
+      const h = b.readUInt16BE(i + 5), w = b.readUInt16BE(i + 7);
+      return turn ? { w: h, h: w } : { w, h };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+const galleryKey = (kind, slug) => `${kind}/${slug}`;
+function readGallery(key) {
+  const f = join('data', 'galleries', `${key}.json`);
+  if (!existsSync(f)) return null;
+  try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { console.warn(`! ${f}: ${e.message}`); return null; }
+}
+
+// a Vimeo or YouTube link as a gallery item: the player, 16:9
+function embedSrc(url) {
+  const v = String(url || '');
+  const vimeo = v.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
+  const yt = ytId(v) || v.match(/youtube\.com\/(?:shorts|embed)\/([\w-]{6,})/)?.[1];
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo}`;
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1`;
+  return '';
+}
+function galleryItem(key, it, { aspect = '', eager = false } = {}) {
+  if (it.url) {
+    const src = embedSrc(it.url);
+    if (!src) return '';
+    return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media"><iframe src="${esc(src)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(it.caption || 'Video')}"></iframe></div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+  }
+  const rel = `images/gallery/${key}/${it.file}`;
+  if (!existsSync(join('static', rel))) return '';
+  const isVideo = VIDEO_EXT.includes(it.file.split('.').pop().toLowerCase());
+  const size = isVideo ? null : imageSize(join('static', rel));
+  const ratio = it.ratio || (size ? size.w / size.h : 16 / 9);
+  const pos = focusCss(it.focus) ? `object-position:${focusCss(it.focus)};` : '';
+  const style = `--r:${ratio.toFixed(4)};${aspect ? `--a:${aspect};` : ''}`;
+  const media = isVideo
+    ? `<video src="/${esc(rel)}" muted loop playsinline preload="metadata" data-autoplay${pos ? ` style="${pos}"` : ''}></video>`
+    : `<img src="/${esc(rel)}" alt="${esc(it.alt || it.caption || '')}"${size ? ` width="${size.w}" height="${size.h}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async"${pos ? ` style="${pos}"` : ''}>`;
+  return `<figure class="g-item" style="${style}" data-file="${esc(it.file)}"><div class="g-media">${media}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+}
+
+// The page's own parts (video, description, credits…) are blocks; photo rows and text blocks sit
+// among them. A page's file in data/galleries/ lists them all in order. Without one, or for parts
+// it doesn't name yet, the usual order applies, with photos and text before the `anchor` block.
+const editorPages = {};
+function pageLayout(key, blocks) {
+  const rows = (readGallery(key) || {}).rows || [];
+  const named = rows.some((r) => r.layout === 'block');
+  let seq;
+  if (named) {
+    const have = new Set(blocks.map((b) => b.id));
+    seq = rows.filter((r) => r.layout !== 'block' || have.has(r.block));
+    const listed = new Set(seq.filter((r) => r.layout === 'block').map((r) => r.block));
+    blocks.forEach((b) => { if (!listed.has(b.id)) seq.push({ layout: 'block', block: b.id }); });
+  } else {
+    seq = [];
+    let placed = false;
+    blocks.forEach((b) => {
+      if (b.anchor && !placed) { seq.push(...rows); placed = true; }
+      seq.push({ layout: 'block', block: b.id });
+    });
+    if (!placed) seq.push(...rows);
+  }
+  // the opening video stays at the top
+  seq.sort((x, y) => (y.block === 'stage') - (x.block === 'stage'));
+  return { seq };
+}
+
+// space above and below any block: none, S, M, L, XL (unset = the usual spacing)
+const SPACE = { 0: '0px', s: '0.75rem', m: '1.75rem', l: 'clamp(2.5rem, 6vw, 4rem)', xl: 'clamp(4rem, 10vw, 7rem)' };
+const spaceVars = (r) => {
+  const above = r.above ?? (r.space === 'tight' ? '0' : r.space === 'loose' ? 'l' : undefined);
+  return `${SPACE[above] ? `--above:${SPACE[above]};` : ''}${SPACE[r.below] ? `--below:${SPACE[r.below]};` : ''}`;
+};
+const styleAttr = (css) => (css ? ` style="${css}"` : '');
+// width of any block as a share of the page width (or full screen), and where it sits
+const boxAttrs = (r) => {
+  const w = r.width === 'full' ? 'full' : Number(r.width) > 0 && Number(r.width) <= 100 ? Math.round(Number(r.width)) : 0;
+  const al = ['centre', 'right'].includes(r.align) ? r.align : '';
+  return {
+    css: `${spaceVars(r)}${w && w !== 'full' ? `--w:${w}%;` : ''}`,
+    attrs: `${w ? ` data-w="${w}"` : ''}${al && w !== 'full' ? ` data-align="${al}"` : ''}`,
+    bleed: w === 'full' ? ' bleed' : '',
+  };
+};
+
+function pageBody(key, blocks) {
+  const { seq } = pageLayout(key, blocks);
+  const byId = Object.fromEntries(blocks.map((b) => [b.id, b]));
+  if (process.env.GALLERY_EDITOR) {
+    editorPages[key] = {
+      rows: seq,
+      blocks: Object.fromEntries(blocks.map((b) => [b.id, { label: b.label, preview: String(b.preview || '').slice(0, 140), empty: b.id !== 'stage' && !b.html, image: b.image, video: b.video }])),
+    };
+  }
+  const out = [];
+  let run = [], slides = false;
+  const flush = () => {
+    if (run.length) out.push(`<section class="gallery flow-item" aria-label="Photos">
+  ${run.join('\n  ')}
+</section>`);
+    run = [];
+  };
+  seq.forEach((r, i) => {
+    if (r.layout === 'block') {
+      const b = byId[r.block];
+      if (!b || r.hidden || !b.html) return;
+      flush();
+      const x = boxAttrs(r);
+      out.push(`<div class="page-block flow-item${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>${b.html}</div>`);
+      return;
+    }
+    if (r.layout === 'text') {
+      if (!r.text && !r.heading) return;
+      flush();
+      const x = boxAttrs(r);
+      out.push(`<div class="g-text description flow-item${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>${r.heading ? `<h2>${esc(r.heading)}</h2>` : ''}${para(r.text)}</div>`);
+      return;
+    }
+    let layout = GALLERY_LAYOUTS.includes(r.layout) ? r.layout : 'wide';
+    const items = (r.items || []).filter((it) => it && (it.url ? embedSrc(it.url) : it.file && existsSync(join('static', 'images', 'gallery', key, it.file))));
+    // single-photo layouts show the first photo, large + small the first two
+    const keep = ['full', 'wide', 'centre', 'left', 'right'].includes(layout) ? 1 : layout.startsWith('big-') ? 2 : Infinity;
+    items.splice(keep);
+    if (layout.startsWith('big-') && items.length < 2) layout = 'wide';
+    const aspect = layout === 'grid' || layout === 'slides' ? GALLERY_ASPECTS[r.aspect] || GALLERY_ASPECTS['3:2'] : '';
+    const html = items.map((it) => galleryItem(key, it, { aspect })).filter(Boolean);
+    if (!html.length) return;
+    if (layout === 'slides') {
+      slides = true;
+      const players = items.some((it) => it.url);
+      const x = boxAttrs(r);
+      run.push(`<div class="g-row gl-slides${r.fit === 'crop' ? ' g-crop' : ''}${players ? ' g-players' : ''}${x.bleed}" data-g-row="${i}" data-slides${x.attrs}${styleAttr(x.css)}>
+    <div class="g-track"><div class="g-items" tabindex="0" aria-label="Slideshow">${html.join('')}</div>${html.length > 1 ? `<button class="g-prev" aria-label="Previous photo">←</button><button class="g-next" aria-label="Next photo">→</button>` : ''}</div>
+    <p class="g-count">${html.length > 1 ? `1 / ${html.length}` : ''}</p>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
+  </div>`);
+      return;
+    }
+    if (layout.startsWith('stack-') && html.length > 1) {
+      // one large photo beside a column of the others, nothing cropped: the column's width is
+      // chosen so that its photos, stacked, come out exactly as tall as the large one
+      const ratio = (it) => {
+        if (it.url) return 16 / 9;
+        const f = join('static', 'images', 'gallery', key, it.file);
+        const sz = VIDEO_EXT.includes(it.file.split('.').pop().toLowerCase()) ? null : imageSize(f);
+        return sz ? sz.w / sz.h : 16 / 9;
+      };
+      const kept = items.filter((it) => galleryItem(key, it));
+      // big width W, column width w, gap g: W / rBig = w * sum(1 / r) + (n - 1) * g, and W + g + w = 100%
+      const rb = ratio(kept[0]), sum = kept.slice(1).reduce((a, it) => a + 1 / ratio(it), 0), n = kept.length - 1;
+      const x = boxAttrs(r);
+      const big = html[0], col = `<div class="g-stack" style="width:calc((100% - var(--g-gap) * ${(1 + rb * (n - 1)).toFixed(4)}) / ${(1 + rb * sum).toFixed(4)})">${html.slice(1).join('')}</div>`;
+      run.push(`<div class="g-row gl-stack gl-${layout}${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>
+    <div class="g-items">${layout === 'stack-left' ? big + col : col + big}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
+  </div>`);
+      return;
+    }
+    const x = boxAttrs(r);
+    const cols = `${x.attrs}${styleAttr(`${layout === 'grid' ? `--cols:${Math.min(Number(r.columns) || Math.min(html.length, 3), 6)};` : ''}${x.css}`)}`;
+    run.push(`<div class="g-row gl-${layout}${layout === 'full' && !x.bleed ? ' bleed' : ''}${x.bleed}" data-g-row="${i}"${cols}>
+    <div class="g-items">${html.join('')}</div>${r.caption ? `\n    <p class="g-caption">${esc(r.caption)}</p>` : ''}
+  </div>`);
+  });
+  flush();
+  if (slides) out.push(SLIDES_SCRIPT);
+  return `<div class="page-flow">
+  ${out.join('\n  ')}
+  </div>`;
+}
+
+// slideshow rows: arrows, keys and the counter; swiping is the browser's own scroll
+const SLIDES_SCRIPT = `<script>
+document.querySelectorAll('[data-slides]').forEach((row) => {
+  const track = row.querySelector('.g-items');
+  const n = track.children.length;
+  const count = row.querySelector('.g-count');
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = (k) => track.scrollTo({ left: ((k + n) % n) * track.clientWidth, behavior: 'smooth' });
+  row.querySelector('.g-prev')?.addEventListener('click', () => go(at() - 1));
+  row.querySelector('.g-next')?.addEventListener('click', () => go(at() + 1));
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); } });
+  let shown = 0;
+  track.addEventListener('scroll', () => {
+    if (count && n > 1) count.textContent = (at() + 1) + ' / ' + n;
+    if (at() === shown) return;
+    // a video that slides away stops playing
+    const f = track.children[shown]?.querySelector('iframe');
+    if (f) { f.contentWindow.postMessage('{"method":"pause"}', '*'); f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }
+    shown = at();
+  }, { passive: true });
+});
+</script>`;
 
 // ---------- production work page ----------
 const productionOrder = () => {
@@ -465,24 +708,44 @@ function productionPage(c, i, list) {
     c.platform && `<li>Platform: ${esc(c.platform)}</li>`,
     c.role && `<li>${esc(c.role)}: ${esc(N.artistic)}</li>`,
   ].filter(Boolean).join('');
-  return `<article class="work">
-  <header>
+  const links = [...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])];
+  // an opening image or loop of its own: static/images/production/<slug>.jpg / .mp4 (added in the page editor)
+  const key = galleryKey('production', c.slug);
+  const still = findImage('production', c.slug), loop = findVideo('production', c.slug);
+  const rows = (readGallery(key) || {}).rows || [];
+  const stageOn = !!(still || loop) && !rows.some((r) => r.block === 'stage' && r.hidden);
+  const media = { loop, thumb: still ? `/${still}` : '', focus: focusCss(rows.find((r) => r.block === 'stage')?.focus) };
+  const meta = esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]));
+  const blocks = [
+    { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: !!(c.video || c.link), html: '' },
+    { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) },
+    { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
+    { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
+    { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: (c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('') },
+    { id: 'keyfact', label: 'Key fact', preview: c.keyFact, html: c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : '', anchor: true },
+    { id: 'credits', label: 'Credits', preview: c.creditBlocks ? c.creditBlocks.map((b) => b.heading).join(' · ') : (c.credits || []).join(' · '), html: c.creditBlocks
+      ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
+      : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : '' },
+  ];
+  const body = `${stageOn ? `<section class="work-stage bleed">
+  ${mediaEl(media, { eager: true })}
+  <header class="work-stage-cap">
     <h1>${t(c)}</h1>
-    <p class="work-meta">${esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]))}</p>
+    <p class="work-meta">${meta}</p>
   </header>
-  ${embed({ title: c.title, video: c.video || c.link })}
-  ${c.description ? `<div class="description">${para(c.description)}</div>` : ''}
-  ${linkList([...(c.link ? [{ label: c.linkLabel || 'Watch', url: c.link }] : []), ...(c.links || [])])}
-  ${(c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('')}
-  ${c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : ''}
-  ${c.creditBlocks
-    ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
-    : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : ''}
+</section>
+` : ''}<article class="work">
+  ${stageOn ? '' : `<header>
+    <h1>${t(c)}</h1>
+    <p class="work-meta">${meta}</p>
+  </header>`}
+  ${pageBody(key, blocks)}
   <nav class="prev-next">
     ${prev ? `<a href="/production/${prev.slug}/">← ${t(prev)}</a>` : `<a href="/production/">← ${esc(P.title)}</a>`}
     ${next ? `<a href="/production/${next.slug}/">${t(next)} →</a>` : '<span></span>'}
   </nav>
 </article>`;
+  return { body, stage: stageOn };
 }
 
 function linkList(links = []) {
@@ -536,6 +799,70 @@ ${para(t.description)}
 }
 
 // ---------- music ----------
+// SoundCloud: the widget runs hidden and the page draws its own track list over it
+// (play/pause, time, a thin progress line). If the widget can't load, the plain player shows instead.
+function soundcloudPlayer(url) {
+  const src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&hide_related=true&color=%23ffffff`;
+  return `<section class="sc">
+  <h2 class="label">Listen</h2>
+  <ol class="sc-list"></ol>
+  <p class="sc-loading">Loading tracks from <a href="${esc(url)}" rel="noopener">SoundCloud</a>…</p>
+  <iframe class="sc-frame" src="${esc(src)}" allow="autoplay" title="SoundCloud player" loading="lazy"></iframe>
+</section>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(() => {
+  const box = document.querySelector('.sc');
+  const fallback = () => box.classList.add('sc-fallback');
+  if (!box || !window.SC) return fallback();
+  const list = box.querySelector('.sc-list');
+  const w = SC.Widget(box.querySelector('iframe'));
+  const time = (ms) => { const s = Math.round((ms || 0) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let cur = -1, done = false;
+  const timer = setTimeout(() => { if (!done) fallback(); }, 9000);
+  const render = (sounds) => {
+    done = true; clearTimeout(timer); box.classList.add('sc-ready');
+    sounds.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.className = 'sc-track';
+      li.innerHTML = '<button type="button" class="sc-play" aria-label="Play"></button><span class="sc-title"></span><span class="sc-time"></span><span class="sc-bar"><span></span></span>';
+      li.querySelector('.sc-title').textContent = s.title;
+      li.querySelector('.sc-time').textContent = time(s.duration || s.full_duration);
+      li.querySelector('.sc-play').addEventListener('click', () => { if (cur === i) w.toggle(); else { w.skip(i); } });
+      li.querySelector('.sc-bar').addEventListener('click', (e) => {
+        if (cur !== i) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        w.getDuration((d) => w.seekTo(d * (e.clientX - r.left) / r.width));
+      });
+      list.appendChild(li);
+    });
+  };
+  w.bind(SC.Widget.Events.READY, () => {
+    const load = (n) => w.getSounds((s) => {
+      if (s.some((x) => !x.title) && n < 10) return setTimeout(() => load(n + 1), 600);
+      render(s.filter((x) => x.title));
+    });
+    load(0);
+  });
+  const mark = (playing) => w.getCurrentSoundIndex((i) => {
+    cur = i;
+    [...list.children].forEach((li, j) => {
+      li.classList.toggle('on', j === i);
+      li.classList.toggle('playing', j === i && playing);
+      li.querySelector('.sc-play').setAttribute('aria-label', j === i && playing ? 'Pause' : 'Play');
+    });
+  });
+  w.bind(SC.Widget.Events.PLAY, () => mark(true));
+  w.bind(SC.Widget.Events.PAUSE, () => mark(false));
+  w.bind(SC.Widget.Events.FINISH, () => mark(false));
+  w.bind(SC.Widget.Events.PLAY_PROGRESS, (e) => {
+    const li = list.children[cur];
+    if (li) li.querySelector('.sc-bar span').style.width = (e.relativePosition * 100) + '%';
+  });
+})();
+</script>`;
+}
+
 // data/music.json: releases (each may point to an artistic work by `work` slug), live, label, listen links
 function musicPage() {
   const m = music;
@@ -548,6 +875,7 @@ function musicPage() {
   <h1>Music</h1>
   ${para(m.intro)}
 </header>
+${m.soundcloud ? soundcloudPlayer(m.soundcloud) : ''}
 ${rel.length ? `<section>
   <h2 class="label">Releases</h2>
   <ul class="tiles tiles-music">${rel.map((r) => tile(r)).join('\n')}</ul>
@@ -611,11 +939,11 @@ if (music) write('/music/', page({ title: 'Music', path: '/music/', body: musicP
 write('/production/', page({ title: P.title, path: '/production/', body: production(), voice: 'production' }));
 write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), voice: 'artistic' }));
 works.forEach((w, i) =>
-  write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: workPage(w, i), voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: !!(w.loop || w.thumb) })));
+  { const wp = workPage(w, i); write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: wp.body, voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: wp.stage })); });
 if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', body: collectivePage(collective), voice: 'artistic' }));
 {
   const list = productionOrder();
-  list.forEach((c, i) => write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: productionPage(c, i, list), voice: 'production', description: c.description || site.description })));
+  list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: pp.body, stage: pp.stage, voice: 'production', description: c.description || site.description })); });
 }
 // old production URLs keep working after a rename
 credits.forEach((c) => (c.oldSlugs || []).forEach((o) => write(`/production/${o}/`, `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/production/${c.slug}/"><link rel="canonical" href="/production/${c.slug}/"><title>${esc(c.title)}</title>`)));
@@ -623,6 +951,16 @@ threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: 
 write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
 write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
 write('404.html', page({ title: 'Page not found', path: '/404', body: `<h1>Page not found</h1>\n<p><a href="/">Back to the home page</a></p>` }));
+
+// the gallery editor (tools/gallery-editor.mjs) asks for the list of pages that can hold a gallery
+if (process.env.GALLERY_EDITOR) {
+  const pages = [
+    ...works.map((w) => ({ key: galleryKey('artistic', w.slug), title: w.title, year: w.year, url: `/artistic/${w.slug}/`, section: A.title })),
+    ...productionOrder().map((c) => ({ key: galleryKey('production', c.slug), title: c.title, year: c.years, url: `/production/${c.slug}/`, section: P.title })),
+  ].map((p) => ({ ...p, ...editorPages[p.key] }));
+  mkdirSync(join(OUT, '__editor'), { recursive: true });
+  writeFileSync(join(OUT, '__editor', 'pages.json'), JSON.stringify(pages));
+}
 
 const count = 6 + credits.length + works.length + threads.length + (collective ? 1 : 0);
 console.log(`Built ${count} pages into ${OUT}/`);

@@ -33,6 +33,42 @@ node build.mjs && python3 -m http.server 8000 -d _site
 
 Then open http://localhost:8000. Run `node build.mjs` again after each change.
 
+## Page editor (blocks and photo galleries)
+
+Every work page (Artistic Practice or Production) is a list of blocks: the opening video, main video, description, credits, links and so on, plus any photo rows and text you add. The page editor lets you reorder or hide those blocks, add photo galleries and text anywhere among them, and shows the real page updating as you go:
+
+```bash
+node tools/gallery-editor.mjs
+```
+
+Then open http://localhost:4000 and pick a page at the top. The list on the left is the page from top to bottom: drag a block by ⋮⋮ (or use ↑↓) to move it, and Hide/Show to take it off the page. The opening full-screen video always stays at the top, but you can hide it, for example to start the page with a gallery. New photo rows and text go below the block you selected. Drop photos (or short muted .mp4 loops) onto the left panel. Each row has a layout:
+
+| Layout | What it does |
+|---|---|
+| Full screen | One photo, edge to edge |
+| Page width | One photo, as wide as the page |
+| Narrower, centred / left / right | One photo at about two thirds of the width |
+| Side by side, uncropped | 2–4 photos at the same height, nothing cut off |
+| Grid, cropped | Equal cells in one shape (3:2, 1:1, 4:5…), choose the columns |
+| Slideshow, click through | Several photos in one frame, one at a time, with arrows (and swipe on phones); choose the frame shape and whether photos are shown whole or fill it |
+| Large + small / Small + large | Two photos, the small one cropped to the large one's height |
+
+To split the photos into several galleries with text between them (gallery, text, gallery, text…), add a text block with **+ Text between galleries** and move it where you want it. It takes an optional heading and paragraphs separated by an empty line.
+
+The page's own text can be edited there too: the title, year and line under it at the top (**Title and details**), and the description, credits, technical specs and key fact with **Edit** on their block. These changes go into `data/works.json` and `data/credits.json`. Credits are one per line as `Role: Name`; where a page groups its credits, each group starts with `## Heading`.
+
+On every work page the first card is the **opening image**: the full-screen picture behind the title. **Add/Replace image** takes a file (at least 1920 px wide), **Frame from the video** downloads the Vimeo or YouTube preview frame in full size, **Loop** takes a short muted .mp4, and a gallery photo's **Use as opening image** reuses that photo. They are saved as `static/images/works/<slug>.<ext>` (Artistic Practice) or `static/images/production/<slug>.<ext>` (Production). **Crop** (and, for cropped photo layouts, clicking a photo) lets you click the point that must stay in view.
+
+Every block also has a **Width**: auto, a share of the page width (25–100%), or full screen, and where it **sits** (left, centre, right). A photo row and a video at the same width line up exactly. On phones every block is full width.
+
+Every block (photos, text, video, credits…) has **Space above** and **below**: auto (the usual spacing), none, S, M, L or XL. The two add up, so for no gap between two blocks set the first one's *below* and the next one's *above* to none.
+
+Drag thumbnails to reorder them or move them between rows; drag a row by its ⋮⋮ handle. Click a photo (in the panel or in the preview) for its caption and, for cropped layouts, which part to keep. Every change saves straight away. The Phone button shows the page at phone width.
+
+The editor writes `data/galleries/<artistic|production>/<slug>.json` (the order of the whole page) and keeps the photos in `static/images/gallery/<artistic|production>/<slug>/`. Commit both to publish. The editor itself runs only on your computer and is not part of the site. Stop it with Ctrl+C.
+
+Resize photos before adding them (about 2400 px on the long side is plenty).
+
 ## Publish
 
 Commit and push to `main`.
