@@ -3,19 +3,25 @@
     "id": "hagar-shaham-gallery",
     "title": "Hagar, Who Carries Stones",
     "year": 2026,
-    "venue": "Shaham Space",
+    "venue": "Shaham Culture Lab and Gallery",
     "city": "Jerusalem",
     "curator": "",
-    "link": ""
+    "link": "",
+    "kind": "Exhibition and performance",
+    "dates": "May 2026",
+    "address": "5 Meir Shaham St, Jerusalem"
   },
   {
     "id": "black-pearl",
-    "title": "Black Pearl",
+    "title": "Black Pearl: a probe into the MeetFactory studios",
     "year": 2025,
     "venue": "Portheimka Gallery",
     "city": "Prague",
-    "curator": "",
-    "link": ""
+    "curator": "Petr Hájek",
+    "link": "",
+    "kind": "Exhibition",
+    "dates": "22 November 2025 – 31 January 2026",
+    "address": "Štefánikova 68/12, Prague 5"
   },
   {
     "id": "meetfactory-open-studios",
@@ -23,8 +29,11 @@
     "year": 2025,
     "venue": "MeetFactory",
     "city": "Prague",
-    "curator": "",
-    "link": ""
+    "curator": "Tereza Havelková, Kateřina Pencová",
+    "link": "",
+    "kind": "Open studios",
+    "dates": "22–29 October 2025",
+    "address": "Ke Sklárně 3213/15, Prague 5"
   },
   {
     "id": "green-through-and-through",
@@ -33,16 +42,22 @@
     "venue": "Eyal Ofer Pavilion, Tel Aviv Museum of Art",
     "city": "Tel Aviv",
     "curator": "Aya Miron",
-    "link": ""
+    "link": "",
+    "kind": "Exhibition",
+    "dates": "13 April – 26 October 2024",
+    "address": "6 Tarsat Blvd, Tel Aviv"
   },
   {
     "id": "pollen",
     "title": "Pollen",
     "year": 2022,
-    "venue": "Genia Schreiber Art Gallery, Tel Aviv University",
+    "venue": "Genia Schreiber University Art Gallery, Tel Aviv University",
     "city": "Tel Aviv",
     "curator": "",
-    "link": ""
+    "link": "",
+    "kind": "Performance",
+    "dates": "",
+    "address": "Ramat Aviv, Tel Aviv"
   },
   {
     "id": "uahp-at-hadira",
@@ -51,7 +66,10 @@
     "venue": "Liebling Haus",
     "city": "Tel Aviv",
     "curator": "Sabrina Cegla",
-    "link": ""
+    "link": "",
+    "kind": "Exhibition",
+    "dates": "28 May – 3 July 2021",
+    "address": "29 Idelson St, Tel Aviv"
   },
   {
     "id": "spiritualism",
@@ -69,6 +87,9 @@
     "venue": "Atelier Shemi",
     "city": "Kibbutz Cabri",
     "curator": "Smadar Schindler",
-    "link": ""
+    "link": "",
+    "kind": "Exhibition",
+    "dates": "21 September – 21 December 2019",
+    "address": "Kibbutz Cabri"
   }
 ]

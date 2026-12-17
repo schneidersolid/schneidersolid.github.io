@@ -407,6 +407,18 @@ function embed(w) {
   return '';
 }
 
+// One exhibition as its own item: dates on the left; kind, title, venue, address, curator on the right.
+function exItem(e) {
+  const venue = e.address ? e.venue : join_([e.venue, e.city], ', ');
+  return `<li class="ex-item"><span class="ex-when">${esc(e.dates || e.year || '')}</span><div class="ex-what">${
+    e.kind ? `<span class="ex-kind">${esc(e.kind)}</span>` : ''
+  }${e.link ? `<a class="ex-title" href="${esc(e.link)}" rel="noopener">${esc(e.title)}</a>` : `<span class="ex-title">${esc(e.title)}</span>`}${
+    venue ? `<span class="ex-venue">${esc(venue)}</span>` : ''
+  }${e.address ? `<span class="ex-addr">${esc(e.address)}</span>` : ''}${
+    e.curator ? `<span class="ex-cur">${esc(/,/.test(e.curator) ? 'Curators' : 'Curator')}: ${esc(e.curator)}</span>` : ''
+  }</div></li>`;
+}
+
 function workPage(w, i) {
   const prev = works[i - 1];
   const next = works[i + 1];
@@ -431,7 +443,7 @@ function workPage(w, i) {
     { id: 'links', label: 'Links', preview: (w.links || []).map((l) => l.label).join(' · '), html: linkList(w.links), anchor: true },
     { id: 'credits', label: 'Credits', preview: (w.credits || []).join(' · '), html: creditsHtml },
     { id: 'specs', label: 'Technical specs', preview: w.techSpecs, html: w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : '' },
-    { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: ex.length ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${ex.map((e) => `<li>${esc(join_([e.title, e.venue, e.city, e.year], ', '))}</li>`).join('')}</ul></section>` : '' },
+    { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: ex.length ? `<section class="ex"><h2>Exhibitions &amp; screenings</h2><ul class="ex-list">${ex.map(exItem).join('')}</ul></section>` : '' },
     { id: 'related', label: 'Related', preview: w.threads.join(' · '), html: w.threads.length ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>` : '' },
   ].filter(Boolean);
   const body = `${stageOn ? `<section class="work-stage bleed">
