@@ -415,7 +415,10 @@ function indexRows() {
   const c = collective;
   if (!c) return works;
   const sortYear = Number(c.sortYear || String(c.years).match(/\d{4}(?!.*\d{4})/)?.[0] || 0);
-  const row = { slug: c.slug, title: c.title, year: c.years, formats: c.formats || ['Performance'], formatLine: c.formatLine || 'Performance group', still: c.still, thumb: c.still ? `/${c.still}` : '', sortYear };
+  // its tile uses the opening image or loop from the page editor (static/images/works/<slug>.*), with the same crop
+  const still = c.still || findImage('works', c.slug), loop = findVideo('works', c.slug);
+  const focus = focusCss(((readGallery(galleryKey('artistic', c.slug)) || {}).rows || []).find((r) => r.block === 'stage')?.focus);
+  const row = { slug: c.slug, title: c.title, year: c.years, formats: c.formats || ['Performance'], formatLine: c.formatLine || 'Performance group', still, loop, focus, thumb: still ? `/${still}` : '', sortYear };
   const i = works.findIndex((w) => (w.sortYear || 0) < sortYear);
   return i < 0 ? [...works, row] : [...works.slice(0, i), row, ...works.slice(i)];
 }
