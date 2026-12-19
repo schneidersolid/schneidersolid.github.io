@@ -292,17 +292,23 @@ const HERO_LINE = ['Memory, resonance', 'and place'];
 // (sepe.jpg, sepe-2.jpg, passing.mp4 ...). One is picked at random on each visit.
 const HERO_DIR = 'images/home/hero';
 const HERO_EXT = /\.(jpe?g|png|webp|mp4|webm)$/i;
+// a video can have a sharper twin named <name>.hd.mp4 (e.g. hagar-who-carries-stones.hd.mp4): the page
+// starts with the light file and quietly switches to the HD one on larger screens once it can play through
+const HD_EXT = /\.hd\.(mp4|webm)$/i;
 function heroPool() {
   const dir = join('static', HERO_DIR);
   if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => HERO_EXT.test(f))
+  const files = readdirSync(dir);
+  return files
+    .filter((f) => HERO_EXT.test(f) && !HD_EXT.test(f))
     .sort()
     .map((f) => {
       const slug = f.replace(HERO_EXT, '').replace(/-\d+$/, '');
       const w = allWorks.find((x) => x.slug === slug && x.visible);
       if (!w) { console.warn(`hero: no visible work for ${f} (name it after a work's slug)`); return null; }
-      return { src: `/${HERO_DIR}/${f}`, video: /\.(mp4|webm)$/i.test(f), href: `/artistic/${w.slug}/`, title: w.title, year: w.year };
+      const video = /\.(mp4|webm)$/i.test(f);
+      const hd = video && files.find((x) => x === f.replace(/\.(mp4|webm)$/i, '.hd.$1'));
+      return { src: `/${HERO_DIR}/${f}`, hd: hd ? `/${HERO_DIR}/${hd}` : '', video, href: `/artistic/${w.slug}/`, title: w.title, year: w.year };
     })
     .filter(Boolean);
 }
@@ -314,7 +320,7 @@ function home() {
   const slides = pool.map((h, i) => {
     const w = allWorks.find((x) => `/artistic/${x.slug}/` === h.href);
     const media = h.video
-      ? `<video class="media" src="${esc(h.src)}"${w && w.thumb ? ` poster="${esc(w.thumb)}"` : ''} muted loop playsinline preload="${i ? 'none' : 'auto'}" data-autoplay${i ? '' : ' autoplay'}></video>`
+      ? `<video class="media" src="${esc(h.src)}"${w && w.thumb ? ` poster="${esc(w.thumb)}"` : ''}${h.hd ? ` data-hd="${esc(h.hd)}"` : ''} muted loop playsinline preload="${i ? 'none' : 'auto'}" data-autoplay${i ? '' : ' autoplay'}></video>`
       : `<img class="media drift" src="${esc(h.src)}" alt=""${i ? ' loading="lazy"' : ''} decoding="async">`;
     return `<div class="slide${i ? '' : ' on'}" data-title="${esc(h.title)}" data-year="${esc(h.year)}" data-href="${esc(h.href)}" data-format="${esc(w ? fmt(w) : '')}" data-video="${h.video ? 1 : ''}">${media}</div>`;
   });
@@ -365,6 +371,7 @@ ${pool.length > 1 ? `<script>
   document.querySelector('.stage').addEventListener('click', (e) => { if (e.target.closest('a')) return; show(i + 1); next(); });
 })();
 </script>` : ''}
+${pool.some((h) => h.hd) ? HD_SWAP_SCRIPT : ''}
 <section class="home-works" id="works">
   <h2><a href="/artistic/">Selected works</a></h2>
   <ul class="tiles">${sel.map(tile).join('\n')}</ul>
@@ -377,6 +384,46 @@ ${pool.length > 1 ? `<script>
 </nav>
 <nav class="threads-strip" aria-label="Threads">${threads.map((t) => `<a href="/threads/${t.slug}/">${esc(t.name)}</a>`).join('')}</nav>`;
 }
+
+// HD twin of a hero video: once its slide is showing and the light file plays, load the HD file in a hidden
+// element; when it can play through, lay it over the light one at the same moment and drop the light one.
+// Phones, touch screens, data saver and slow connections keep the light file.
+const HD_SWAP_SCRIPT = `<script>
+(() => {
+  const c = navigator.connection || {};
+  if (matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  if (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')) return;
+  document.querySelectorAll('video[data-hd]').forEach((light) => {
+    const slide = light.closest('.slide');
+    let started = false;
+    const start = () => {
+      if (started || (slide && !slide.classList.contains('on'))) return;
+      started = true;
+      const hd = light.cloneNode(false);
+      hd.removeAttribute('data-hd');
+      hd.removeAttribute('autoplay');
+      hd.src = light.dataset.hd;
+      hd.preload = 'auto';
+      hd.muted = true;
+      hd.style.visibility = 'hidden';
+      light.after(hd);
+      hd.addEventListener('canplaythrough', () => {
+        const playing = !light.paused;
+        hd.currentTime = (light.currentTime + (playing ? 0.15 : 0)) % (hd.duration || Infinity);
+        hd.addEventListener('seeked', () => {
+          const done = () => { hd.style.visibility = ''; light.remove(); };
+          if (!playing) return done();
+          hd.play().then(() => (hd.requestVideoFrameCallback ? hd.requestVideoFrameCallback(done) : requestAnimationFrame(done))).catch(() => hd.remove());
+        }, { once: true });
+      }, { once: true });
+      hd.addEventListener('error', () => hd.remove(), { once: true });
+    };
+    const kick = () => (light.readyState > 2 && !light.paused ? start() : light.addEventListener('playing', start, { once: true }));
+    kick();
+    if (slide) new MutationObserver(() => slide.classList.contains('on') && kick()).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+</script>`;
 
 // shows a work's still faintly behind the list while its row is hovered
 const STILL_SCRIPT = `<div class="still-peek" aria-hidden="true"></div>
