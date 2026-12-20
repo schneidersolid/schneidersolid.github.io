@@ -320,13 +320,12 @@ function home() {
   });
   const first = pool[0];
   const firstW = first && allWorks.find((x) => `/artistic/${x.slug}/` === first.href);
-  const pad = (n) => String(n).padStart(2, '0');
   const sel = works.slice(0, 7);
   return `<section class="stage bleed" aria-label="Selected work">
   <div class="slides">${slides.join('\n')}</div>
   <div class="stage-cap">
     <div class="stage-work">
-      ${pool.length > 1 ? `<p class="stage-count"><span class="stage-i">01</span> / ${pad(pool.length)}</p>` : ''}
+      ${pool.length > 1 ? `<p class="stage-count">◦</p>` : ''}
       ${first ? `<p class="stage-title"><a href="${esc(first.href)}">${esc(first.title)}</a></p>
       <p class="stage-meta">${esc(join_([first.year, firstW ? fmt(firstW) : '']))}</p>` : ''}
     </div>
@@ -352,7 +351,6 @@ ${pool.length > 1 ? `<script>
       if (j === i && !still) { v.preload = 'auto'; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
     });
     const d = slides[i].dataset;
-    cap.querySelector('.stage-i').textContent = String(i + 1).padStart(2, '0');
     cap.querySelector('.stage-title a').textContent = d.title;
     cap.querySelector('.stage-title a').href = d.href;
     cap.querySelector('.stage-meta').textContent = [d.year, d.format].filter(Boolean).join(' · ');
