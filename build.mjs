@@ -1010,11 +1010,6 @@ function about() {
   ${para(a.production, 'Production paragraph, 60–80 words.')}
   ${para(a.artistic, 'Artistic paragraph, 60–80 words.')}
 </div>
-<p class="languages">${esc(a.languages)}</p>
-<div class="cv-pair">
-  ${cvLink(P.cv, 'CV — Production & Research') || '<span class="cv-link cv-missing">CV — Production &amp; Research</span>'}
-  ${cvLink(A.cv, 'CV — Artistic Practice') || '<span class="cv-link cv-missing">CV — Artistic Practice</span>'}
-</div>
 ${
   shown.length
     ? `<section><h2>Exhibitions &amp; screenings</h2><ul>${shown
