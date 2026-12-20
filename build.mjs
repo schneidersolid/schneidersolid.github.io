@@ -423,7 +423,8 @@ function indexRows() {
 function artisticIndex() {
   const c = collective;
   return `<h1>${esc(A.title)}</h1>
-<div class="filters" role="group" aria-label="Filter by format">
+${A.method ? `<div class="method">${para(A.method)}</div>
+` : ''}<div class="filters" role="group" aria-label="Filter by format">
   <button type="button" aria-pressed="true" data-f="">All</button>${formats.map((f) => `<button type="button" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
 </div>
 <ul class="tiles tiles-index">${indexRows().map(tile).join('\n')}</ul>
