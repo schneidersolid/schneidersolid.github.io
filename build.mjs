@@ -1006,9 +1006,7 @@ function about() {
   <span class="l-b3 v-music">schneider</span><span class="l-c3 v-music">solid</span><span class="l-tag l-t3">music</span>
 </div>
 <div class="bio">
-  ${para(a.opening, 'Opening sentence naming both practices as one.')}
-  ${para(a.production, 'Production paragraph, 60–80 words.')}
-  ${para(a.artistic, 'Artistic paragraph, 60–80 words.')}
+  ${para(a.bio, 'About text.')}
 </div>
 ${
   shown.length
