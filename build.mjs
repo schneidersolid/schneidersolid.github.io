@@ -428,13 +428,36 @@ ${A.method ? `<div class="method">${para(A.method)}</div>
   <button type="button" aria-pressed="true" data-f="">All</button>${formats.map((f) => `<button type="button" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
 </div>
 <ul class="tiles tiles-index">${indexRows().map(tile).join('\n')}</ul>
+<div class="more-wrap"><button type="button" class="more" hidden>Show more<span class="more-arrow" aria-hidden="true">↓</span></button></div>
 <script>
 (() => {
+  // filters by format, and shows the works two rows at a time with a Show more button
+  const ROWS = 2;
+  const list = document.querySelector('.tiles-index');
+  const tiles = [...list.querySelectorAll('.tile')];
+  const more = document.querySelector('.more');
   const buttons = document.querySelectorAll('.filters button');
+  let f = '', rows = ROWS;
+  const cols = () => getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  const render = () => {
+    const limit = rows * cols();
+    const hits = tiles.filter((t) => !f || t.dataset.formats.split('|').includes(f));
+    tiles.forEach((t) => { t.hidden = true; });
+    hits.forEach((t, i) => { t.hidden = i >= limit; });
+    more.hidden = hits.length <= limit;
+  };
   buttons.forEach((b) => b.addEventListener('click', () => {
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('.tile').forEach((r) => { r.hidden = !!b.dataset.f && !r.dataset.formats.split('|').includes(b.dataset.f); });
+    f = b.dataset.f; rows = ROWS; render();
   }));
+  more.addEventListener('click', () => {
+    const first = tiles.findIndex((t) => t.hidden && (!f || t.dataset.formats.split('|').includes(f)));
+    rows += ROWS; render();
+    const a = tiles[first] && tiles[first].querySelector('a');
+    if (a) a.focus({ preventScroll: true });
+  });
+  addEventListener('resize', render);
+  render();
 })();
 </script>
 <p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>`;

@@ -734,3 +734,10 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 
 /* space between the Artistic Practice intro and the format filters */
 .method + .filters { margin-top: 3rem; }
+
+/* Show more under the Artistic Practice works, same quiet style as the format filters */
+.more-wrap { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; width: 100%; max-width: none; display: flex; justify-content: center; }
+.more { font: inherit; font-size: 0.875rem; color: var(--muted); background: none; border: 0; padding: 0.4rem 1rem; min-height: 2.75rem; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.more-arrow { font-size: 0.8rem; line-height: 1; }
+.more:hover { color: var(--text); }
+.more[hidden] { display: none; }
