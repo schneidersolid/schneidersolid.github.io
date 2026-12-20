@@ -191,11 +191,8 @@ main > *:not(.still-peek) { position: relative; z-index: 1; }
 
 /* ---------- about ---------- */
 .bio { max-width: 42rem; color: var(--soft); font-size: 1.05rem; }
-.languages { color: var(--muted); }
-.cv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 42rem; margin: 2.5rem 0; }
 .cv-link { display: block; text-align: center; padding: 0.9rem 1rem; border: 1px solid var(--line-strong); }
 .cv-link:hover { border-color: var(--accent); }
-.cv-missing { border-style: dashed; color: var(--faint); border-color: var(--line); }
 .section-foot { margin-top: 3.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; position: relative; z-index: 1; }
 .section-foot .cv-link { display: inline-block; }
 main section > ul > li { padding: 0.15rem 0; }
@@ -247,7 +244,6 @@ main section > ul > li { padding: 0.15rem 0; }
   .work-row .work-year { grid-row: 1; grid-column: 2; }
   .split { grid-template-columns: 1fr; }
   .half + .half { padding-top: 2rem; border-top: 1px solid var(--line); }
-  .cv-pair { grid-template-columns: 1fr; }
   .lockup { grid-template-columns: max-content max-content 1fr; }
   .l-tag { display: none; }
   .still-peek { display: none; }
