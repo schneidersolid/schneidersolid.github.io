@@ -954,9 +954,16 @@ function soundcloudPlayer(url) {
     sounds.forEach((s, i) => {
       const li = document.createElement('li');
       li.className = 'sc-track';
-      li.innerHTML = '<button type="button" class="sc-play" aria-label="Play"></button><span class="sc-title"></span><span class="sc-time"></span><span class="sc-bar"><span></span></span>';
+      li.innerHTML = '<button type="button" class="sc-play" aria-label="Play"></button><span class="sc-art"></span><span class="sc-title"></span><span class="sc-time"></span><span class="sc-bar"><span></span></span>';
       li.querySelector('.sc-title').textContent = s.title;
       li.querySelector('.sc-time').textContent = time(s.duration || s.full_duration);
+      const art = s.artwork_url || (s.user && s.user.avatar_url);
+      if (art) {
+        const img = document.createElement('img');
+        img.src = art.replace('-large.', '-t200x200.'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.onerror = () => img.remove();
+        li.querySelector('.sc-art').appendChild(img);
+      }
       li.querySelector('.sc-play').addEventListener('click', () => { if (cur === i) w.toggle(); else { w.skip(i); } });
       li.querySelector('.sc-bar').addEventListener('click', (e) => {
         if (cur !== i) return;
