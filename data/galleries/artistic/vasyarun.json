@@ -109,7 +109,8 @@
     },
     {
       "layout": "block",
-      "block": "credits"
+      "block": "credits",
+      "hidden": true
     },
     {
       "layout": "row",
