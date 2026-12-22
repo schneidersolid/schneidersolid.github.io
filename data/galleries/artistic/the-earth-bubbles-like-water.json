@@ -22,6 +22,28 @@
       "block": "links"
     },
     {
+      "layout": "slides",
+      "items": [
+        {
+          "file": "m0a2313.jpg"
+        },
+        {
+          "file": "m0a2302.jpg"
+        },
+        {
+          "file": "m0a2384.jpg"
+        },
+        {
+          "file": "m0a2317.jpg"
+        },
+        {
+          "file": "whatsapp-image-2024-04-14-at-13-02-19.jpg"
+        }
+      ],
+      "aspect": "16:9",
+      "width": 70
+    },
+    {
       "layout": "block",
       "block": "curator"
     },
