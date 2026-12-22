@@ -543,6 +543,7 @@ function workPage(w, i) {
       : `<div class="description">${para(w.description, 'Description to come.')}</div>` },
     { id: 'videos', label: 'More videos', preview: (w.videos || []).map((v) => v.title).join(' · '), html: (w.videos || []).map((v) => `<section class="episode"><h3 class="credit-block">${esc(v.title)}</h3>${embed({ title: v.title, video: v.video })}${v.text ? `<div class="description">${para(v.text)}</div>` : ''}</section>`).join('') },
     { id: 'links', label: 'Links', preview: (w.links || []).map((l) => l.label).join(' · '), html: linkList(w.links), anchor: true },
+    { id: 'curator', label: "Curator's note", preview: w.curatorNote, html: w.curatorNote ? `<section class="curator-note"><h2>Curator's note</h2>${para(w.curatorNote)}</section>` : '' },
     { id: 'credits', label: 'Credits', preview: (w.credits || []).join(' · '), html: creditsHtml },
     { id: 'specs', label: 'Technical specs', preview: w.techSpecs, html: w.techSpecs ? `<section><h2>Technical specs</h2>${para(w.techSpecs)}</section>` : '' },
     { id: 'exhibitions', label: 'Exhibitions & screenings', preview: ex.map((e) => e.title).join(' · '), html: '' }, // shown beside the description
