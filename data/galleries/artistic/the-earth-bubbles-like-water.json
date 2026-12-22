@@ -23,6 +23,10 @@
     },
     {
       "layout": "block",
+      "block": "curator"
+    },
+    {
+      "layout": "block",
       "block": "credits"
     },
     {
