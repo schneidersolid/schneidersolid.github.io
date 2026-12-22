@@ -222,11 +222,22 @@ function workCard(w) {
 </li>`;
 }
 
+const MAIL_SCRIPT = `<script>
+document.querySelectorAll('.mail-link').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    location.href = 'mailto:' + atob(a.dataset.m).split('').reverse().join('');
+  });
+});
+</script>`;
+
 // the email shows only on the About & Contact page
 function contactLinks({ email = false } = {}) {
   const c = site.contact;
   const links = [
-    email && c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`,
+    // the address is stored encoded (base64 of the reversed address) and only
+    // decoded in the browser on click, so it never appears in the page source
+    email && c.emailCode && `<a href="#contact" class="mail-link" data-m="${esc(c.emailCode)}">Email</a>`,
     c.bandcamp && `<a href="${esc(c.bandcamp)}" rel="me noopener">Bandcamp</a>`,
     c.soundcloud && `<a href="${esc(c.soundcloud)}" rel="me noopener">SoundCloud</a>`,
     c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
@@ -1155,7 +1166,8 @@ ${
 <section id="contact">
   <h2>Contact</h2>
   <p>${contactLinks({ email: true }) || '<span class="todo">Contact links to come.</span>'}</p>
-</section>`;
+</section>
+${site.contact.emailCode ? MAIL_SCRIPT : ''}`;
 }
 
 // ---------- build ----------
