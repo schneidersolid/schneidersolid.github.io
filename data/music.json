@@ -18,6 +18,10 @@
   ],
   "listen": [
     {
+      "label": "Bandcamp",
+      "url": "https://schneidersolid.bandcamp.com/"
+    },
+    {
       "label": "SoundCloud",
       "url": "https://soundcloud.com/alisa-schneider"
     },
