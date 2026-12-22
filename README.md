@@ -14,7 +14,7 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 | `data/works.json` | Artistic works, formats, the ВАСЯRUN block | Artistic index, project pages, homepage right half, thread pages |
 | `data/exhibitions.json` | Exhibitions & screenings (`id`, `title`, `year`, `venue`, `city`, `curator`, `link`) | Project pages (by `id` in a work's `exhibitions`), About |
 | `data/threads.json` | The three threads | Homepage strip, thread pages, tags |
-| `data/site.json` | Name, intro sentences, method text, bio, CV paths (download links on Production and Artistic pages), contact links | Everywhere |
+| `data/site.json` | Name, intro sentences, method text, bio, CV paths (download links on Production and Artistic pages), contact links (`emailCode` = the address reversed, then base64-encoded, so it never sits in the repo or page source as plain text) | Everywhere |
 
 - Search engines: `build.mjs` writes `sitemap.xml`, `robots.txt` and each page's title, description and link preview from the same data. In `data/site.json`: `url` (the site's address, change it if you get your own domain), `homeTitle`, `description`, `seo` (descriptions of the two section pages), `shareImage` (link preview picture for pages without their own) and `googleVerification` (the code from Google Search Console).
 - `visible: false` hides an item without deleting it.
