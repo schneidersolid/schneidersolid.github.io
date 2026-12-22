@@ -586,7 +586,7 @@
       "noPage": true
     },
     {
-      "title": "Irish Film Festival Moscow",
+      "title": "Irish Week",
       "italic": false,
       "role": "Programmer, producer",
       "years": "2014–2015",
@@ -599,8 +599,8 @@
       "threads": [],
       "featured": false,
       "visible": true,
-      "format": "Film festival",
-      "description": "Award-winning Irish features and comedy, part of Russia's largest Irish arts festival (15,000+ visitors).",
+      "format": "Arts festival",
+      "description": "Russia's largest Irish arts festival (15,000+ visitors), including the Irish Film Festival Moscow and the Ticket to Dublin music festival.",
       "noPage": true
     }
   ]
