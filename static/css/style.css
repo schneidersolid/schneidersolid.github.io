@@ -718,6 +718,9 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 .vb:hover .vb-bar, .vb-paused .vb-bar, .vb-bar:focus-within { opacity: 1; }
 .vb-bar button { background: none; border: 0; padding: 0.2rem 0; color: #fff; cursor: pointer; font-size: 11px; }
 .vb-play::before { content: "▶"; }
+.vb-bar svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.vb-mute, .vb-full { opacity: 0.85; }
+.vb-mute:hover, .vb-full:hover { opacity: 1; }
 .vb:not(.vb-paused) .vb-play::before { content: "❚❚"; letter-spacing: -1px; }
 .vb-track { flex: 1; height: 13px; display: flex; align-items: center; cursor: pointer; }
 .vb-track::before { content: ""; position: absolute; }
