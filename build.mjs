@@ -72,7 +72,8 @@ const para = (text, fallback) =>
 
 const creditTitle = (c) => {
   const t = c.italic ? `<em>${esc(c.title)}</em>` : esc(c.title);
-  return c.slug ? `<a href="/production/${c.slug}/">${t}</a>` : t;
+  // an item without its own page links straight to its outside link, if it has one
+  return c.slug ? `<a href="/production/${c.slug}/">${t}</a>` : c.link ? `<a href="${esc(c.link)}" rel="noopener">${t}</a>` : t;
 };
 const threadTags = (slugs) =>
   slugs.length

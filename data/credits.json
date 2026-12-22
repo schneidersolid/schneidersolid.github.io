@@ -500,7 +500,7 @@
       "group": "Editorial",
       "platform": "",
       "director": "",
-      "keyFact": "",
+      "keyFact": "Spring 2013 European tour with Dracula Lewis and Deep Magic",
       "link": "https://sunaraw.bandcamp.com/album/live-roma",
       "linkLabel": "Live ROMA on Bandcamp",
       "threads": [
@@ -512,7 +512,8 @@
       "description": "A zine from Sun Araw's spring 2013 European tour with Dracula Lewis and Deep Magic: photographs from the road, released alongside Live ROMA, the album recorded on the same tour.",
       "credits": [
         "Photography and design: Alisa Lyudinshina"
-      ]
+      ],
+      "noPage": true
     },
     {
       "title": "Beat Film Festival",
