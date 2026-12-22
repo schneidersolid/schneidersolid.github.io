@@ -218,12 +218,12 @@ function contactLinks({ email = false } = {}) {
   const c = site.contact;
   const links = [
     email && c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`,
-    c.linkedin && `<a href="${esc(c.linkedin)}" rel="me noopener">LinkedIn</a>`,
-    c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
-    c.vimeo && `<a href="${esc(c.vimeo)}" rel="me noopener">Vimeo</a>`,
-    c.soundcloud && `<a href="${esc(c.soundcloud)}" rel="me noopener">SoundCloud</a>`,
-    c.instagram && `<a href="${esc(c.instagram)}" rel="me noopener">Instagram</a>`,
     c.bandcamp && `<a href="${esc(c.bandcamp)}" rel="me noopener">Bandcamp</a>`,
+    c.soundcloud && `<a href="${esc(c.soundcloud)}" rel="me noopener">SoundCloud</a>`,
+    c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
+    c.instagram && `<a href="${esc(c.instagram)}" rel="me noopener">Instagram</a>`,
+    c.linkedin && `<a href="${esc(c.linkedin)}" rel="me noopener">LinkedIn</a>`,
+    c.vimeo && `<a href="${esc(c.vimeo)}" rel="me noopener">Vimeo</a>`,
   ].filter(Boolean);
   return links.join(' · ');
 }
