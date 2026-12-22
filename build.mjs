@@ -127,9 +127,16 @@ function tile(w) {
   </a>
 </li>`;
 }
+const VB_ICON = {
+  sound: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9"/></svg>',
+  muted: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 6l4 4M15 6l-4 4"/></svg>',
+  full: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>',
+  exit: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>',
+};
 // Vimeo players without Vimeo's own buttons: a quiet play button, progress bar, time, sound and full screen
 const VIMEO_SCRIPT = `<script>
 (() => {
+  const ICON = ${JSON.stringify(VB_ICON)};
   const frames = [...document.querySelectorAll('iframe[src*="player.vimeo.com"][src*="controls=0"]')];
   if (!frames.length) return;
   const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
@@ -143,7 +150,7 @@ const VIMEO_SCRIPT = `<script>
     ui.innerHTML = '<button type="button" class="vb-hit" aria-label="Play"></button><span class="vb-big" aria-hidden="true"></span>'
       + '<div class="vb-bar"><button type="button" class="vb-play" aria-label="Play"></button>'
       + '<div class="vb-track"><span class="vb-fill"></span></div><span class="vb-time">0:00</span>'
-      + '<button type="button" class="vb-mute" aria-label="Mute">sound</button><button type="button" class="vb-full" aria-label="Full screen">full</button></div>';
+      + '<button type="button" class="vb-mute" aria-label="Mute">' + ICON.sound + '</button><button type="button" class="vb-full" aria-label="Full screen">' + ICON.full + '</button></div>';
     box.appendChild(ui);
     const p = new Vimeo.Player(f);
     let dur = 0, playing = false;
@@ -163,7 +170,9 @@ const VIMEO_SCRIPT = `<script>
       if (dur) p.setCurrentTime(dur * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
     });
     const mute = ui.querySelector('.vb-mute');
-    mute.addEventListener('click', () => p.getMuted().then((m) => { p.setMuted(!m); mute.textContent = m ? 'sound' : 'muted'; }));
+    mute.addEventListener('click', () => p.getMuted().then((m) => { p.setMuted(!m); mute.innerHTML = m ? ICON.sound : ICON.muted; mute.setAttribute('aria-label', m ? 'Mute' : 'Unmute'); }));
+    const full = ui.querySelector('.vb-full');
+    document.addEventListener('fullscreenchange', () => { const on = document.fullscreenElement === box; full.innerHTML = on ? ICON.exit : ICON.full; full.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); });
     ui.querySelector('.vb-full').addEventListener('click', () => {
       if (document.fullscreenElement) document.exitFullscreen();
       else (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
