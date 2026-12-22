@@ -212,10 +212,11 @@ function workCard(w) {
 </li>`;
 }
 
-function contactLinks() {
+// the email shows only on the About & Contact page
+function contactLinks({ email = false } = {}) {
   const c = site.contact;
   const links = [
-    c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`,
+    email && c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`,
     c.linkedin && `<a href="${esc(c.linkedin)}" rel="me noopener">LinkedIn</a>`,
     c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
     c.vimeo && `<a href="${esc(c.vimeo)}" rel="me noopener">Vimeo</a>`,
@@ -404,7 +405,7 @@ function production() {
   return `<h1>${esc(P.title)}</h1>
 ${P.method ? `<div class="method">${para(P.method)}</div>
 ` : ''}${blocks}
-<p class="section-foot">${cvLink(P.cv, 'Download CV — Production & Research')}${site.contact.email ? ` <span>Contact: <a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></span>` : ''}</p>`;
+<p class="section-foot">${cvLink(P.cv, 'Download CV — Production & Research')}</p>`;
 }
 
 // ---------- artistic index ----------
@@ -1055,7 +1056,7 @@ ${
 }
 <section id="contact">
   <h2>Contact</h2>
-  <p>${contactLinks() || '<span class="todo">Contact links to come.</span>'}</p>
+  <p>${contactLinks({ email: true }) || '<span class="todo">Contact links to come.</span>'}</p>
 </section>`;
 }
 
