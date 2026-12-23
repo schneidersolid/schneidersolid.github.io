@@ -1,6 +1,27 @@
 {
   "rows": [
     {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
       "layout": "slides",
       "aspect": "16:9",
       "fit": "crop",
@@ -27,6 +48,14 @@
           "caption": "Cable ride near Krasnoyarsk"
         }
       ]
+    },
+    {
+      "layout": "block",
+      "block": "keyfact"
+    },
+    {
+      "layout": "block",
+      "block": "credits"
     }
   ]
 }
