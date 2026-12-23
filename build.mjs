@@ -593,10 +593,11 @@ const YT_CLEAN = 'rel=0&iv_load_policy=3&playsinline=1';
 
 // YouTube: first a cover (the video's own still or the page's chosen still) with the same thin play button as the
 // Vimeo players, so no YouTube title bar or channel name shows; a click swaps in the player, already playing
+// (a video without an HD cover gets YouTube's grey 120 px placeholder, which loads without an error: use the smaller cover)
 const ytCover = (id, title, still = '', extra = '') => {
   const img = still ? `/${esc(still)}` : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
   const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&${extra}${YT_CLEAN}`;
-  return `<div class="yt-cover" data-src="${esc(src)}" data-title="${esc(title)}"><img src="${img}" alt="" loading="lazy" decoding="async" onerror="if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}"><button type="button" class="yt-play" aria-label="Play video: ${esc(title)}"></button></div>`;
+  return `<div class="yt-cover" data-src="${esc(src)}" data-title="${esc(title)}"><img src="${img}" alt="" loading="lazy" decoding="async" onerror="if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}" onload="if(this.naturalWidth===120&&this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}"><button type="button" class="yt-play" aria-label="Play video: ${esc(title)}"></button></div>`;
 };
 
 function embed(w) {
@@ -1184,7 +1185,7 @@ if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.
 {
   const list = productionOrder();
   const productionImage = (c) => c.still || findImage('production', c.slug) || (ytId(c.video) ? `https://i.ytimg.com/vi/${ytId(c.video)}/hqdefault.jpg` : '');
-  list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', url: `/production/${c.slug}/`, image: productionImage(c), body: pp.body, stage: pp.stage, voice: 'production', description: c.description })); });
+  list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', url: `/production/${c.slug}/`, image: productionImage(c), body: pp.body, stage: pp.stage, voice: 'production', description: c.seo || c.description })); });
 }
 // old production URLs keep working after a rename
 credits.forEach((c) => (c.oldSlugs || []).forEach((o) => write(`/production/${o}/`, `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/production/${c.slug}/"><link rel="canonical" href="${abs(`/production/${c.slug}/`)}"><title>${esc(c.title)}</title>`)));

@@ -17,6 +17,7 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 | `data/site.json` | Name, intro sentences, method text, bio, CV paths (download links on Production and Artistic pages), contact links (`emailCode` = the address reversed, then base64-encoded, so it never sits in the repo or page source as plain text) | Everywhere |
 
 - Search engines: `build.mjs` writes `sitemap.xml`, `robots.txt` and each page's title, description and link preview from the same data. In `data/site.json`: `url` (the site's address, change it if you get your own domain), `homeTitle`, `description`, `seo` (descriptions of the two section pages), `shareImage` (link preview picture for pages without their own) and `googleVerification` (the code from Google Search Console).
+- A credit in `credits.json` can have its own `seo` line for search engines; otherwise its description is used.
 - `visible: false` hides an item without deleting it.
 - `featured: true` puts an item on the homepage. Keep exactly three per side; the build shows only the first three.
 - Empty fields are simply left out of the page. Empty text that the page needs shows a grey placeholder.
