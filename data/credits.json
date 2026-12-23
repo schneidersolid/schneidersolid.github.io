@@ -494,7 +494,7 @@
     {
       "title": "The Storytellers × British Council",
       "italic": false,
-      "role": "",
+      "role": "Producer",
       "years": "2016",
       "sortYear": 2016,
       "group": "Editorial",
@@ -515,10 +515,11 @@
         }
       ],
       "credits": [
-        "Artists: Andrew Dickson, Joe Dunthorne, Alisa Ganieva, Konstantin Milchin, Francesca Panetta, Gruff Rhys",
+        "Featuring: Andrew Dickson, Joe Dunthorne, Alisa Ganieva, Konstantin Milchin, Francesca Panetta, Gruff Rhys",
+        "Producer: Alisa Lyudinshina",
         "Creative producer: Francesca Panetta",
-        "Cinematography: Arseny Khachaturyan",
-        "Photography: Max Avdeev",
+        "Director of photography: Arseny Khachaturyan",
+        "Photographer: Max Avdeev",
         "Partner: British Council",
         "Publisher: INRUSSIA"
       ]
