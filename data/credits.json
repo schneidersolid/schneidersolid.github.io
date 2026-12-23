@@ -492,6 +492,38 @@
       ]
     },
     {
+      "title": "The Storytellers × British Council",
+      "italic": false,
+      "role": "",
+      "years": "2016",
+      "sortYear": 2016,
+      "group": "Editorial",
+      "platform": "INRUSSIA",
+      "director": "",
+      "keyFact": "Six artists, five cities, 4,000 km on the Trans-Siberian Railway",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Web documentary",
+      "description": "Six British and Russian artists cross Russia on the Trans-Siberian Railway, writing music, fiction and poetry along the way. In two weeks they travel 4,000 kilometres through five cities: Moscow, Kazan, Yekaterinburg, Novosibirsk and Krasnoyarsk.\n\nThe Storytellers is the web documentary of that journey, bringing together film, photo essays and original texts. It draws on Walter Benjamin's essay of the same name and is produced with INRUSSIA for TransLit, the British Council's travelling residency in the UK–Russia Year of Language and Literature 2016.\n\nPresented at the London Book Fair in March 2017, with Joe Dunthorne, Andrew Dickson and Alisa Ganieva in conversation with Doug Wallace.",
+      "video": "https://www.youtube.com/watch?v=BZsUo1KuMWU",
+      "links": [
+        {
+          "label": "The Moscow Times on the journey",
+          "url": "https://www.themoscowtimes.com/2016/11/17/a-train-east-creative-responses-from-the-trans-siberian-railway-a56188"
+        }
+      ],
+      "credits": [
+        "Artists: Andrew Dickson, Joe Dunthorne, Alisa Ganieva, Konstantin Milchin, Francesca Panetta, Gruff Rhys",
+        "Creative producer: Francesca Panetta",
+        "Cinematography: Arseny Khachaturyan",
+        "Photography: Max Avdeev",
+        "Partner: British Council",
+        "Publisher: INRUSSIA"
+      ]
+    },
+    {
       "title": "Sun Araw European Tour Zine",
       "italic": true,
       "role": "Photographer, designer",
