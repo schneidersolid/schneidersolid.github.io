@@ -1,9 +1,10 @@
 {
   "rows": [
     {
-      "layout": "grid",
-      "columns": 2,
+      "layout": "slides",
       "aspect": "16:9",
+      "fit": "crop",
+      "width": 80,
       "items": [
         {
           "url": "https://www.youtube.com/watch?v=zJc3Xplb-6A",
