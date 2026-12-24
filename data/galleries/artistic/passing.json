@@ -33,13 +33,25 @@
       "block": "specs"
     },
     {
-      "layout": "left",
+      "layout": "slides",
       "width": 75,
       "items": [
         {
-          "file": "img-7355.jpg"
+          "file": "img-7355.jpg",
+          "caption": "Installation view"
+        },
+        {
+          "file": "installation-view-2.jpg",
+          "caption": "Installation view"
+        },
+        {
+          "file": "installation-view-3.jpg",
+          "caption": "Installation view"
         }
-      ]
+      ],
+      "aspect": "16:9",
+      "above": "l",
+      "below": "l"
     },
     {
       "layout": "block",
