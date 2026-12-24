@@ -45,7 +45,8 @@
           "file": "mv5bymexzdhhywytyzkzoc00njzjlthkogmtyte5nja2zme1y2jmxkeyxkfqcgc-v1.jpg"
         }
       ],
-      "aspect": "3:2"
+      "aspect": "3:2",
+      "width": 75
     },
     {
       "layout": "block",

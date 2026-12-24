@@ -406,6 +406,9 @@ main section > ul > li { padding: 0.15rem 0; }
    space above and below (set per block in the page editor), and the two simply add up */
 .page-flow { display: flex; flex-direction: column; width: min(calc(100vw - 2 * var(--gap)), calc(var(--max-width) - 2 * var(--gap))); }
 .page-flow > .page-block { max-width: 56rem; }
+/* videos and players are 75% of the page width, in line with the photo galleries, unless the page editor sets another width */
+.page-flow > .page-block:has(.embed):not([data-w]) { width: 75%; max-width: none; }
+@media (max-width: 720px) { .page-flow > .page-block:has(.embed):not([data-w]) { width: 100%; } }
 .page-flow .gallery { width: 100%; }
 /* a width chosen in the page editor: a share of the page width, sitting left, centre or right */
 .page-flow [data-w] { width: var(--w); max-width: none; }

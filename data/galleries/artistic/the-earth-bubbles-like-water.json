@@ -11,7 +11,7 @@
     {
       "layout": "block",
       "block": "video",
-      "width": 70
+      "width": 75
     },
     {
       "layout": "block",
@@ -44,8 +44,8 @@
           "file": "whatsapp-image-2024-04-14-at-13-02-19.jpg"
         }
       ],
-      "aspect": "16:9",
-      "width": 80
+      "aspect": "3:2",
+      "width": 75
     },
     {
       "layout": "block",
