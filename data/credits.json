@@ -210,8 +210,9 @@
       "video": "https://www.youtube.com/watch?v=OSMI0PTyq-o",
       "links": [
         {
-          "label": "Website",
-          "url": "https://generationp.themoscowtimes.com/"
+          "label": "Visit the website",
+          "url": "https://generationp.themoscowtimes.com/",
+          "button": true
         },
         {
           "label": "Watch trailer",
@@ -488,7 +489,8 @@
       "links": [
         {
           "label": "Geometry of Now on syg.ma",
-          "url": "https://syg.ma/tags/%20geometry%20of%20now"
+          "url": "https://syg.ma/tags/%20geometry%20of%20now",
+          "button": true
         }
       ],
       "credits": [
@@ -570,7 +572,8 @@
       "links": [
         {
           "label": "Hosting the Inhuman on syg.ma",
-          "url": "https://syg.ma/hosting-the-inhuman"
+          "url": "https://syg.ma/hosting-the-inhuman",
+          "button": true
         }
       ],
       "credits": [

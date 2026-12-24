@@ -1047,12 +1047,12 @@ function mixList(mixes = []) {
 </script>`;
 }
 
+// Text links in one line; those marked `button: true` (a project's own website) stand above them as framed buttons.
 function linkList(links = []) {
-  return links.length
-    ? `<p class="ext-links">${links.map((l) => l.button
-      ? `<a class="link-button" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
-      : `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`
-    : '';
+  const button = (l) => `<a class="link-button" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`;
+  const text = (l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`;
+  const line = (items, sep) => (items.length ? `<p class="ext-links">${items.join(sep)}</p>` : '');
+  return line(links.filter((l) => l.button).map(button), ' ') + line(links.filter((l) => !l.button).map(text), ' · ');
 }
 
 function collectivePage(c) {
