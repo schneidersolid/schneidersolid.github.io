@@ -213,14 +213,12 @@
           "label": "Visit the website",
           "url": "https://generationp.themoscowtimes.com/",
           "button": true
-        },
+        }
+      ],
+      "episodes": [
         {
-          "label": "Watch trailer",
-          "url": "https://www.youtube.com/watch?v=y74HFwKkzos"
-        },
-        {
-          "label": "Watch Generation P",
-          "url": "https://www.youtube.com/watch?v=OSMI0PTyq-o"
+          "title": "Trailer",
+          "video": "https://www.youtube.com/watch?v=y74HFwKkzos"
         }
       ],
       "credits": [
@@ -262,7 +260,8 @@
       "platform": "Boiler Room & Ballantine's",
       "director": "Ramone Anderson; Sonny Walters",
       "keyFact": "",
-      "link": "https://www.youtube.com/watch?v=BOSfGkzHMRA",
+      "link": "",
+      "video": "https://www.youtube.com/watch?v=BOSfGkzHMRA",
       "threads": [
         "music-sound-culture"
       ],
@@ -294,7 +293,8 @@
       "platform": "",
       "director": "Sasha Voronov",
       "keyFact": "World premiere, Visions du Réel 2016",
-      "link": "https://vimeo.com/155573326",
+      "link": "",
+      "video": "https://vimeo.com/155573326",
       "threads": [
         "field-recording-place"
       ],
@@ -311,7 +311,6 @@
         "Director of photography: Ruslan Fedotov",
         "Production company: Stereotactic"
       ],
-      "linkLabel": "Trailer",
       "links": [
         {
           "label": "Feature in The Quietus",
@@ -668,7 +667,8 @@
       "platform": "Art Crime",
       "director": "Masha Kharitonova",
       "keyFact": "",
-      "link": "https://vimeo.com/152399883",
+      "link": "",
+      "video": "https://vimeo.com/152399883",
       "threads": [
         "music-sound-culture"
       ],
