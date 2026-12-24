@@ -458,7 +458,7 @@
       "group": "Editorial",
       "platform": "syg.ma",
       "director": "",
-      "keyFact": "Curated by Mark Fell for V-A-C Foundation · GES-2, Moscow",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
@@ -466,7 +466,7 @@
       "featured": false,
       "visible": true,
       "format": "Special media project",
-      "description": "Geometry of Now is a week of sound art, performance and listening curated by the British artist Mark Fell for V-A-C Foundation, opening GES-2, V-A-C's new home in a former Moscow power station (20–27 February 2017). Artists, composers and theorists explore sound as structure, space and social relation. Press: The Calvert Journal, Flash Art, The Moscow Times, Resident Advisor.\n\nIn the run-up to the opening, syg.ma produces a dedicated special project that builds the conversation around the festival: interviews with the participating artists, commissioned essays, and a mix series that carries the programme beyond the building.\n\nAs editor and producer, Alisa Lyudinshina commissions and edits the interviews and essays and produces the project.",
+      "description": "Geometry of Now is a week of sound art, performance and listening curated by the British artist Mark Fell for V-A-C Foundation, opening GES-2, V-A-C's new home in a former Moscow power station (20–27 February 2017). Artists, composers and theorists explore sound as structure, space and social relation. Press: The Calvert Journal, Flash Art, The Moscow Times, Resident Advisor.\n\nIn the run-up to the opening, syg.ma produces a dedicated special project that builds the conversation around the festival: interviews with the participating artists, commissioned essays, and a mix series that carries the programme beyond the building.\n\nAlisa Lyudinshina commissions, edits and photo edits the project, writes for it, and interviews Mark Fell.",
       "links": [
         {
           "label": "Geometry of Now on syg.ma",
@@ -474,8 +474,59 @@
         }
       ],
       "credits": [
-        "Editor, producer: Alisa Lyudinshina",
-        "Publisher: syg.ma"
+        "Producer, commissioning editor, writer, photo editor: Alisa Lyudinshina",
+        "Texts: Maria Gradova, Irina Kulik, Dmitry Mazurov, Andrei Popovsky, Oleg Sobolev, Andrey Parshikov, Andrey Shental, Pavel Milyakov, Danil Burygin, Andrey Morozov, Stanislav Sharifullin, Filipp Ilynsky, Evgeny Bylina, Artur Kuzmin, Yury Katovsky",
+        "Publisher: Furqat Palvanzade"
+      ],
+      "mixes": [
+        {
+          "title": "Alexei Borisov",
+          "time": "29:26",
+          "url": "https://soundcloud.com/radiosygma/alexei-borisov-geometry-of-now-mix",
+          "cover": "https://i1.sndcdn.com/artworks-000197256736-q2yzab-t200x200.jpg"
+        },
+        {
+          "title": "Sergey Kasich",
+          "time": "68:38",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-sergey-kasich",
+          "cover": "https://i1.sndcdn.com/artworks-000197707542-na87h2-t200x200.jpg"
+        },
+        {
+          "title": "kurvenschreiber",
+          "time": "49:18",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-kurvenschreiber",
+          "cover": "https://i1.sndcdn.com/artworks-000199518063-mjqx71-t200x200.jpg"
+        },
+        {
+          "title": "Gleb Glonti",
+          "time": "29:20",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-gleb-glonti",
+          "cover": "https://i1.sndcdn.com/artworks-000200416948-vje3bk-t200x200.jpg"
+        },
+        {
+          "title": "Boris Shershenkov et al.",
+          "time": "31:05",
+          "url": "https://soundcloud.com/radiosygma/shershenkov-et-al-collaborative-mix",
+          "cover": "https://i1.sndcdn.com/artworks-000201790364-dhefq2-t200x200.jpg"
+        },
+        {
+          "title": "nerest",
+          "time": "50:43",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-nerest",
+          "cover": "https://i1.sndcdn.com/artworks-000202330979-itf2yt-t200x200.jpg"
+        },
+        {
+          "title": "Dmitry Mazurov",
+          "time": "52:24",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-dmitry-mazurov",
+          "cover": "https://i1.sndcdn.com/artworks-000207710296-x226ny-t200x200.jpg"
+        },
+        {
+          "title": "KP Transmission",
+          "time": "23:28",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-kp-transmission",
+          "cover": "https://i1.sndcdn.com/artworks-000209043471-fiqlto-t200x200.jpg"
+        }
       ]
     },
     {
