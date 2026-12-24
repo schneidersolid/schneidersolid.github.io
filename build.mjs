@@ -762,8 +762,8 @@ function galleryItem(key, it, { aspect = '', eager = false } = {}) {
     const src = embedSrc(it.url);
     if (!src) return '';
     const ytv = src.includes('youtube-nocookie') ? src.match(/embed\/([\w-]+)/)[1] : '';
-    if (ytv) return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media">${ytCover(ytv, it.caption || 'Video', '', 'enablejsapi=1&')}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
-    return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media"><iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(it.caption || 'Video')}"></iframe></div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+    if (ytv) return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media">${ytCover(ytv, it.title || it.caption || 'Video', '', 'enablejsapi=1&')}</div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
+    return `<figure class="g-item g-embed" style="--r:1.7778;${aspect ? `--a:${aspect};` : ''}"><div class="g-media"><iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(it.title || it.caption || 'Video')}"></iframe></div>${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}</figure>`;
   }
   const rel = `images/gallery/${key}/${it.file}`;
   if (!existsSync(join('static', rel))) return '';
@@ -845,6 +845,7 @@ function pageBody(key, blocks) {
       const b = byId[r.block];
       if (!b || r.hidden || !b.html) return;
       flush();
+      if (b.html.includes(' data-slides')) slides = true;
       const x = boxAttrs(r);
       out.push(`<div class="page-block flow-item${x.bleed}" data-g-row="${i}"${x.attrs}${styleAttr(x.css)}>${b.html}</div>`);
       return;
@@ -913,6 +914,7 @@ document.querySelectorAll('[data-slides]').forEach((row) => {
   const track = row.querySelector('.g-items');
   const n = track.children.length;
   const count = row.querySelector('.g-count');
+  const texts = row.querySelectorAll('.g-text-slide');
   const at = () => Math.round(track.scrollLeft / track.clientWidth);
   const go = (k) => track.scrollTo({ left: ((k + n) % n) * track.clientWidth, behavior: 'smooth' });
   row.querySelector('.g-prev')?.addEventListener('click', () => go(at() - 1));
@@ -926,11 +928,31 @@ document.querySelectorAll('[data-slides]').forEach((row) => {
     const f = track.children[shown]?.querySelector('iframe');
     if (f) { f.contentWindow.postMessage('{"method":"pause"}', '*'); f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); }
     shown = at();
+    texts.forEach((t, k) => t.classList.toggle('on', k === shown));
   }, { passive: true });
 });
 </script>`;
 
 // ---------- production work page ----------
+// Episodes run down the page, each with its heading, player and text. Those marked `"slideshow": true`
+// share one slideshow instead: the heading and text under the arrows change with the video.
+function episodeList(episodes = []) {
+  const intro = (e) => (e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : '');
+  const text = (e) => `<h3 class="credit-block">${esc(e.title)}</h3>${e.text ? `<div class="description">${para(e.text)}</div>` : ''}`;
+  const slides = episodes.filter((e) => e.slideshow && embedSrc(e.video));
+  if (slides.length < 2) slides.length = 0;
+  return episodes.map((e) => {
+    if (!slides.includes(e)) return `${intro(e)}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
+    if (e !== slides[0]) return '';
+    const players = slides.map((x) => galleryItem('', { url: x.video, title: x.title }, { aspect: '16 / 9' })).join('');
+    return `${slides.map(intro).join('')}<section class="episode gl-slides g-players" data-slides>
+    <div class="g-track"><div class="g-items" tabindex="0" aria-label="Video slideshow">${players}</div><button class="g-prev" aria-label="Previous video">←</button><button class="g-next" aria-label="Next video">→</button></div>
+    <p class="g-count">1 / ${slides.length}</p>
+    <div class="g-texts" aria-live="polite">${slides.map((x, k) => `<div class="g-text-slide${k ? '' : ' on'}">${text(x)}</div>`).join('')}</div>
+  </section>`;
+  }).join('');
+}
+
 const productionOrder = () => {
   const out = [];
   groups.forEach((g) => credits.filter((c) => c.group === g && !c.page && !c.noPage).sort((a, b) => b.sortYear - a.sortYear).forEach((c) => out.push(c)));
@@ -959,7 +981,7 @@ function productionPage(c, i, list) {
     { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) },
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
-    { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: (c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('') },
+    { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: episodeList(c.episodes) },
     { id: 'mixes', label: 'Mixes', preview: (c.mixes || []).map((m) => m.title).join(' · '), html: mixList(c.mixes) },
     { id: 'keyfact', label: 'Key fact', preview: c.keyFact, html: c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : '', anchor: true },
     { id: 'credits', label: 'Credits', preview: c.creditBlocks ? c.creditBlocks.map((b) => b.heading).join(' · ') : (c.credits || []).join(' · '), html: c.creditBlocks

@@ -105,6 +105,23 @@
       "video": "https://www.youtube.com/watch?v=Awc5Y7j1pzk"
     },
     {
+      "title": "Daniel Auerbach",
+      "italic": true,
+      "role": "Distribution manager",
+      "years": "2023",
+      "sortYear": 2023,
+      "group": "Documentary & Film",
+      "platform": "",
+      "director": "David Volach",
+      "keyFact": "Best Israeli Feature, Jerusalem Film Festival 2023",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Feature film",
+      "noPage": true
+    },
+    {
       "title": "The Human Factor",
       "italic": true,
       "role": "Production manager",
@@ -169,14 +186,14 @@
       "group": "Editorial",
       "platform": "The Moscow Times",
       "director": "",
-      "keyFact": "18 cities, from Kaliningrad to Vladivostok",
+      "keyFact": "Web documentary: 18 cities, from Kaliningrad to Vladivostok",
       "link": "",
       "threads": [
         "archive-memory"
       ],
       "featured": false,
       "visible": true,
-      "format": "Special media project and campaign",
+      "format": "Web documentary",
       "description": "A nationwide web documentary for The Moscow Times about Generation P: 18 young Russians born at the start of Vladimir Putin's rule, who have never known another leader. They talk about their memories of the past, their view of the present and their hopes for the future, filmed from Kaliningrad to Vladivostok and Vladikavkaz.\n\nAlisa Lyudinshina leads nationwide casting and interviews and manages a distributed crew filming simultaneously in 18 cities across Russia.",
       "video": "https://www.youtube.com/watch?v=OSMI0PTyq-o",
       "links": [
@@ -230,7 +247,7 @@
       "sortYear": 2017,
       "group": "Documentary & Film",
       "platform": "Boiler Room & Ballantine's",
-      "director": "Sonny Walters",
+      "director": "Ramone Anderson; Sonny Walters",
       "keyFact": "",
       "link": "https://www.youtube.com/watch?v=BOSfGkzHMRA",
       "threads": [
@@ -240,28 +257,14 @@
       "visible": true,
       "format": "Documentary series",
       "description": "For Ballantine's True Music, Boiler Room follows Maya Jane Coles to Moscow. Alongside her set, a behind-the-scenes film profiles Nikita Zabelin, founder of Techno Makes Sense, his work at ARMA17 and his collaboration with Coles.",
-      "creditBlocks": [
-        {
-          "heading": "Moscow episode",
-          "lines": [
-            "Director: Ramone Anderson",
-            "Producer: Diogo Lopes",
-            "Production manager: Alisa Lyudinshina",
-            "Director of photography: Nathan Greenwood",
-            "Sound recordist: Ivan Merkulov",
-            "Editor: Nathan Greenwood",
-            "Sound mix: Juraj Rutsek"
-          ]
-        },
-        {
-          "heading": "Nikita Zabelin: Behind the Scenes",
-          "lines": [
-            "Director: Sonny Walters",
-            "Series producer: Diogo Lopes",
-            "Editor: Nathan Greenwood",
-            "Sound recordist: Ivan Merkulov"
-          ]
-        }
+      "credits": [
+        "Directors: Ramone Anderson, Sonny Walters",
+        "Producer: Diogo Lopes",
+        "Production manager: Alisa Lyudinshina",
+        "Director of photography: Nathan Greenwood",
+        "Sound recordist: Ivan Merkulov",
+        "Editor: Nathan Greenwood",
+        "Sound mix: Juraj Rutsek"
       ],
       "slug": "maya-jane-coles-true-music",
       "oldSlugs": [
@@ -346,7 +349,7 @@
       "sortYear": 2016,
       "group": "TV & Broadcast",
       "platform": "Boiler Room",
-      "director": "Timothy George Kelly; Zoya Bassi",
+      "director": "Zoya Bassi",
       "keyFact": "1,500 guests · 500,000 live-stream viewers",
       "link": "",
       "threads": [
@@ -364,17 +367,20 @@
         {
           "title": "Part 1: YungRussia",
           "video": "https://www.youtube.com/watch?v=ANlS9IdRVb0",
+          "slideshow": true,
           "text": "The first film in the Future Shift documentary series meets the artists behind YungRussia, one of Russia's most vital collectives.",
           "intro": "Alongside the event, a digital platform presented a series of short documentaries, one for each community on the bill. Together they trace how the internet carried a generation of very young musicians to a sudden, nationwide following."
         },
         {
           "title": "Part 2: Hyperboloid",
           "video": "https://www.youtube.com/watch?v=2GMNXrnaGM0",
+          "slideshow": true,
           "text": "The second film in the series goes behind Moscow’s Hyperboloid Records. Pixelord, Dmitry Garin, Sergey Saburov and Summer of Haze talk about how the internet shaped their rise to the forefront of Russia’s underground electronic scene."
         },
         {
           "title": "Part 3: より多くの愛",
           "video": "https://www.youtube.com/watch?v=4Q7v2UBerGs",
+          "slideshow": true,
           "text": "The third film, made with adidas Originals, meets the people behind the Moscow-based experimental electronic community より多くの愛, known for their parties W17chøu7 (Witchout) and Skotoboynia (Slaughterhouse).\n\nTheir raves in Moscow’s industrial zones drew a huge following, with all the music made by the community’s own artists. Its bold style and unusual concepts brought wide recognition in Russia and beyond, and the parties grew into a distinctive scene of their own."
         }
       ],
