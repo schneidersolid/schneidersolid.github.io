@@ -86,10 +86,10 @@
           "heading": "Corridors of Power: Should America Police the World?, series (2024)",
           "lines": [
             "Director: Dror Moreh",
-            "Producers: Dror Moreh, Sol Goodman",
-            "Line producers: Jennie Amias, Alisa Lyudinshina",
             "Narrator: Meryl Streep",
             "Interviewees (selection): Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
+            "Producers: Dror Moreh, Sol Goodman",
+            "Line producers: Jennie Amias, Alisa Lyudinshina",
             "Director of photography: Kobi Zaig-Mendez",
             "Editors: Assaf Lapid, Tali Helter Shenkar",
             "Head of archival research: Alisa Lyudinshina",
@@ -120,14 +120,13 @@
       "description": "The inside story of America's thirty-year effort to broker peace between Israelis and Palestinians, told by the US mediators at the table: Dennis Ross, Martin Indyk, Aaron David Miller, Daniel Kurtzer, Robert Malley and Gamal Helal. From Oscar-nominated director Dror Moreh (The Gatekeepers), it plays less like a history lesson than a political thriller, measured in handshakes, red lines and lost chances.\n\nWorld premiere at Telluride 2019; AFI Fest, DOC NYC. Released by Sony Pictures Classics. Nominated for Best Film at the Hamptons International Film Festival and for the Diamond Award for Best Documentary at the Jerusalem Film Festival.\n\nAs production manager, Alisa Lyudinshina runs logistics, scheduling and budget for a documentary shot across several countries, coordinating crews, vendors and contractors on location.",
       "credits": [
         "Director: Dror Moreh",
-        "Featured Negotiators:",
-        "Dennis Ross, Martin Indyk, Gamal Helal, Aaron David Miller, Daniel Kurtzer, Robert Malley",
+        "Featured negotiators: Dennis Ross, Martin Indyk, Gamal Helal, Aaron David Miller, Daniel Kurtzer, Robert Malley",
         "Producers: Teddy Leifer, Dror Moreh",
         "Line producer: Sol Goodman",
+        "Production manager: Alisa Lyudinshina",
         "Director of photography: Kobi Zaig-Mendez",
         "Editor: Oron Adar",
         "Composer: Eugene Levitas",
-        "Production manager: Alisa Lyudinshina",
         "Distribution: Sony Pictures Classics",
         "Production companies: Rise Films, DMP Films"
       ],
@@ -328,8 +327,8 @@
         "Director: Alexander Dashenko",
         "Host: ST",
         "Judges: Ligalize, Smoky Mo, L'One, Noize MC, Dzhigan, Alexey Dymarsky, Ruslan Munnibaev",
-        "Music producers: DJ Nik-One, DJ Tactics",
         "Executive producer, creative producer: Alisa Lyudinshina",
+        "Music producers: DJ Nik-One, DJ Tactics",
         "Broadcaster: MTV Russia",
         "Production company: Stereotactic"
       ]
@@ -605,12 +604,12 @@
         }
       ],
       "credits": [
+        "Music: Art Crime",
         "Director: Masha Kharitonova",
         "Starring: Anastasia Ivanova",
         "Producer: Alisa Lyudinshina",
         "Director of photography: Evgeny Rodin",
-        "Colourist: Anna Sukhino-Khomenko",
-        "Music: Art Crime"
+        "Colourist: Anna Sukhino-Khomenko"
       ]
     },
     {
