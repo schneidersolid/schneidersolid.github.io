@@ -1049,7 +1049,9 @@ function mixList(mixes = []) {
 
 function linkList(links = []) {
   return links.length
-    ? `<p class="ext-links">${links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`
+    ? `<p class="ext-links">${links.map((l) => l.button
+      ? `<a class="link-button" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
+      : `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`
     : '';
 }
 

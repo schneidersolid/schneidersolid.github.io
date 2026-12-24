@@ -175,8 +175,9 @@
       "video": "https://www.youtube.com/watch?v=p99gCv5rqaM",
       "links": [
         {
-          "label": "Website",
-          "url": "https://mothersanddaughters.themoscowtimes.com/"
+          "label": "Visit the website",
+          "url": "https://mothersanddaughters.themoscowtimes.com/",
+          "button": true
         }
       ],
       "seo": "Three generations of women across four Russian families speak about work, marriage, love and life in contemporary Russia. Published by The Moscow Times amid a growing public debate over women's rights and domestic-violence legislation.",
