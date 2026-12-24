@@ -25,24 +25,27 @@
       "layout": "slides",
       "items": [
         {
-          "file": "m0a2313.jpg"
+          "file": "m0a2313.jpg",
+          "caption": "Installation view. Photo: Mor Arkadir"
         },
         {
-          "file": "m0a2302.jpg"
+          "file": "m0a2302.jpg",
+          "caption": "Installation view. Photo: Mor Arkadir"
         },
         {
-          "file": "m0a2384.jpg"
+          "file": "m0a2384.jpg",
+          "caption": "Installation view. Photo: Mor Arkadir"
         },
         {
-          "file": "m0a2317.jpg"
+          "file": "m0a2317.jpg",
+          "caption": "Installation view. Photo: Mor Arkadir"
         },
         {
           "file": "whatsapp-image-2024-04-14-at-13-02-19.jpg"
         }
       ],
       "aspect": "16:9",
-      "width": 80,
-      "caption": "Installation view. Photo: Elad Sarig"
+      "width": 80
     },
     {
       "layout": "block",
