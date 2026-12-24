@@ -452,13 +452,13 @@
     {
       "title": "Geometry of Now × syg.ma",
       "italic": false,
-      "role": "Editor, producer",
+      "role": "Producer, editor",
       "years": "2017",
       "sortYear": 2017,
       "group": "Editorial",
       "platform": "syg.ma",
       "director": "",
-      "keyFact": "Curated by Mark Fell for V-A-C Foundation · GES-2, Moscow",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
@@ -466,7 +466,7 @@
       "featured": false,
       "visible": true,
       "format": "Special media project",
-      "description": "Geometry of Now is a week of sound art, performance and listening curated by the British artist Mark Fell for V-A-C Foundation, opening GES-2, V-A-C's new home in a former Moscow power station (20–27 February 2017). Artists, composers and theorists explore sound as structure, space and social relation. Press: The Calvert Journal, Flash Art, The Moscow Times, Resident Advisor.\n\nIn the run-up to the opening, syg.ma produces a dedicated special project that builds the conversation around the festival: interviews with the participating artists, commissioned essays, and a mix series that carries the programme beyond the building.\n\nAs editor and producer, Alisa Lyudinshina commissions and edits the interviews and essays and produces the project.",
+      "description": "Jana Winderen lowers a hydrophone into the sea, and a wild cod swims up to look at her. Terre Thaemlitz argues that dance music is experimental by nature. Stephen O’Malley wants to use the resonance of an entire power station. In twenty long conversations, published in Russian, artists talk about how they listen, what still counts as an experiment, and where the club, the concert hall and the gallery meet.\n\nBeside the interviews are Maria Gradova’s history of the ANS, the Soviet synthesizer played by drawing on blackened glass and heard in Tarkovsky’s Solaris, Andrey Parshikov’s guide to queer music, and eight exclusive mixes.\n\nThe series is made around Geometry of Now, a week of sound art curated by Mark Fell for V-A-C Foundation at GES-2, a former power station in Moscow, in February 2017. It opens with Alisa Lyudinshina’s interview with Fell.",
       "links": [
         {
           "label": "Geometry of Now on syg.ma",
@@ -474,9 +474,62 @@
         }
       ],
       "credits": [
-        "Editor, producer: Alisa Lyudinshina",
-        "Publisher: syg.ma"
-      ]
+        "Interviews with: Oren Ambarchi, Alexei Borisov, Thomas Brinkmann, Theo Burt, Ivan Bushuev (nerest), CoH, crys cole, Equiknoxx, Errorsmith, Mark Fell, Gleb Glonti, Russell Haswell, Sergey Kasich, kurvenschreiber, Dmitry Mazurov, Stephen O’Malley, James Richards, Boris Shershenkov, Terre Thaemlitz, Keith Fullerton Whitman, Jana Winderen",
+        "Texts: Maria Gradova, Irina Kulik, Dmitry Mazurov, Andrei Popovsky, Oleg Sobolev, Andrey Parshikov, Andrey Shental, Pavel Milyakov, Danil Burygin, Andrey Morozov, Stanislav Sharifullin, Filipp Ilynsky, Evgeny Bylina, Artur Kuzmin, Yury Katovsky",
+        "Producer, editor: Alisa Lyudinshina",
+        "Publisher: Furqat Palvanzade"
+      ],
+      "mixes": [
+        {
+          "title": "Alexei Borisov",
+          "time": "29:26",
+          "url": "https://soundcloud.com/radiosygma/alexei-borisov-geometry-of-now-mix",
+          "cover": "https://i1.sndcdn.com/artworks-000197256736-q2yzab-t200x200.jpg"
+        },
+        {
+          "title": "Sergey Kasich",
+          "time": "68:38",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-sergey-kasich",
+          "cover": "https://i1.sndcdn.com/artworks-000197707542-na87h2-t200x200.jpg"
+        },
+        {
+          "title": "kurvenschreiber",
+          "time": "49:18",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-kurvenschreiber",
+          "cover": "https://i1.sndcdn.com/artworks-000199518063-mjqx71-t200x200.jpg"
+        },
+        {
+          "title": "Gleb Glonti",
+          "time": "29:20",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-gleb-glonti",
+          "cover": "https://i1.sndcdn.com/artworks-000200416948-vje3bk-t200x200.jpg"
+        },
+        {
+          "title": "Boris Shershenkov et al.",
+          "time": "31:05",
+          "url": "https://soundcloud.com/radiosygma/shershenkov-et-al-collaborative-mix",
+          "cover": "https://i1.sndcdn.com/artworks-000201790364-dhefq2-t200x200.jpg"
+        },
+        {
+          "title": "nerest",
+          "time": "50:43",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-nerest",
+          "cover": "https://i1.sndcdn.com/artworks-000202330979-itf2yt-t200x200.jpg"
+        },
+        {
+          "title": "Dmitry Mazurov",
+          "time": "52:24",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-dmitry-mazurov",
+          "cover": "https://i1.sndcdn.com/artworks-000207710296-x226ny-t200x200.jpg"
+        },
+        {
+          "title": "KP Transmission",
+          "time": "23:28",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-kp-transmission",
+          "cover": "https://i1.sndcdn.com/artworks-000209043471-fiqlto-t200x200.jpg"
+        }
+      ],
+      "seo": "Geometry of Now × syg.ma: twenty in-depth interviews with sound artists, a history of the Soviet ANS synthesizer and eight exclusive mixes. Producer, editor: Alisa Lyudinshina."
     },
     {
       "title": "Hosting the Inhuman × syg.ma",

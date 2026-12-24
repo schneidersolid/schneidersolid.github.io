@@ -954,6 +954,7 @@ function productionPage(c, i, list) {
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
     { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: (c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('') },
+    { id: 'mixes', label: 'Mixes', preview: (c.mixes || []).map((m) => m.title).join(' · '), html: mixList(c.mixes) },
     { id: 'keyfact', label: 'Key fact', preview: c.keyFact, html: c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : '', anchor: true },
     { id: 'credits', label: 'Credits', preview: c.creditBlocks ? c.creditBlocks.map((b) => b.heading).join(' · ') : (c.credits || []).join(' · '), html: c.creditBlocks
       ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
@@ -978,6 +979,54 @@ function productionPage(c, i, list) {
   </nav>
 </article>`;
   return { body, stage: stageOn };
+}
+
+// A list of separate SoundCloud mixes ({ title, time, url, cover }) in the look of the Music page's track list:
+// one hidden widget loads whichever mix is pressed. If the widget can't load, the button opens the mix on SoundCloud.
+function mixList(mixes = []) {
+  if (!mixes.length) return '';
+  const src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(mixes[0].url)}&auto_play=false&visual=false&hide_related=true`;
+  return `<section class="mixes sc-ready">
+  <h2>Exclusive mixes</h2>
+  <ol class="sc-list">${mixes.map((m) => `<li class="sc-track" data-url="${esc(m.url)}"><button type="button" class="sc-play" aria-label="Play ${esc(m.title)}"></button><span class="sc-art">${m.cover ? `<img src="${esc(m.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span><span class="sc-title">${esc(m.title)}</span><span class="sc-time">${esc(m.time)}</span><span class="sc-bar"><span></span></span></li>`).join('')}</ol>
+  <iframe class="sc-frame" src="${esc(src)}" allow="autoplay" title="SoundCloud player" tabindex="-1" aria-hidden="true"></iframe>
+</section>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(() => {
+  const box = document.querySelector('.mixes');
+  const rows = [...box.querySelectorAll('.sc-track')];
+  const w = window.SC && SC.Widget(box.querySelector('iframe'));
+  let cur = 0, ready = false;
+  const mark = (playing) => rows.forEach((li, j) => {
+    li.classList.toggle('on', j === cur);
+    li.classList.toggle('playing', j === cur && playing);
+    li.querySelector('.sc-play').setAttribute('aria-label', (j === cur && playing ? 'Pause ' : 'Play ') + li.querySelector('.sc-title').textContent);
+  });
+  rows.forEach((li, i) => {
+    li.querySelector('.sc-play').addEventListener('click', () => {
+      if (!ready) return window.open(li.dataset.url, '_blank', 'noopener');
+      if (cur === i) return w.toggle();
+      rows[cur].querySelector('.sc-bar span').style.width = 0;
+      cur = i;
+      mark(false);
+      w.load(li.dataset.url, { auto_play: true });
+    });
+    li.querySelector('.sc-bar').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      w.getDuration((d) => w.seekTo(d * (e.clientX - r.left) / r.width));
+    });
+  });
+  if (!w) return;
+  w.bind(SC.Widget.Events.READY, () => { ready = true; });
+  w.bind(SC.Widget.Events.PLAY, () => mark(true));
+  w.bind(SC.Widget.Events.PAUSE, () => mark(false));
+  w.bind(SC.Widget.Events.FINISH, () => mark(false));
+  w.bind(SC.Widget.Events.PLAY_PROGRESS, (e) => {
+    rows[cur].querySelector('.sc-bar span').style.width = (e.relativePosition * 100) + '%';
+  });
+})();
+</script>`;
 }
 
 function linkList(links = []) {
