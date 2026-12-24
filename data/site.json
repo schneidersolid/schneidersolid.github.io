@@ -36,7 +36,8 @@
     "bandcamp": "https://schneidersolid.bandcamp.com/"
   },
   "statistics": {
-    "goatcounter": ""
+    "googleAnalytics": "",
+    "ask": "europe"
   },
   "names": {
     "production": "Alisa Schneider",

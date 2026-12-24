@@ -750,3 +750,18 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 .more-arrow { font-size: 0.8rem; line-height: 1; }
 .more:hover { color: var(--text); }
 .more[hidden] { display: none; }
+
+/* visitor statistics: the cookie question and the footer link that reopens it */
+.cookie-ask {
+  position: fixed; z-index: 30; right: var(--gap); bottom: var(--gap); max-width: min(22rem, calc(100vw - 2 * var(--gap)));
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; padding: 1rem;
+  background: var(--bg); border: 1px solid var(--line-strong); font-family: var(--f-prod); font-size: var(--t); color: var(--soft);
+}
+.cookie-ask[hidden], .cookie-link[hidden] { display: none; }
+.cookie-ask p { margin: 0; flex-basis: 100%; }
+.cookie-ask button, .cookie-link button {
+  appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--text);
+  text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+}
+.cookie-link button { color: inherit; }
+.cookie-ask button:hover, .cookie-link button:hover { color: var(--accent); }
