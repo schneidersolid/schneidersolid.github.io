@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "video"
+    },
+    {
+      "layout": "block",
+      "block": "videos"
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "curator"
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    },
+    {
+      "layout": "block",
+      "block": "specs"
+    },
+    {
+      "layout": "block",
+      "block": "exhibitions"
+    },
+    {
+      "layout": "block",
+      "block": "related"
+    }
+  ]
+}
