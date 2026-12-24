@@ -122,6 +122,23 @@
       "noPage": true
     },
     {
+      "title": "The Masked Scammer",
+      "italic": true,
+      "role": "Archival research",
+      "years": "2022",
+      "sortYear": 2022,
+      "group": "Documentary & Film",
+      "platform": "Netflix",
+      "director": "Dominic Royer, Yagil Eizenberg",
+      "keyFact": "",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Documentary film",
+      "noPage": true
+    },
+    {
       "title": "The Human Factor",
       "italic": true,
       "role": "Production manager",
