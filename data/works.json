@@ -196,6 +196,43 @@
       ]
     },
     {
+      "slug": "1-4-km",
+      "title": "1.4 km",
+      "year": "2023–",
+      "sortYear": 2023,
+      "formats": [
+        "Audiovisual"
+      ],
+      "duration": "",
+      "description": "1.4 km is an ongoing artistic research project about a highway in Jaffa named after Heinrich Heine. The road becomes a collision point between Romantic poetry and urban modernity, Palestinian erasure and Jewish Enlightenment, the speed of horses and the horsepower of machines.\n\nThe video essay is part of this research.",
+      "audioEmbed": "",
+      "still": "",
+      "gallery": [],
+      "techSpecs": "",
+      "collaborators": [
+        "Elianna Renner",
+        "Idit Herman",
+        "Julia Mihály"
+      ],
+      "creditedAs": "Alisa Lyudinshina",
+      "exhibitions": [],
+      "threads": [
+        "archive-memory",
+        "field-recording-place"
+      ],
+      "featured": false,
+      "visible": true,
+      "video": "",
+      "role": "",
+      "links": [],
+      "formatLine": "Artistic research",
+      "formatDetail": "Artistic research, video essay",
+      "credits": [
+        "Artists: Elianna Renner, Idit Herman, Julia Mihály",
+        "Content, archive and artist research, video production and post-production, drone cinematography: Alisa Lyudinshina"
+      ]
+    },
+    {
       "slug": "garden-works",
       "title": "Garden Works",
       "year": "2021",
