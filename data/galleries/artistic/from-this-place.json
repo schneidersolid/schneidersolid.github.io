@@ -21,12 +21,19 @@
       "block": "links"
     },
     {
-      "layout": "left",
+      "layout": "slides",
+      "width": 75,
       "items": [
         {
-          "file": "225358270-4588948067782102-3144222537362028326-n.jpg"
+          "file": "225358270-4588948067782102-3144222537362028326-n.jpg",
+          "caption": "Installation view"
+        },
+        {
+          "file": "installation-view-2.jpg",
+          "caption": "Installation view"
         }
       ],
+      "aspect": "3:2",
       "above": "l",
       "below": "l"
     },
