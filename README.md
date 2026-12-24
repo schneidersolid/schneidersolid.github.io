@@ -20,6 +20,7 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 - A credit in `credits.json` can have its own `seo` line for search engines; otherwise its description is used.
 - An `episodes` entry with `"slideshow": true` joins the page's video slideshow; its title and text change with the video.
 - A link in a credit's `links` with `"button": true` shows as a framed button instead of a text link.
+- A credit's `videoCaption` (e.g. `Trailer`) is a small line under its main video. For an `episodes` entry, `"titleBelow": true` puts its title there too.
 - `visible: false` hides an item without deleting it.
 - `featured: true` puts an item on the homepage. Keep exactly three per side; the build shows only the first three.
 - Empty fields are simply left out of the page. Empty text that the page needs shows a grey placeholder.

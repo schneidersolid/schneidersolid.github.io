@@ -932,6 +932,8 @@ function episodeList(episodes = []) {
   const slides = episodes.filter((e) => e.slideshow && embedSrc(e.video));
   if (slides.length < 2) slides.length = 0;
   return episodes.map((e) => {
+    // `"titleBelow": true`: the title is a small line under the video, like a slideshow caption
+    if (e.titleBelow) return `${intro(e)}<section class="episode">${embed({ title: e.title, video: e.video })}<p class="g-caption embed-caption">${esc(e.title)}</p>${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
     if (!slides.includes(e)) return `${intro(e)}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
     if (e !== slides[0]) return '';
     const players = slides.map((x) => galleryItem('', { url: x.video, title: x.title }, { aspect: '16 / 9' })).join('');
@@ -968,7 +970,7 @@ function productionPage(c, i, list) {
   const meta = esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]));
   const blocks = [
     { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: !!(c.video || c.link), html: '' },
-    { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) },
+    { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) + (c.videoCaption ? `<p class="g-caption embed-caption">${esc(c.videoCaption)}</p>` : '') },
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
     { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: episodeList(c.episodes) },

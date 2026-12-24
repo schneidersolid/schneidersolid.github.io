@@ -749,3 +749,7 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 /* a link that should stand out, e.g. to the project's own website */
 .ext-links a.link-button { display: inline-block; padding: 0.8rem 1.2rem; border: 1px solid #fff; color: #fff; text-decoration: none; }
 .ext-links a.link-button:hover, .ext-links a.link-button:focus-visible { background: #fff; color: #000; }
+
+/* a small line under the main video, like the captions in a video slideshow */
+.embed:has(+ .embed-caption) { margin-bottom: 0; }
+.embed-caption { margin-bottom: 2rem; }
