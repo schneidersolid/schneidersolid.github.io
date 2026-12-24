@@ -693,6 +693,26 @@
       "noPage": true
     },
     {
+      "title": "Jameson IrishHood",
+      "italic": false,
+      "role": "Producer",
+      "years": "2016",
+      "sortYear": 2016,
+      "group": "Festivals",
+      "platform": "",
+      "director": "",
+      "keyFact": "Moscow",
+      "link": "",
+      "threads": [
+        "music-sound-culture"
+      ],
+      "featured": false,
+      "visible": true,
+      "format": "Music event",
+      "description": "St Patrick's night in a former factory in Moscow, with Theophilus London and Motor City Drum Ensemble.",
+      "noPage": true
+    },
+    {
       "title": "Renessence",
       "italic": true,
       "role": "Producer",
