@@ -27,6 +27,7 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 - Moving image: drop a short muted loop (5–15 s, about 1 MB, .mp4) at `static/images/works/<slug>.mp4` and a still at `static/images/works/<slug>.jpg`. The loop plays in the work's tile and at the top of its page; without one, the still drifts slowly; YouTube works fall back to their YouTube thumbnail.
 - Music page: `data/music.json` holds the releases (`work` points to an artistic work by slug, or give `title`, `year`, `link`, `cover`), live dates, the label and listen links.
 - Homepage hero: put the selected images (or short muted .mp4 loops) in `static/images/home/hero/`, each named after its work's slug, e.g. `sepe.jpg`, `sepe-2.jpg`, `passing.mp4`. They fill the whole screen and crossfade in turn, starting from a different one on each visit, with the work's title linking to it. Only files in this folder are used. A video can also have a sharper twin named `<name>.hd.mp4` (under 100 MB): the page starts with the light file and switches to the HD one on larger screens once it has loaded; phones keep the light file.
+- Visitor statistics: `statistics.goatcounter` in `data/site.json` holds the site code from goatcounter.com (the `CODE` in `CODE.goatcounter.com`). Every page then counts visits, without cookies. Empty means no statistics. The page editor and local previews are not counted.
 
 ## Preview locally
 

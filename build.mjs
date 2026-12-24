@@ -253,6 +253,12 @@ function contactLinks() {
   return links.join(' · ');
 }
 
+// visitor statistics (GoatCounter, no cookies): off until data/site.json has the site code,
+// and never in the page editor's preview, so editing isn't counted as visits
+const STATS_SCRIPT = site.statistics?.goatcounter && !process.env.GALLERY_EDITOR
+  ? `<script data-goatcounter="https://${esc(site.statistics.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n`
+  : '';
+
 const N = site.names;
 const VOICE = { production: 'v-prod', artistic: 'v-art', music: 'v-music' };
 const signature = (voice) => {
@@ -341,7 +347,7 @@ ${body}
 ${AUTOPLAY_SCRIPT}
 ${VIMEO_SCRIPT}
 ${YT_SCRIPT}
-</body>
+${STATS_SCRIPT}</body>
 </html>
 `;
 }
