@@ -2,7 +2,7 @@
   "rows": [
     {
       "layout": "block",
-      "block": "video"
+      "block": "website"
     },
     {
       "layout": "block",
@@ -10,7 +10,7 @@
     },
     {
       "layout": "block",
-      "block": "website"
+      "block": "video"
     },
     {
       "layout": "block",
