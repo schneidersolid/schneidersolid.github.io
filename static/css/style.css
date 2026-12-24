@@ -407,8 +407,8 @@ main section > ul > li { padding: 0.15rem 0; }
 .page-flow { display: flex; flex-direction: column; width: min(calc(100vw - 2 * var(--gap)), calc(var(--max-width) - 2 * var(--gap))); }
 .page-flow > .page-block { max-width: 56rem; }
 /* videos and players are 75% of the page width, in line with the photo galleries, unless the page editor sets another width */
-.page-flow > .page-block:has(.embed, .mixes):not([data-w]) { width: 75%; max-width: none; }
-@media (max-width: 720px) { .page-flow > .page-block:has(.embed, .mixes):not([data-w]) { width: 100%; } }
+.page-flow > .page-block:has(.embed, .mixes, .g-players):not([data-w]) { width: 75%; max-width: none; }
+@media (max-width: 720px) { .page-flow > .page-block:has(.embed, .mixes, .g-players):not([data-w]) { width: 100%; } }
 .page-flow .gallery { width: 100%; }
 /* a width chosen in the page editor: a share of the page width, sitting left, centre or right */
 .page-flow [data-w] { width: var(--w); max-width: none; }
@@ -463,6 +463,11 @@ main section > ul > li { padding: 0.15rem 0; }
 .g-players .g-prev, .g-players .g-next { margin-top: 0.6rem; }
 .g-count { font-family: var(--f-music); font-size: 0.75rem; color: var(--muted); margin: 0.55rem 0 0; min-height: 1em; }
 .gl-slides .g-count + .g-caption { margin-top: 0.2rem; }
+/* a heading and text per slide, stacked in one cell so the page below doesn't jump */
+.g-texts { display: grid; margin-top: 1rem; }
+.g-text-slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.25s ease; }
+.g-text-slide.on { visibility: visible; opacity: 1; }
+.g-text-slide > .credit-block { margin-top: 0; }
 @media (hover: none) { .g-prev, .g-next { opacity: 0.7; width: 3rem; padding: 0 0.6rem; } }
 
 /* one large photo beside a column of the others, nothing cropped */
