@@ -6,7 +6,8 @@
     "Campaigns & Branded Content",
     "Editorial",
     "Music Videos",
-    "Festivals"
+    "Festivals",
+    "Exhibitions"
   ],
   "credits": [
     {
@@ -650,6 +651,24 @@
       "visible": true,
       "format": "Arts festival",
       "description": "Russia's largest Irish arts festival (15,000+ visitors), including the Irish Film Festival Moscow and the Ticket to Dublin music festival.",
+      "noPage": true
+    },
+    {
+      "title": "Russian Visionaries: Into the Light",
+      "italic": true,
+      "role": "Producer",
+      "years": "2012",
+      "sortYear": 2012,
+      "group": "Exhibitions",
+      "platform": "FotoLoft Gallery, Winzavod, Moscow",
+      "director": "",
+      "keyFact": "54 portraits by Kirill Nikitenko",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Photography exhibition",
+      "description": "",
       "noPage": true
     }
   ]
