@@ -253,63 +253,10 @@ function contactLinks() {
   return links.join(' · ');
 }
 
-// visitor statistics (Google Analytics): off until data/site.json has the Measurement ID,
-// and never in the page editor's preview or on a local copy, so editing isn't counted as visits.
-// Analytics sets cookies, so visitors in Europe (by time zone; `ask: "everyone"` for all) are asked first
-// and nothing loads from Google until they press OK. "Cookies" in the footer changes the answer later.
-// Opening any page with #skip-stats leaves that browser out of the numbers for good.
-const GA = /^G-[A-Z0-9]+$/.test(site.statistics?.googleAnalytics || '') ? site.statistics.googleAnalytics : '';
-if (site.statistics?.googleAnalytics && !GA) throw new Error('data/site.json: statistics.googleAnalytics should look like G-XXXXXXXXXX');
-const STATS_ON = GA && !process.env.GALLERY_EDITOR;
-const STATS_SCRIPT = STATS_ON
-  ? `<div class="cookie-ask" role="region" aria-label="Cookies" hidden>
-  <p>May this site use Google Analytics cookies to count visits?</p>
-  <button type="button" data-answer="yes">OK</button><button type="button" data-answer="no">No thanks</button>
-</div>
-<script>
-(() => {
-  if (location.hostname !== ${JSON.stringify(new URL(site.url).hostname)}) return;
-  const get = () => { try { return localStorage.getItem('stats'); } catch { return null; } };
-  const set = (v) => { try { localStorage.setItem('stats', v); } catch {} };
-  if (location.hash === '#skip-stats') set('skip');
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  const ask = ${site.statistics.ask === 'everyone' ? 'true' : `!zone || /^(Europe\\/|Atlantic\\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\\/(Nicosia|Famagusta)|Africa\\/Ceuta|Arctic\\/)/.test(zone)`};
-  const box = document.querySelector('.cookie-ask');
-  const link = document.querySelector('.cookie-link');
-  let on = false;
-  const start = () => {
-    if (on) return;
-    on = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', '${GA}', { allow_google_signals: false, allow_ad_personalization_signals: false });
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA}';
-    document.head.append(s);
-  };
-  const saved = get();
-  if (saved === 'skip') return;
-  link.hidden = false;
-  if (saved === 'yes' || (!saved && !ask)) start();
-  else if (!saved) box.hidden = false;
-  link.querySelector('button').addEventListener('click', () => { box.hidden = false; box.querySelector('button').focus(); });
-  box.addEventListener('click', (e) => {
-    const answer = e.target.dataset.answer;
-    if (!answer) return;
-    set(answer);
-    box.hidden = true;
-    if (answer === 'yes') { window['ga-disable-${GA}'] = false; start(); return; }
-    // stop counting and remove the cookies set earlier
-    window['ga-disable-${GA}'] = true;
-    document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n.startsWith('_ga')).forEach((n) => {
-      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach((d) => { document.cookie = n + '=; path=/; max-age=0' + d; });
-    });
-  });
-})();
-</script>
-`
+// visitor statistics (GoatCounter, no cookies): off until data/site.json has the site code,
+// and never in the page editor's preview, so editing isn't counted as visits
+const STATS_SCRIPT = site.statistics?.goatcounter && !process.env.GALLERY_EDITOR
+  ? `<script data-goatcounter="https://${esc(site.statistics.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n`
   : '';
 
 const N = site.names;
@@ -395,7 +342,7 @@ ${body}
   </main>
   <footer class="site-footer">
     <p>${contactLinks()}</p>
-    <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.${STATS_ON ? '<span class="cookie-link" hidden> · <button type="button">Cookies</button></span>' : ''}</p>
+    <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
   </footer>
 ${AUTOPLAY_SCRIPT}
 ${VIMEO_SCRIPT}
