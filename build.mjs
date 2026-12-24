@@ -949,6 +949,17 @@ const productionOrder = () => {
   return out;
 };
 
+// A project's own website: a picture of it (static/images/websites/<slug>.jpg) that opens the real one in a new tab.
+// Used where the website doesn't allow itself to be embedded in other sites.
+function websiteBlock(c) {
+  const shot = c.website && findImage('websites', c.slug);
+  if (!c.website) return '';
+  const label = `Open the website <span aria-hidden="true">↗</span>`;
+  const open = `href="${esc(c.website)}" target="_blank" rel="noopener"`;
+  if (!shot) return `<p class="ext-links"><a ${open}>${label}</a></p>`;
+  return `<div class="embed embed-site"><a ${open}><img src="/${esc(shot)}" alt="${esc(c.title)}: the website" loading="lazy" decoding="async"><span class="site-open">${label}</span></a></div>`;
+}
+
 function productionPage(c, i, list) {
   const prev = list[i - 1];
   const next = list[i + 1];
@@ -970,6 +981,7 @@ function productionPage(c, i, list) {
     { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: !!(c.video || c.link), html: '' },
     { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) },
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
+    { id: 'website', label: 'Website', preview: c.website, html: websiteBlock(c) },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
     { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: episodeList(c.episodes) },
     { id: 'mixes', label: 'Mixes', preview: (c.mixes || []).map((m) => m.title).join(' · '), html: mixList(c.mixes) },

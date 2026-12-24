@@ -10,6 +10,10 @@
     },
     {
       "layout": "block",
+      "block": "website"
+    },
+    {
+      "layout": "block",
       "block": "links"
     },
     {
