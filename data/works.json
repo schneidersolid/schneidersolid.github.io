@@ -44,13 +44,13 @@
       "credits": [
         "Author & director of the project: AnnieQ",
         "Sound artist & producer: Alisa Lyudinshina",
-        "Grant proposal: Alisa Lyudinshina",
         "Choreographer and performer: Hagar Shachal",
         "Media artist: Stanislav Glazov",
-        "Public program curator: Evgeni Gusyatinskiy",
-        "Director of photography: Yan Yasinsky",
+        "Director of photography, editor, colourist: Yan Yasinsky",
         "Additional camera: Eli Elagin",
-        "Costume designer: Daphna Elbee"
+        "Costume designer: Daphna Elbee",
+        "Public program curator: Evgeni Gusyatinskiy",
+        "Grant proposal: Alisa Lyudinshina"
       ],
       "videos": [
         {
@@ -198,14 +198,13 @@
     {
       "slug": "garden-works",
       "title": "Garden Works",
-      "year": "2022–2023",
-      "sortYear": 2023,
+      "year": "2021",
+      "sortYear": 2021,
       "formats": [
-        "Performance",
-        "Album & recording"
+        "Performance"
       ],
       "duration": "38 min",
-      "description": "Garden Works follows a garden from the ground up. As Relli de Vries builds and tends Pollen, a 500 m² garden installation, the three artists record the site with an omnidirectional microphone tuned to seismic measurement and a geophone that listens through the ground itself.\n\nPollen responds to the gardens of Herod and to Dr. Dafna Langgut's archaeobotanical research, which identifies ancient vegetation through fossil pollen. Herod's gardens, filled with plants from across the empire, are a claim to the land; de Vries takes that order apart. Plants identified in Langgut's research grow beside weeds and wildflowers that seed themselves from the unmown field around the site. Stone and shrub stand side by side as on a building site, on a limestone hill at Tel Aviv University, partly built on the lands of the Arab village al-Shaykh Muwannis, above layers whose history is only partly known.\n\nThe recordings carry all of it: building and planting, watering and tending, the wild field closing in, and beneath it the earth answering each movement. What begins as documentation becomes a composition about construction and growth, control and the forces that escape it, and the garden as a place where people become its students.\n\nPerformed live in the garden, and released as a 38-minute album.",
+      "description": "Garden Works follows a garden from the ground up. As Relli de Vries builds and tends Pollen, a 500 m² garden installation, the three artists record the site with an omnidirectional microphone tuned to seismic measurement and a geophone that listens through the ground itself.\n\nPollen responds to the gardens of Herod and to Dr. Dafna Langgut's archaeobotanical research, which identifies ancient vegetation through fossil pollen. Herod's gardens, filled with plants from across the empire, are a claim to the land; de Vries takes that order apart. Plants identified in Langgut's research grow beside weeds and wildflowers that seed themselves from the unmown field around the site. Stone and shrub stand side by side as on a building site, on a limestone hill at Tel Aviv University, partly built on the lands of the Arab village al-Shaykh Muwannis, above layers whose history is only partly known.\n\nThe recordings carry all of it: building and planting, watering and tending, the wild field closing in, and beneath it the earth answering each movement. What begins as documentation becomes a composition about construction and growth, control and the forces that escape it, and the garden as a place where people become its students.\n\nPerformed live in the garden.",
       "audioEmbed": "",
       "still": "",
       "gallery": [],
@@ -226,7 +225,7 @@
       "video": "",
       "role": "Artist",
       "links": [],
-      "formatLine": "Performance, soundscape, album",
+      "formatLine": "Soundscape",
       "credits": [
         "Artists: Alisa Lyudinshina, Roni Hajaj, Relli de Vries"
       ]
@@ -262,11 +261,11 @@
       "role": "Artist",
       "links": [
         {
-          "label": "Listen on Bandcamp",
+          "label": "Listen to full album on Bandcamp",
           "url": "https://ronihajaj.bandcamp.com/album/from-this-place"
         }
       ],
-      "formatLine": "Installation, soundscape, album",
+      "formatLine": "Installation, soundscape, EP",
       "credits": [
         "Artists: Alisa Lyudinshina, Roni Hajaj",
         "Exhibition artists: Anat Litwin, Sally Krysztal",
@@ -336,18 +335,18 @@
       "formatLine": "Short film",
       "credits": [
         "Director: Masha Kharitonova",
-        "Producer: Alisa Lyudinshina",
-        "Music score: KP Transmission, Dritter Verkehrsring",
-        "Vocals: Alisa Lyudinshina",
         "Performers: Alina Guzhva, Lidia Kopina, Dmitry Krawtschenko, Nikita Oganyan, Nazar Rakhmanov, Margarita Rebetskaya, Stanislav Rumiantsev, Anastasia Shcherbakova, Katya Shornikova, Anastasia Tolchneva, Albina Vakhitova, Elizaveta Vladimirova",
+        "Producer: Alisa Lyudinshina",
+        "Assistant producers: Yana Krylova, Alisa Tarelicheva",
         "Director of photography: Evgeny Rodin",
         "2nd camera: Nikolay Zheludovich",
-        "Assistant producers: Yana Krylova, Alisa Tarelicheva",
         "Costume: Dasha Shestakova",
         "Colourist: Gregory Zlotnikov",
+        "Music score: KP Transmission, Dritter Verkehrsring",
+        "Vocals: Alisa Lyudinshina",
         "Sound supervisor: Ivan Merkulov",
-        "Mastering engineer: Sergey Luginin",
         "Sound contribution: Stanislav Andreev",
+        "Mastering engineer: Sergey Luginin",
         "Design: Art Crime"
       ]
     }

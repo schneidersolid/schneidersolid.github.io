@@ -109,10 +109,10 @@ const WAVE = `<svg class="wave" viewBox="0 0 1184 48" preserveAspectRatio="none"
 
 // ---------- moving image ----------
 // a muted loop if the work has one, else its still drifting slowly, else an empty dark frame
-function mediaEl(w, { eager = false } = {}) {
+function mediaEl(w, { eager = false, alt = '' } = {}) {
   if (w.loop)
     return `<video class="media" src="/${esc(w.loop)}"${w.thumb ? ` poster="${esc(w.thumb)}"` : ''}${w.focus ? ` style="object-position:${w.focus}"` : ''} muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" data-autoplay${eager ? ' autoplay' : ''}></video>`;
-  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt=""${w.focus ? ` style="object-position:${w.focus}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async" onerror="${YT_FALLBACK}">`;
+  if (w.thumb) return `<img class="media drift" src="${esc(w.thumb)}" alt="${esc(alt)}"${w.focus ? ` style="object-position:${w.focus}"` : ''}${eager ? '' : ' loading="lazy"'} decoding="async" onerror="${YT_FALLBACK}">`;
   return `<div class="media media-empty" aria-hidden="true">${WAVE}</div>`;
 }
 // YouTube's full-HD frame first; the smaller one for videos that don't have it
@@ -222,11 +222,27 @@ function workCard(w) {
 </li>`;
 }
 
-// the email shows only on the About & Contact page
-function contactLinks({ email = false } = {}) {
+const MAIL_SCRIPT = `<script>
+document.querySelectorAll('.mail-link').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    location.href = 'mailto:' + atob(a.dataset.m).split('').reverse().join('');
+  });
+});
+</script>`;
+
+// the email shows only in the About page's Contact section.
+// The address is stored encoded (base64 of the reversed address) and only
+// decoded in the browser on click, so it never appears in the page source
+const emailLink = () =>
+  site.contact.emailCode
+    ? `<a href="#contact" class="mail-link" data-m="${esc(site.contact.emailCode)}">Email</a>`
+    : '';
+
+// the other contact links live in the footer
+function contactLinks() {
   const c = site.contact;
   const links = [
-    email && c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`,
     c.bandcamp && `<a href="${esc(c.bandcamp)}" rel="me noopener">Bandcamp</a>`,
     c.soundcloud && `<a href="${esc(c.soundcloud)}" rel="me noopener">SoundCloud</a>`,
     c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
@@ -253,7 +269,37 @@ const signature = (voice) => {
   return '';
 };
 
-function page({ title, body, path, description = site.description, voice = '', home = false, stage = false }) {
+// ---------- search engines and link previews ----------
+const abs = (path) => new URL(path, site.url).href;
+// a page description for search results: whole sentences up to about 160 characters, or the first one cut at a word
+const summary = (text = '', max = 160) => {
+  const t = String(text).replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const end = Math.max(...['. ', '? ', '! '].map((p) => t.lastIndexOf(p, max - 1)));
+  return end >= 60 ? t.slice(0, end + 1) : `${t.slice(0, t.lastIndexOf(' ', max - 1)).replace(/[\s,;:–—-]+$/, '')}…`;
+};
+// tells search engines that the site, "Alisa Lyudinshina" and "schneider solid" are the same person
+const PERSON = {
+  '@type': 'Person',
+  '@id': abs('/#person'),
+  name: site.name,
+  alternateName: N.music,
+  url: abs('/'),
+  description: site.description,
+  sameAs: ['imdb', 'instagram', 'soundcloud', 'bandcamp', 'vimeo', 'linkedin'].map((k) => site.contact[k]).filter(Boolean),
+};
+const personData = () =>
+  `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [{ '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: site.name, about: { '@id': PERSON['@id'] } }, PERSON],
+  }).replace(/</g, '\\u003c')}</script>`;
+const sitemap = []; // every page made by page() with an address of its own
+
+// `path` marks the current menu item; `url` is the page's own address (empty: keep it out of search results)
+function page({ title, body, path, url = path, description, image, voice = '', home = false, stage = false }) {
+  const fullTitle = title ? `${title} — ${site.name}` : site.homeTitle || site.name;
+  const desc = summary(description || site.description);
+  if (url) sitemap.push(abs(url));
   const nav = [
     ['/artistic/', A.title, 'v-art'],
     ['/production/', P.title, 'v-prod'],
@@ -267,8 +313,18 @@ function page({ title, body, path, description = site.description, voice = '', h
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(title ? `${title} — ${site.name}` : site.name)}</title>
-  <meta name="description" content="${esc(description)}">
+  <title>${esc(fullTitle)}</title>
+  <meta name="description" content="${esc(desc)}">
+  ${url ? `<link rel="canonical" href="${esc(abs(url))}">` : '<meta name="robots" content="noindex">'}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${esc(site.name)}">
+  <meta property="og:title" content="${esc(title || fullTitle)}">
+  <meta property="og:description" content="${esc(desc)}">${url ? `
+  <meta property="og:url" content="${esc(abs(url))}">` : ''}
+  <meta property="og:image" content="${esc(abs(image || `/${site.shareImage}`))}">
+  <meta name="twitter:card" content="summary_large_image">${home && site.googleVerification ? `
+  <meta name="google-site-verification" content="${esc(site.googleVerification)}">` : ''}${home || url === '/about/' ? `
+  ${personData()}` : ''}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap">
@@ -343,12 +399,13 @@ function home() {
   });
   const first = pool[0];
   const firstW = first && allWorks.find((x) => `/artistic/${x.slug}/` === first.href);
+  const pad = (n) => String(n).padStart(2, '0');
   const sel = works.slice(0, 7);
   return `<section class="stage bleed" aria-label="Selected work">
   <div class="slides">${slides.join('\n')}</div>
   <div class="stage-cap">
     <div class="stage-work">
-      ${pool.length > 1 ? `<p class="stage-count">◦</p>` : ''}
+      ${pool.length > 1 ? `<p class="stage-count"><span class="stage-i">01</span> / ${pad(pool.length)}</p>` : ''}
       ${first ? `<p class="stage-title"><a href="${esc(first.href)}">${esc(first.title)}</a></p>
       <p class="stage-meta">${esc(join_([first.year, firstW ? fmt(firstW) : '']))}</p>` : ''}
     </div>
@@ -374,6 +431,7 @@ ${pool.length > 1 ? `<script>
       if (j === i && !still) { v.preload = 'auto'; v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
     });
     const d = slides[i].dataset;
+    cap.querySelector('.stage-i').textContent = String(i + 1).padStart(2, '0');
     cap.querySelector('.stage-title a').textContent = d.title;
     cap.querySelector('.stage-title a').href = d.href;
     cap.querySelector('.stage-meta').textContent = [d.year, d.format].filter(Boolean).join(' · ');
@@ -548,10 +606,11 @@ const YT_CLEAN = 'rel=0&iv_load_policy=3&playsinline=1';
 
 // YouTube: first a cover (the video's own still or the page's chosen still) with the same thin play button as the
 // Vimeo players, so no YouTube title bar or channel name shows; a click swaps in the player, already playing
+// (a video without an HD cover gets YouTube's grey 120 px placeholder, which loads without an error: use the smaller cover)
 const ytCover = (id, title, still = '', extra = '') => {
   const img = still ? `/${esc(still)}` : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
   const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&${extra}${YT_CLEAN}`;
-  return `<div class="yt-cover" data-src="${esc(src)}" data-title="${esc(title)}"><img src="${img}" alt="" loading="lazy" decoding="async" onerror="if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}"><button type="button" class="yt-play" aria-label="Play video: ${esc(title)}"></button></div>`;
+  return `<div class="yt-cover" data-src="${esc(src)}" data-title="${esc(title)}"><img src="${img}" alt="" loading="lazy" decoding="async" onerror="if(this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}" onload="if(this.naturalWidth===120&&this.src.includes('maxresdefault')){this.src=this.src.replace('maxresdefault','hqdefault')}"><button type="button" class="yt-play" aria-label="Play video: ${esc(title)}"></button></div>`;
 };
 
 function embed(w) {
@@ -566,7 +625,7 @@ function embed(w) {
   if (yt) return `<div class="embed">${ytCover(yt, w.title, w.coverStill)}</div>`;
   if (w.audioEmbed)
     return `<div class="embed embed-audio"><iframe src="${esc(w.audioEmbed)}" title="${esc(w.title)}" loading="lazy"></iframe></div>`;
-  if (w.still) return `<img class="hero" src="/${esc(w.still)}" alt="">`;
+  if (w.still) return `<img class="hero" src="/${esc(w.still)}" alt="${esc(w.title)}">`;
   return '';
 }
 
@@ -612,7 +671,7 @@ function workPage(w, i) {
     { id: 'related', label: 'Related', preview: w.threads.join(' · '), html: w.threads.length ? `<section class="related"><h2>Related</h2><p>${threadTags(w.threads)}</p>${rel.length ? `<ul>${rel.map(relatedItem).join('')}</ul>` : ''}</section>` : '' },
   ].filter(Boolean);
   const body = `${stageOn ? `<section class="work-stage bleed">
-  ${mediaEl(w, { eager: true })}
+  ${mediaEl(w, { eager: true, alt: w.title })}
   <header class="work-stage-cap">
     <h1>${esc(w.title)}</h1>
     <p class="work-meta">${meta}</p>
@@ -901,13 +960,14 @@ function productionPage(c, i, list) {
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
     { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: (c.episodes || []).map((e) => `${e.intro ? `<div class="description episode-intro">${para(e.intro)}</div>` : ''}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`).join('') },
+    { id: 'mixes', label: 'Mixes', preview: (c.mixes || []).map((m) => m.title).join(' · '), html: mixList(c.mixes) },
     { id: 'keyfact', label: 'Key fact', preview: c.keyFact, html: c.keyFact && c.keyFact !== c.format ? `<p class="key-fact">${esc(c.keyFact)}</p>` : '', anchor: true },
     { id: 'credits', label: 'Credits', preview: c.creditBlocks ? c.creditBlocks.map((b) => b.heading).join(' · ') : (c.credits || []).join(' · '), html: c.creditBlocks
       ? `<section><h2>Credits</h2>${c.creditBlocks.map((b) => `<h3 class="credit-block">${esc(b.heading)}</h3><ul>${b.lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>`
       : creditsList ? `<section><h2>Credits</h2><ul>${creditsList}</ul></section>` : '' },
   ];
   const body = `${stageOn ? `<section class="work-stage bleed">
-  ${mediaEl(media, { eager: true })}
+  ${mediaEl(media, { eager: true, alt: c.title })}
   <header class="work-stage-cap">
     <h1>${t(c)}</h1>
     <p class="work-meta">${meta}</p>
@@ -925,6 +985,54 @@ function productionPage(c, i, list) {
   </nav>
 </article>`;
   return { body, stage: stageOn };
+}
+
+// A list of separate SoundCloud mixes ({ title, time, url, cover }) in the look of the Music page's track list:
+// one hidden widget loads whichever mix is pressed. If the widget can't load, the button opens the mix on SoundCloud.
+function mixList(mixes = []) {
+  if (!mixes.length) return '';
+  const src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(mixes[0].url)}&auto_play=false&visual=false&hide_related=true`;
+  return `<section class="mixes sc-ready">
+  <h2>Exclusive mixes</h2>
+  <ol class="sc-list">${mixes.map((m) => `<li class="sc-track" data-url="${esc(m.url)}"><button type="button" class="sc-play" aria-label="Play ${esc(m.title)}"></button><span class="sc-art">${m.cover ? `<img src="${esc(m.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span><span class="sc-title">${esc(m.title)}</span><span class="sc-time">${esc(m.time)}</span><span class="sc-bar"><span></span></span></li>`).join('')}</ol>
+  <iframe class="sc-frame" src="${esc(src)}" allow="autoplay" title="SoundCloud player" tabindex="-1" aria-hidden="true"></iframe>
+</section>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(() => {
+  const box = document.querySelector('.mixes');
+  const rows = [...box.querySelectorAll('.sc-track')];
+  const w = window.SC && SC.Widget(box.querySelector('iframe'));
+  let cur = 0, ready = false;
+  const mark = (playing) => rows.forEach((li, j) => {
+    li.classList.toggle('on', j === cur);
+    li.classList.toggle('playing', j === cur && playing);
+    li.querySelector('.sc-play').setAttribute('aria-label', (j === cur && playing ? 'Pause ' : 'Play ') + li.querySelector('.sc-title').textContent);
+  });
+  rows.forEach((li, i) => {
+    li.querySelector('.sc-play').addEventListener('click', () => {
+      if (!ready) return window.open(li.dataset.url, '_blank', 'noopener');
+      if (cur === i) return w.toggle();
+      rows[cur].querySelector('.sc-bar span').style.width = 0;
+      cur = i;
+      mark(false);
+      w.load(li.dataset.url, { auto_play: true });
+    });
+    li.querySelector('.sc-bar').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      w.getDuration((d) => w.seekTo(d * (e.clientX - r.left) / r.width));
+    });
+  });
+  if (!w) return;
+  w.bind(SC.Widget.Events.READY, () => { ready = true; });
+  w.bind(SC.Widget.Events.PLAY, () => mark(true));
+  w.bind(SC.Widget.Events.PAUSE, () => mark(false));
+  w.bind(SC.Widget.Events.FINISH, () => mark(false));
+  w.bind(SC.Widget.Events.PLAY_PROGRESS, (e) => {
+    rows[cur].querySelector('.sc-bar span').style.width = (e.relativePosition * 100) + '%';
+  });
+})();
+</script>`;
 }
 
 function linkList(links = []) {
@@ -948,7 +1056,7 @@ function collectivePage(c) {
     : '<p class="todo">The nine productions are listed here.</p>';
   const blocks = [
     { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: false, html: '' },
-    { id: 'still', label: 'Photo under the title', preview: c.still, html: c.still ? `<img class="hero" src="/${esc(c.still)}" alt="">` : '' },
+    { id: 'still', label: 'Photo under the title', preview: c.still, html: c.still ? `<img class="hero" src="/${esc(c.still)}" alt="${esc(c.title)}">` : '' },
     { id: 'description', label: 'Description', preview: c.description, html: `<div class="description">${para(c.description, 'Description of the group to come.')}</div>` },
     { id: 'credits', label: 'Credits', preview: (c.credits || []).join(' · ') || c.role, html: c.credits && c.credits.length
       ? `<section><h2>Credits</h2><ul>${c.credits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
@@ -957,7 +1065,7 @@ function collectivePage(c) {
     { id: 'productions', label: 'Productions', preview: c.productions.map((p) => p.title).join(' · '), html: `<section><h2>Productions</h2>${prods}</section>` },
   ];
   const body = `${stageOn ? `<section class="work-stage bleed">
-  ${mediaEl(media, { eager: true })}
+  ${mediaEl(media, { eager: true, alt: c.title })}
   <header class="work-stage-cap">
     <h1>${esc(c.title)}</h1>
     <p class="work-meta">${meta}</p>
@@ -1120,8 +1228,9 @@ ${
 }
 <section id="contact">
   <h2>Contact</h2>
-  <p>${contactLinks({ email: true }) || '<span class="todo">Contact links to come.</span>'}</p>
-</section>`;
+  <p>${emailLink() || '<span class="todo">Contact links to come.</span>'}</p>
+</section>
+${site.contact.emailCode ? MAIL_SCRIPT : ''}`;
 }
 
 // ---------- build ----------
@@ -1129,22 +1238,30 @@ rmSync(OUT, { recursive: true, force: true });
 cpSync('static', OUT, { recursive: true });
 
 write('/', page({ title: '', path: '/', body: home(), home: true, stage: true }));
-if (music) write('/music/', page({ title: 'Music', path: '/music/', body: musicPage(), voice: 'music' }));
-write('/production/', page({ title: P.title, path: '/production/', body: production(), voice: 'production' }));
-write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), voice: 'artistic' }));
+if (music) write('/music/', page({ title: 'Music', path: '/music/', body: musicPage(), description: music.intro, voice: 'music' }));
+write('/production/', page({ title: P.title, path: '/production/', body: production(), description: P.seo, voice: 'production' }));
+write('/artistic/', page({ title: A.title, path: '/artistic/', body: artisticIndex(), description: A.seo, voice: 'artistic' }));
 works.forEach((w, i) =>
-  { const wp = workPage(w, i); write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', body: wp.body, voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: wp.stage })); });
-if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', ...(() => { const cp = collectivePage(collective); return { body: cp.body, stage: cp.stage }; })(), voice: 'artistic' }));
+  { const wp = workPage(w, i); write(`/artistic/${w.slug}/`, page({ title: w.title, path: '/artistic/', url: `/artistic/${w.slug}/`, description: w.description, image: w.thumb, body: wp.body, voice: w.creditedAs === N.music ? 'music' : 'artistic', stage: wp.stage })); });
+if (collective) write(`/artistic/${collective.slug}/`, page({ title: collective.title, path: '/artistic/', url: `/artistic/${collective.slug}/`, description: collective.description, image: collective.still || findImage('works', collective.slug), ...(() => { const cp = collectivePage(collective); return { body: cp.body, stage: cp.stage }; })(), voice: 'artistic' }));
 {
   const list = productionOrder();
-  list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', body: pp.body, stage: pp.stage, voice: 'production', description: c.description || site.description })); });
+  const productionImage = (c) => c.still || findImage('production', c.slug) || (ytId(c.video) ? `https://i.ytimg.com/vi/${ytId(c.video)}/hqdefault.jpg` : '');
+  list.forEach((c, i) => { const pp = productionPage(c, i, list); write(`/production/${c.slug}/`, page({ title: c.title, path: '/production/', url: `/production/${c.slug}/`, image: productionImage(c), body: pp.body, stage: pp.stage, voice: 'production', description: c.seo || c.description })); });
 }
 // old production URLs keep working after a rename
-credits.forEach((c) => (c.oldSlugs || []).forEach((o) => write(`/production/${o}/`, `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/production/${c.slug}/"><link rel="canonical" href="/production/${c.slug}/"><title>${esc(c.title)}</title>`)));
-threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: '/threads/', body: threadPage(t) })));
-write('/about/', page({ title: 'About & Contact', path: '/about/', body: about() }));
-write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="/about/#contact"><title>Contact</title>`);
-write('404.html', page({ title: 'Page not found', path: '/404', body: `<h1>Page not found</h1>\n<p><a href="/">Back to the home page</a></p>` }));
+credits.forEach((c) => (c.oldSlugs || []).forEach((o) => write(`/production/${o}/`, `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/production/${c.slug}/"><link rel="canonical" href="${abs(`/production/${c.slug}/`)}"><title>${esc(c.title)}</title>`)));
+threads.forEach((t) => write(`/threads/${t.slug}/`, page({ title: t.name, path: '/threads/', url: `/threads/${t.slug}/`, description: t.description, body: threadPage(t) })));
+write('/about/', page({ title: 'About & Contact', path: '/about/', description: site.about.bio, body: about() }));
+write('/contact/', `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/about/#contact"><link rel="canonical" href="${abs('/about/')}"><title>Contact</title>`);
+write('404.html', page({ title: 'Page not found', path: '/404', url: '', body: `<h1>Page not found</h1>\n<p><a href="/">Back to the home page</a></p>` }));
+
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 
 // the gallery editor (tools/gallery-editor.mjs) asks for the list of pages that can hold a gallery
 if (process.env.GALLERY_EDITOR) {

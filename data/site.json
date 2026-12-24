@@ -1,17 +1,23 @@
 {
   "name": "Alisa Lyudinshina",
   "line": "producer, archival researcher, sound artist",
-  "description": "Alisa Lyudinshina — producer, archival researcher, sound artist.",
+  "url": "https://schneidersolid.github.io/",
+  "homeTitle": "Alisa Lyudinshina — Sound artist and producer",
+  "description": "Alisa Lyudinshina is a sound artist, producer and archival researcher: sound installations, audiovisual works, documentary film, and music as schneider solid.",
+  "shareImage": "images/home/hero/dos-lebn-lakht-fun-undz.jpg",
+  "googleVerification": "xwXgVUvNikKs7M5RLcH1zlFipOyCInKvByeCJfIhkYw",
   "sections": {
     "production": {
       "title": "Production & Research",
       "intro": "Documentary, broadcast and archival research.",
+      "seo": "Documentary, broadcast and archival research: selected production credits of Alisa Lyudinshina.",
       "method": "",
       "cv": "cv/production-research.pdf"
     },
     "artistic": {
       "title": "Artistic Practice",
       "intro": "Sound installation, audiovisual work and albums.",
+      "seo": "Sound installations, audiovisual works and albums by sound artist Alisa Lyudinshina.",
       "method": "What does a place remember, and can listening bring it back? I record on site with contact microphones and geophones that hear through soil, metal and walls, so the work begins in the vibration of a place and not only in the air around it. The microphones are also a reason to meet people: those who live in a place, tend it or remember it, and whose voices often enter the work. I build these recordings into multichannel installations, audiovisual works and binaural pieces, where position, distance and movement are composed as carefully as pitch and rhythm.",
       "cv": "cv/artistic-practice.pdf"
     }
@@ -21,7 +27,7 @@
     "press": []
   },
   "contact": {
-    "email": "alisa.lyudinshina@gmail.com",
+    "emailCode": "bW9jLmxpYW1nQGFuaWhzbmlkdXlsLmFzaWxh",
     "linkedin": "",
     "imdb": "https://www.imdb.com/name/nm8382011/",
     "vimeo": "",

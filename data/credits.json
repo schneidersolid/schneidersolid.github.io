@@ -6,7 +6,8 @@
     "Campaigns & Branded Content",
     "Editorial",
     "Music Videos",
-    "Festivals"
+    "Festivals",
+    "Exhibitions"
   ],
   "credits": [
     {
@@ -69,6 +70,7 @@
           "heading": "The Corridors of Power, feature film (2022)",
           "lines": [
             "Director: Dror Moreh",
+            "Writers: Dror Moreh, Oron Adar",
             "Interviewees (selection): Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
             "Producers: Vanessa Ciszewski, Estelle Fialon, Sol Goodman, Dror Moreh",
             "Line producers: Jennie Amias, Alisa Lyudinshina",
@@ -76,20 +78,27 @@
             "Director of photography: Kobi Zaig-Mendez",
             "Editors: Oron Adar, Stephan Krumbiegel",
             "Head of archival research: Morgane Barrier, Monika Preischl, Alisa Lyudinshina",
-            "Distribution: ARTE / SWR and other European distributors"
+            "Composer: Freya Arde",
+            "Distribution: ARTE / SWR and other European distributors",
+            "Co-producers: Katuh Studios, Dror Moreh Films, Les Films du Poisson, The Post Republic",
+            "Production company: Dror Moreh Productions"
           ]
         },
         {
-          "heading": "Corridors of Power: Should America Police the World?, series (2024)",
+          "heading": "Corridors of Power: Should America Police the World?, series, 8 episodes (2024)",
           "lines": [
             "Director: Dror Moreh",
-            "Producers: Dror Moreh, Sol Goodman",
-            "Starring: Meryl Streep",
+            "Writers: Mark Danner, Dror Moreh",
+            "Narrator: Meryl Streep",
             "Interviewees (selection): Sandy Berger, Samantha Power, Tony Lake, Leon Panetta, Ben Rhodes, Hillary Clinton, Jake Sullivan, Derek Chollet, Richard A. Clarke",
+            "Producers: Dror Moreh, Sol Goodman",
+            "Line producers: Jennie Amias, Alisa Lyudinshina",
             "Director of photography: Kobi Zaig-Mendez",
             "Editors: Assaf Lapid, Tali Helter Shenkar",
-            "Line producer, head of archival research: Alisa Lyudinshina",
-            "Broadcaster: BBC Storyville"
+            "Head of archival research: Alisa Lyudinshina",
+            "Composer: Eugene Levitas",
+            "Broadcaster: BBC Storyville",
+            "Production company: Dror Moreh Productions"
           ]
         }
       ],
@@ -115,13 +124,16 @@
       "description": "The inside story of America's thirty-year effort to broker peace between Israelis and Palestinians, told by the US mediators at the table: Dennis Ross, Martin Indyk, Aaron David Miller, Daniel Kurtzer, Robert Malley and Gamal Helal. From Oscar-nominated director Dror Moreh (The Gatekeepers), it plays less like a history lesson than a political thriller, measured in handshakes, red lines and lost chances.\n\nWorld premiere at Telluride 2019; AFI Fest, DOC NYC. Released by Sony Pictures Classics. Nominated for Best Film at the Hamptons International Film Festival and for the Diamond Award for Best Documentary at the Jerusalem Film Festival.\n\nAs production manager, Alisa Lyudinshina runs logistics, scheduling and budget for a documentary shot across several countries, coordinating crews, vendors and contractors on location.",
       "credits": [
         "Director: Dror Moreh",
-        "Featured Negotiators:",
-        "Dennis Ross, Martin Indyk, Gamal Helal, Aaron David Miller, Daniel Kurtzer, Robert Malley",
+        "Writers: Dror Moreh, Oron Adar",
+        "Featured negotiators: Dennis Ross, Martin Indyk, Gamal Helal, Aaron David Miller, Daniel Kurtzer, Robert Malley",
         "Producers: Teddy Leifer, Dror Moreh",
+        "Line producer: Sol Goodman",
+        "Production manager: Alisa Lyudinshina",
         "Director of photography: Kobi Zaig-Mendez",
         "Editor: Oron Adar",
-        "Production manager: Alisa Lyudinshina",
-        "Distribution: Sony Pictures Classics"
+        "Composer: Eugene Levitas",
+        "Distribution: Sony Pictures Classics",
+        "Production companies: Rise Films, DMP Films"
       ],
       "video": "https://www.youtube.com/watch?v=0eDVMfbZ1jU"
     },
@@ -244,9 +256,10 @@
         {
           "heading": "Nikita Zabelin: Behind the Scenes",
           "lines": [
-            "Series producer: Diogo Lopes",
             "Director: Sonny Walters",
-            "Editor: Nathan Greenwood"
+            "Series producer: Diogo Lopes",
+            "Editor: Nathan Greenwood",
+            "Sound recordist: Ivan Merkulov"
           ]
         }
       ],
@@ -275,10 +288,12 @@
       "description": "Moscow electronic musician Moa Pillar and Bulat Khalilov, founder of the ethnographic label Ored Recordings, travel through Kabardino-Balkaria and Adygea in search of traditional Circassian music. One hopes to collaborate with village musicians; the other grows uneasy about the experiment. The film becomes a quiet study of heritage, authorship and who has the right to remix a living tradition.\n\nWorld premiere at Visions du Réel, Nyon, in 2016. Featured in The Calvert Journal and The Quietus.\n\nAlisa Lyudinshina produces the film across the full cycle: development and access to subjects, fundraising, budget, field logistics for the shoot in the North Caucasus, post-production and festival delivery.",
       "credits": [
         "Director: Sasha Voronov",
+        "Story development: Alisa Lyudinshina, Furqat Palvanzade",
         "Starring: Bulat Khalilov, Fedor Pereverzev",
         "Producer: Alisa Lyudinshina",
         "Executive producer: Pavel Karykhalin",
-        "Director of photography: Ruslan Fedotov"
+        "Director of photography: Ruslan Fedotov",
+        "Production company: Stereotactic"
       ],
       "linkLabel": "Trailer",
       "links": [
@@ -314,10 +329,13 @@
         }
       ],
       "credits": [
+        "Director: Alexander Dashenko",
+        "Host: ST",
         "Judges: Ligalize, Smoky Mo, L'One, Noize MC, Dzhigan, Alexey Dymarsky, Ruslan Munnibaev",
-        "Music producers: DJ Nik-One, DJ Tactics",
         "Executive producer, creative producer: Alisa Lyudinshina",
-        "Broadcaster: MTV Russia"
+        "Music producers: DJ Nik-One, DJ Tactics",
+        "Broadcaster: MTV Russia",
+        "Production company: Stereotactic"
       ]
     },
     {
@@ -424,22 +442,23 @@
         }
       ],
       "credits": [
+        "Editor-in-chief: Furqat Palvanzade",
         "Producers: Alisa Lyudinshina, Furqat Palvanzade",
         "Photography: Alisa Lyudinshina",
-        "Camera: Ruslan Fedotow",
+        "Camera: Ruslan Fedotov",
         "Post production: Yana Krylova"
       ]
     },
     {
       "title": "Geometry of Now × syg.ma",
       "italic": false,
-      "role": "Editor, producer",
+      "role": "Producer, editor",
       "years": "2017",
       "sortYear": 2017,
       "group": "Editorial",
       "platform": "syg.ma",
       "director": "",
-      "keyFact": "Curated by Mark Fell for V-A-C Foundation · GES-2, Moscow",
+      "keyFact": "",
       "link": "",
       "threads": [
         "music-sound-culture"
@@ -447,7 +466,7 @@
       "featured": false,
       "visible": true,
       "format": "Special media project",
-      "description": "Geometry of Now is a week of sound art, performance and listening curated by the British artist Mark Fell for V-A-C Foundation, opening GES-2, V-A-C's new home in a former Moscow power station (20–27 February 2017). Artists, composers and theorists explore sound as structure, space and social relation. Press: The Calvert Journal, Flash Art, The Moscow Times, Resident Advisor.\n\nIn the run-up to the opening, syg.ma produces a dedicated special project that builds the conversation around the festival: interviews with the participating artists, commissioned essays, and a mix series that carries the programme beyond the building.\n\nAs editor and producer, Alisa Lyudinshina commissions and edits the interviews and essays and produces the project.",
+      "description": "Jana Winderen lowers a hydrophone into the sea, and a wild cod swims up to look at her. Terre Thaemlitz argues that dance music is experimental by nature. Stephen O’Malley wants to use the resonance of an entire power station. In twenty long conversations, published in Russian, artists talk about how they listen, what still counts as an experiment, and where the club, the concert hall and the gallery meet.\n\nBeside the interviews are Maria Gradova’s history of the ANS, the Soviet synthesizer played by drawing on blackened glass and heard in Tarkovsky’s Solaris, Andrey Parshikov’s guide to queer music, and eight exclusive mixes.\n\nThe series is made around Geometry of Now, a week of sound art curated by Mark Fell for V-A-C Foundation at GES-2, a former power station in Moscow, in February 2017. It opens with Alisa Lyudinshina’s interview with Fell.",
       "links": [
         {
           "label": "Geometry of Now on syg.ma",
@@ -455,9 +474,62 @@
         }
       ],
       "credits": [
-        "Editor, producer: Alisa Lyudinshina",
-        "Publisher: syg.ma"
-      ]
+        "Interviews with: Oren Ambarchi, Alexei Borisov, Thomas Brinkmann, Theo Burt, Ivan Bushuev (nerest), CoH, crys cole, Equiknoxx, Errorsmith, Mark Fell, Gleb Glonti, Russell Haswell, Sergey Kasich, kurvenschreiber, Dmitry Mazurov, Stephen O’Malley, James Richards, Boris Shershenkov, Terre Thaemlitz, Keith Fullerton Whitman, Jana Winderen",
+        "Texts: Maria Gradova, Irina Kulik, Dmitry Mazurov, Andrei Popovsky, Oleg Sobolev, Andrey Parshikov, Andrey Shental, Pavel Milyakov, Danil Burygin, Andrey Morozov, Stanislav Sharifullin, Filipp Ilynsky, Evgeny Bylina, Artur Kuzmin, Yury Katovsky",
+        "Producer, editor: Alisa Lyudinshina",
+        "Publisher: Furqat Palvanzade"
+      ],
+      "mixes": [
+        {
+          "title": "Alexei Borisov",
+          "time": "29:26",
+          "url": "https://soundcloud.com/radiosygma/alexei-borisov-geometry-of-now-mix",
+          "cover": "https://i1.sndcdn.com/artworks-000197256736-q2yzab-t200x200.jpg"
+        },
+        {
+          "title": "Sergey Kasich",
+          "time": "68:38",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-sergey-kasich",
+          "cover": "https://i1.sndcdn.com/artworks-000197707542-na87h2-t200x200.jpg"
+        },
+        {
+          "title": "kurvenschreiber",
+          "time": "49:18",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-kurvenschreiber",
+          "cover": "https://i1.sndcdn.com/artworks-000199518063-mjqx71-t200x200.jpg"
+        },
+        {
+          "title": "Gleb Glonti",
+          "time": "29:20",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-gleb-glonti",
+          "cover": "https://i1.sndcdn.com/artworks-000200416948-vje3bk-t200x200.jpg"
+        },
+        {
+          "title": "Boris Shershenkov et al.",
+          "time": "31:05",
+          "url": "https://soundcloud.com/radiosygma/shershenkov-et-al-collaborative-mix",
+          "cover": "https://i1.sndcdn.com/artworks-000201790364-dhefq2-t200x200.jpg"
+        },
+        {
+          "title": "nerest",
+          "time": "50:43",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-nerest",
+          "cover": "https://i1.sndcdn.com/artworks-000202330979-itf2yt-t200x200.jpg"
+        },
+        {
+          "title": "Dmitry Mazurov",
+          "time": "52:24",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-dmitry-mazurov",
+          "cover": "https://i1.sndcdn.com/artworks-000207710296-x226ny-t200x200.jpg"
+        },
+        {
+          "title": "KP Transmission",
+          "time": "23:28",
+          "url": "https://soundcloud.com/radiosygma/ges-2-geometry-of-now-kp-transmission",
+          "cover": "https://i1.sndcdn.com/artworks-000209043471-fiqlto-t200x200.jpg"
+        }
+      ],
+      "seo": "Geometry of Now × syg.ma: twenty in-depth interviews with sound artists, a history of the Soviet ANS synthesizer and eight exclusive mixes. Producer, editor: Alisa Lyudinshina."
     },
     {
       "title": "Hosting the Inhuman × syg.ma",
@@ -490,6 +562,36 @@
       "oldSlugs": [
         "geometry-of-now-x-syg-ma-hosting-the-inhuman-x-syg-ma"
       ]
+    },
+    {
+      "title": "The Storytellers × British Council",
+      "italic": false,
+      "role": "Producer",
+      "years": "2016",
+      "sortYear": 2016,
+      "group": "Editorial",
+      "platform": "INRUSSIA",
+      "director": "",
+      "keyFact": "Web documentary: six artists, five cities, 4,000 km on the Trans-Siberian Railway",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Web documentary",
+      "description": "Six British and Russian artists share one train carriage for fourteen days, riding the Trans-Siberian from Moscow to Krasnoyarsk. They write on the move and perform in the cities where the train stops: new songs, poems and stories, still close to the journey they came from.\n\nThe Storytellers is a web documentary made from what they bring back. Film, photography, music and writing, in English and Russian, hold the route as each traveller heard and saw it.\n\nCommissioned as part of TransLit, the British Council's travelling residency for the UK–Russia Year of Language and Literature 2016.",
+      "video": "https://www.youtube.com/watch?v=BZsUo1KuMWU",
+      "credits": [
+        "Featuring: Andrew Dickson, Joe Dunthorne, Alisa Ganieva, Konstantin Milchin, Francesca Panetta, Gruff Rhys",
+        "Editor-in-chief: Furqat Palvanzade",
+        "Producer: Alisa Lyudinshina",
+        "Creative producer: Francesca Panetta",
+        "Art director: Timur Akhmetov",
+        "Director of photography: Arseny Khachaturyan",
+        "Photographer: Max Avdeev",
+        "Partner: British Council",
+        "Publisher: INRUSSIA"
+      ],
+      "seo": "The Storytellers, a web documentary: six British and Russian artists ride the Trans-Siberian from Moscow to Krasnoyarsk. Producer: Alisa Lyudinshina."
     },
     {
       "title": "Sun Araw European Tour Zine",
@@ -560,11 +662,12 @@
         }
       ],
       "credits": [
+        "Music: Art Crime",
         "Director: Masha Kharitonova",
         "Starring: Anastasia Ivanova",
         "Producer: Alisa Lyudinshina",
         "Director of photography: Evgeny Rodin",
-        "Music: Art Crime"
+        "Colourist: Anna Sukhino-Khomenko"
       ]
     },
     {
@@ -601,6 +704,24 @@
       "visible": true,
       "format": "Arts festival",
       "description": "Russia's largest Irish arts festival (15,000+ visitors), including the Irish Film Festival Moscow and the Ticket to Dublin music festival.",
+      "noPage": true
+    },
+    {
+      "title": "Russian Visionaries: Into the Light",
+      "italic": true,
+      "role": "Producer",
+      "years": "2012",
+      "sortYear": 2012,
+      "group": "Exhibitions",
+      "platform": "FotoLoft Gallery, Winzavod, Moscow",
+      "director": "",
+      "keyFact": "54 Russian thought leaders captured by Kirill Nikitenko",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Photography exhibition",
+      "description": "",
       "noPage": true
     }
   ]

@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "layout": "block",
+      "block": "stage"
+    },
+    {
+      "layout": "block",
+      "block": "video",
+      "width": 75
+    },
+    {
+      "layout": "block",
+      "block": "description"
+    },
+    {
+      "layout": "block",
+      "block": "links"
+    },
+    {
+      "layout": "block",
+      "block": "episodes"
+    },
+    {
+      "layout": "slides",
+      "aspect": "16:9",
+      "fit": "crop",
+      "width": 75,
+      "items": [
+        {
+          "url": "https://www.youtube.com/watch?v=zJc3Xplb-6A",
+          "caption": "Qolşärif Mosque, Kazan"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=oabSWwtgawQ",
+          "caption": "Artist-collector Ilgizar Khasanov, Kazan"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=t9DmMbuVtMw",
+          "caption": "Poem of the Cold, by Joe Dunthorne"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=aYCvnLlos5s",
+          "caption": "Anton the Fox, Akademgorodok lab"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YQdC7vOcAR0",
+          "caption": "Cable ride near Krasnoyarsk"
+        }
+      ]
+    },
+    {
+      "layout": "block",
+      "block": "keyfact"
+    },
+    {
+      "layout": "block",
+      "block": "credits"
+    }
+  ]
+}

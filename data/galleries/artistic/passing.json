@@ -34,6 +34,7 @@
     },
     {
       "layout": "left",
+      "width": 75,
       "items": [
         {
           "file": "img-7355.jpg"
