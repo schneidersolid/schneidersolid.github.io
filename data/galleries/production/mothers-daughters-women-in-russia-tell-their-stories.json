@@ -18,7 +18,8 @@
     },
     {
       "layout": "block",
-      "block": "keyfact"
+      "block": "keyfact",
+      "hidden": true
     },
     {
       "layout": "block",
