@@ -105,6 +105,23 @@
       "video": "https://www.youtube.com/watch?v=Awc5Y7j1pzk"
     },
     {
+      "title": "Daniel Auerbach",
+      "italic": true,
+      "role": "Distribution manager",
+      "years": "2023",
+      "sortYear": 2023,
+      "group": "Documentary & Film",
+      "platform": "",
+      "director": "David Volach",
+      "keyFact": "Best Israeli Feature, Jerusalem Film Festival 2023",
+      "link": "",
+      "threads": [],
+      "featured": false,
+      "visible": true,
+      "format": "Feature film",
+      "noPage": true
+    },
+    {
       "title": "The Human Factor",
       "italic": true,
       "role": "Production manager",
