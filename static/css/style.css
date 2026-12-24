@@ -745,10 +745,3 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 .more-arrow { font-size: 0.8rem; line-height: 1; }
 .more:hover { color: var(--text); }
 .more[hidden] { display: none; }
-
-/* a project's website, shown as a picture that opens it */
-.embed-site { aspect-ratio: 16 / 10; }
-.embed-site a, .embed-site img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.embed-site img { object-fit: cover; object-position: left top; }
-.embed-site .site-open { position: absolute; right: 1rem; bottom: 1rem; padding: 0.6rem 0.9rem; background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.8); }
-.embed-site a:hover .site-open, .embed-site a:focus-visible .site-open { background: #fff; color: #000; }

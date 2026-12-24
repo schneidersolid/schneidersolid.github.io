@@ -19,7 +19,6 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 - Search engines: `build.mjs` writes `sitemap.xml`, `robots.txt` and each page's title, description and link preview from the same data. In `data/site.json`: `url` (the site's address, change it if you get your own domain), `homeTitle`, `description`, `seo` (descriptions of the two section pages), `shareImage` (link preview picture for pages without their own) and `googleVerification` (the code from Google Search Console).
 - A credit in `credits.json` can have its own `seo` line for search engines; otherwise its description is used.
 - An `episodes` entry with `"slideshow": true` joins the page's video slideshow; its title and text change with the video.
-- A credit's `website` shows a picture of the project's own site (`static/images/websites/<slug>.jpg`) that opens it in a new tab.
 - `visible: false` hides an item without deleting it.
 - `featured: true` puts an item on the homepage. Keep exactly three per side; the build shows only the first three.
 - Empty fields are simply left out of the page. Empty text that the page needs shows a grey placeholder.
