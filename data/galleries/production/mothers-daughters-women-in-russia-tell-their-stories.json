@@ -2,15 +2,15 @@
   "rows": [
     {
       "layout": "block",
-      "block": "links"
-    },
-    {
-      "layout": "block",
       "block": "description"
     },
     {
       "layout": "block",
       "block": "video"
+    },
+    {
+      "layout": "block",
+      "block": "links"
     },
     {
       "layout": "block",
