@@ -218,7 +218,8 @@
       "episodes": [
         {
           "title": "Trailer",
-          "video": "https://www.youtube.com/watch?v=y74HFwKkzos"
+          "video": "https://www.youtube.com/watch?v=y74HFwKkzos",
+          "titleBelow": true
         }
       ],
       "credits": [
@@ -295,6 +296,7 @@
       "keyFact": "World premiere, Visions du Réel 2016",
       "link": "",
       "video": "https://vimeo.com/155573326",
+      "videoCaption": "Trailer",
       "threads": [
         "field-recording-place"
       ],
