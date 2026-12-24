@@ -6,11 +6,12 @@
     },
     {
       "layout": "block",
-      "block": "video"
+      "block": "description"
     },
     {
       "layout": "block",
-      "block": "description"
+      "block": "video",
+      "below": "none"
     },
     {
       "layout": "block",
@@ -18,7 +19,8 @@
     },
     {
       "layout": "block",
-      "block": "links"
+      "block": "links",
+      "above": "s"
     },
     {
       "layout": "slides",
