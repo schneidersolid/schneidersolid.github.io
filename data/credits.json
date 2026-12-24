@@ -240,28 +240,14 @@
       "visible": true,
       "format": "Documentary series",
       "description": "For Ballantine's True Music, Boiler Room follows Maya Jane Coles to Moscow. Alongside her set, a behind-the-scenes film profiles Nikita Zabelin, founder of Techno Makes Sense, his work at ARMA17 and his collaboration with Coles.",
-      "creditBlocks": [
-        {
-          "heading": "Moscow episode",
-          "lines": [
-            "Director: Ramone Anderson",
-            "Producer: Diogo Lopes",
-            "Production manager: Alisa Lyudinshina",
-            "Director of photography: Nathan Greenwood",
-            "Sound recordist: Ivan Merkulov",
-            "Editor: Nathan Greenwood",
-            "Sound mix: Juraj Rutsek"
-          ]
-        },
-        {
-          "heading": "Nikita Zabelin: Behind the Scenes",
-          "lines": [
-            "Director: Sonny Walters",
-            "Series producer: Diogo Lopes",
-            "Editor: Nathan Greenwood",
-            "Sound recordist: Ivan Merkulov"
-          ]
-        }
+      "credits": [
+        "Directors: Ramone Anderson, Sonny Walters",
+        "Producer: Diogo Lopes",
+        "Production manager: Alisa Lyudinshina",
+        "Director of photography: Nathan Greenwood",
+        "Sound recordist: Ivan Merkulov",
+        "Editor: Nathan Greenwood",
+        "Sound mix: Juraj Rutsek"
       ],
       "slug": "maya-jane-coles-true-music",
       "oldSlugs": [
