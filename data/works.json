@@ -2,7 +2,7 @@
   "formats": [
     "Installation",
     "Audiovisual",
-    "Album & recording",
+    "EP & recording",
     "Performance"
   ],
   "works": [
@@ -237,7 +237,7 @@
       "year": "2021",
       "sortYear": 2021,
       "formats": [
-        "Album & recording",
+        "EP & recording",
         "Installation"
       ],
       "duration": "25 min",
