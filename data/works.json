@@ -2,7 +2,7 @@
   "formats": [
     "Installation",
     "Audiovisual",
-    "Album & recording",
+    "EP & recording",
     "Performance"
   ],
   "works": [
@@ -237,7 +237,7 @@
       "year": "2021",
       "sortYear": 2021,
       "formats": [
-        "Album & recording",
+        "EP & recording",
         "Installation"
       ],
       "duration": "25 min",
@@ -262,11 +262,11 @@
       "role": "Artist",
       "links": [
         {
-          "label": "Listen on Bandcamp",
+          "label": "Listen to full album on Bandcamp",
           "url": "https://ronihajaj.bandcamp.com/album/from-this-place"
         }
       ],
-      "formatLine": "Installation, soundscape, album",
+      "formatLine": "Installation, soundscape, EP",
       "credits": [
         "Artists: Alisa Lyudinshina, Roni Hajaj",
         "Exhibition artists: Anat Litwin, Sally Krysztal",
