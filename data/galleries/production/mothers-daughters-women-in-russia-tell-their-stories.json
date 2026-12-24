@@ -2,11 +2,11 @@
   "rows": [
     {
       "layout": "block",
-      "block": "description"
+      "block": "links"
     },
     {
       "layout": "block",
-      "block": "links"
+      "block": "description"
     },
     {
       "layout": "block",
