@@ -10,7 +10,7 @@ The content lives in `data/` (these files play the role of a CMS). `build.mjs` t
 
 | File | Holds | Feeds |
 |---|---|---|
-| `data/credits.json` | Production credits and the 7 groups | Production page, homepage left half, thread pages |
+| `data/credits.json` | Production credits and the 8 groups | Production page, homepage left half, thread pages |
 | `data/works.json` | Artistic works, formats, the ВАСЯRUN block | Artistic index, project pages, homepage right half, thread pages |
 | `data/exhibitions.json` | Exhibitions & screenings (`id`, `title`, `year`, `venue`, `city`, `curator`, `link`) | Project pages (by `id` in a work's `exhibitions`), About |
 | `data/threads.json` | The three threads | Homepage strip, thread pages, tags |
