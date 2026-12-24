@@ -231,13 +231,18 @@ document.querySelectorAll('.mail-link').forEach((a) => {
 });
 </script>`;
 
-// the email shows only on the About & Contact page
-function contactLinks({ email = false } = {}) {
+// the email shows only in the About page's Contact section.
+// The address is stored encoded (base64 of the reversed address) and only
+// decoded in the browser on click, so it never appears in the page source
+const emailLink = () =>
+  site.contact.emailCode
+    ? `<a href="#contact" class="mail-link" data-m="${esc(site.contact.emailCode)}">Email</a>`
+    : '';
+
+// the other contact links live in the footer
+function contactLinks() {
   const c = site.contact;
   const links = [
-    // the address is stored encoded (base64 of the reversed address) and only
-    // decoded in the browser on click, so it never appears in the page source
-    email && c.emailCode && `<a href="#contact" class="mail-link" data-m="${esc(c.emailCode)}">Email</a>`,
     c.bandcamp && `<a href="${esc(c.bandcamp)}" rel="me noopener">Bandcamp</a>`,
     c.soundcloud && `<a href="${esc(c.soundcloud)}" rel="me noopener">SoundCloud</a>`,
     c.imdb && `<a href="${esc(c.imdb)}" rel="me noopener">IMDb</a>`,
@@ -1166,7 +1171,7 @@ ${
 }
 <section id="contact">
   <h2>Contact</h2>
-  <p>${contactLinks({ email: true }) || '<span class="todo">Contact links to come.</span>'}</p>
+  <p>${emailLink() || '<span class="todo">Contact links to come.</span>'}</p>
 </section>
 ${site.contact.emailCode ? MAIL_SCRIPT : ''}`;
 }
