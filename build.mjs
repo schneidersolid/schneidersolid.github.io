@@ -9,7 +9,7 @@ const read = (f) => JSON.parse(readFileSync(join('data', f), 'utf8'));
 const site = read('site.json');
 const threads = read('threads.json');
 const { groups, credits: allCredits } = read('credits.json');
-const { formats, works: allWorks, collective } = read('works.json');
+const { works: allWorks, collective } = read('works.json');
 const exhibitions = read('exhibitions.json');
 
 const credits = allCredits.filter((c) => c.visible);
@@ -120,7 +120,7 @@ const YT_FALLBACK = "if(this.src.includes('maxresdefault')){this.src=this.src.re
 const fmt = (w) => w.formatLine || (w.formats || []).join(', ');
 function tile(w) {
   const href = w.href || `/artistic/${w.slug}/`;
-  return `<li class="tile" data-formats="${esc((w.formats || []).join('|'))}">
+  return `<li class="tile">
   <a href="${esc(href)}">
     <div class="tile-media">${mediaEl(w)}</div>
     <div class="tile-cap"><span class="tile-title">${esc(w.title)}</span><span class="tile-meta">${esc(join_([w.year, fmt(w)]))}</span></div>
@@ -530,7 +530,7 @@ ${P.method ? `<div class="method">${para(P.method)}</div>
 }
 
 // ---------- artistic index ----------
-// the collective sits in the works list (under Performance), placed by its last year
+// the collective sits in the works list, placed by its last year
 function indexRows() {
   const c = collective;
   if (!c) return works;
@@ -546,34 +546,24 @@ function artisticIndex() {
   const c = collective;
   return `<h1>${esc(A.title)}</h1>
 ${A.method ? `<div class="method">${para(A.method)}</div>
-` : ''}<div class="filters" role="group" aria-label="Filter by format">
-  <button type="button" aria-pressed="true" data-f="">All</button>${formats.map((f) => `<button type="button" aria-pressed="false" data-f="${esc(f)}">${esc(f)}</button>`).join('')}
-</div>
-<ul class="tiles tiles-index">${indexRows().map(tile).join('\n')}</ul>
+` : ''}<ul class="tiles tiles-index">${indexRows().map(tile).join('\n')}</ul>
 <div class="more-wrap"><button type="button" class="more" hidden>Show more<span class="more-arrow" aria-hidden="true">↓</span></button></div>
 <script>
 (() => {
-  // filters by format, and shows the works two rows at a time with a Show more button
+  // shows the works two rows at a time with a Show more button
   const ROWS = 2;
   const list = document.querySelector('.tiles-index');
   const tiles = [...list.querySelectorAll('.tile')];
   const more = document.querySelector('.more');
-  const buttons = document.querySelectorAll('.filters button');
-  let f = '', rows = ROWS;
+  let rows = ROWS;
   const cols = () => getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
   const render = () => {
     const limit = rows * cols();
-    const hits = tiles.filter((t) => !f || t.dataset.formats.split('|').includes(f));
-    tiles.forEach((t) => { t.hidden = true; });
-    hits.forEach((t, i) => { t.hidden = i >= limit; });
-    more.hidden = hits.length <= limit;
+    tiles.forEach((t, i) => { t.hidden = i >= limit; });
+    more.hidden = tiles.length <= limit;
   };
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    f = b.dataset.f; rows = ROWS; render();
-  }));
   more.addEventListener('click', () => {
-    const first = tiles.findIndex((t) => t.hidden && (!f || t.dataset.formats.split('|').includes(f)));
+    const first = tiles.findIndex((t) => t.hidden);
     rows += ROWS; render();
     const a = tiles[first] && tiles[first].querySelector('a');
     if (a) a.focus({ preventScroll: true });
