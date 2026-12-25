@@ -6,11 +6,11 @@
     },
     {
       "layout": "block",
-      "block": "video"
+      "block": "description"
     },
     {
       "layout": "block",
-      "block": "description"
+      "block": "video"
     },
     {
       "layout": "block",
