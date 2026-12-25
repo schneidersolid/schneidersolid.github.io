@@ -87,16 +87,13 @@
       "featured": false,
       "visible": true,
       "video": "",
-      "role": "Research, concept, production, camera",
+      "role": "Artist",
       "links": [],
       "formatLine": "Ongoing research",
       "credits": [
-        "Research, concept, film: Elianna Renner",
-        "Research, concept, choreography: Idit Herman",
-        "Research, concept, music: Julia Mihály",
-        "Research, concept, production, camera: Alisa Lyudinshina",
-        "Camera: Sofia Patik, Ilya Dmitriev"
-      ]
+    "Artists: Elianna Renner, Idit Herman, Julia Mihály, Alisa Lyudinshina",
+    "Additional camera: Sofia Patik, Ilya Dmitriev"
+   ]
     },
     {
       "slug": "passing",
