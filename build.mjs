@@ -181,6 +181,51 @@ const VIMEO_SCRIPT = `<script>
   document.head.appendChild(s);
 })();
 </script>`;
+// a video file kept on the site itself (static/video/...): same quiet controls as the Vimeo players
+const LOCAL_VIDEO_SCRIPT = `<script>
+(() => {
+  const ICON = ${JSON.stringify(VB_ICON)};
+  const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  document.querySelectorAll('video.local-video').forEach((v) => {
+    const box = v.parentElement;
+    v.controls = false;
+    box.classList.add('vb', 'vb-paused');
+    const ui = document.createElement('div');
+    ui.className = 'vb-ui';
+    ui.innerHTML = '<button type="button" class="vb-hit" aria-label="Play"></button><span class="vb-big" aria-hidden="true"></span>'
+      + '<div class="vb-bar"><button type="button" class="vb-play" aria-label="Play"></button>'
+      + '<div class="vb-track"><span class="vb-fill"></span></div><span class="vb-time">0:00</span>'
+      + '<button type="button" class="vb-mute" aria-label="Mute">' + ICON.sound + '</button><button type="button" class="vb-full" aria-label="Full screen">' + ICON.full + '</button></div>';
+    box.appendChild(ui);
+    const $ = (c) => ui.querySelector(c);
+    const toggle = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+    $('.vb-hit').addEventListener('click', toggle);
+    $('.vb-play').addEventListener('click', toggle);
+    const meta = () => { $('.vb-time').textContent = fmt(v.duration); };
+    v.readyState ? meta() : v.addEventListener('loadedmetadata', meta);
+    v.addEventListener('play', () => box.classList.remove('vb-paused'));
+    v.addEventListener('pause', () => box.classList.add('vb-paused'));
+    v.addEventListener('timeupdate', () => {
+      if (!v.duration) return;
+      $('.vb-fill').style.width = (v.currentTime / v.duration * 100) + '%';
+      $('.vb-time').textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
+    });
+    $('.vb-track').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      if (v.duration) v.currentTime = v.duration * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    });
+    const mute = $('.vb-mute');
+    mute.addEventListener('click', () => { v.muted = !v.muted; mute.innerHTML = v.muted ? ICON.muted : ICON.sound; mute.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute'); });
+    const full = $('.vb-full');
+    document.addEventListener('fullscreenchange', () => { const on = document.fullscreenElement === box; full.innerHTML = on ? ICON.exit : ICON.full; full.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); });
+    full.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (box.requestFullscreen || box.webkitRequestFullscreen) (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    });
+  });
+})();
+</script>`;
 // YouTube covers: a click puts the player in place of the still
 const YT_SCRIPT = `<script>
 document.addEventListener('click', (e) => {
@@ -346,6 +391,7 @@ ${body}
   </footer>
 ${AUTOPLAY_SCRIPT}
 ${VIMEO_SCRIPT}
+${LOCAL_VIDEO_SCRIPT}
 ${YT_SCRIPT}
 ${STATS_SCRIPT}</body>
 </html>
@@ -611,6 +657,7 @@ function embed(w) {
     `<div class="embed"><iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
   const dm = v.match(/dailymotion\.com\/(?:embed\/)?video\/([\w]+)/)?.[1];
   if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}?${VIMEO_CLEAN}`);
+  if (/^\/video\/.+\.(mp4|webm)$/i.test(v)) return `<div class="embed"><video class="local-video" src="${esc(v)}"${w.still ? ` poster="/${esc(w.still)}"` : ''} controls playsinline preload="metadata" title="${esc(w.title)}"></video></div>`;
   if (dm) return frame(`https://www.dailymotion.com/embed/video/${dm}?ui-start-screen-info=false&queue-enable=false`);
   if (yt) return `<div class="embed">${ytCover(yt, w.title, w.coverStill)}</div>`;
   if (w.audioEmbed)
