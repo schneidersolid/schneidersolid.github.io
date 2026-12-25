@@ -274,12 +274,21 @@
       "role": "Production manager",
       "years": "2017",
       "sortYear": 2017,
-      "group": "Documentary & Film",
+      "group": "Campaigns & Branded Content",
       "platform": "Boiler Room & Ballantine's",
       "director": "Ramone Anderson; Sonny Walters",
       "keyFact": "",
       "link": "",
       "video": "https://www.youtube.com/watch?v=BOSfGkzHMRA",
+      "videoCaption": "Maya Jane Coles' True Music journey",
+      "episodes": [
+        {
+          "title": "Nikita Zabelin: Behind the Scenes",
+          "video": "/video/true-music-nikita-zabelin.mp4",
+          "still": "video/true-music-nikita-zabelin.jpg",
+          "titleBelow": true
+        }
+      ],
       "threads": [
         "music-sound-culture"
       ],

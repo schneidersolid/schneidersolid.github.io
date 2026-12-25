@@ -980,8 +980,8 @@ function episodeList(episodes = []) {
   if (slides.length < 2) slides.length = 0;
   return episodes.map((e) => {
     // `"titleBelow": true`: the title is a small line under the video, like a slideshow caption
-    if (e.titleBelow) return `${intro(e)}<section class="episode">${embed({ title: e.title, video: e.video })}<p class="g-caption embed-caption">${esc(e.title)}</p>${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
-    if (!slides.includes(e)) return `${intro(e)}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
+    if (e.titleBelow) return `${intro(e)}<section class="episode">${embed({ title: e.title, video: e.video, still: e.video ? e.still : '' })}<p class="g-caption embed-caption">${esc(e.title)}</p>${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
+    if (!slides.includes(e)) return `${intro(e)}<section class="episode"><h3 class="credit-block">${esc(e.title)}</h3>${embed({ title: e.title, video: e.video, still: e.video ? e.still : '' })}${e.text ? `<div class="description">${para(e.text)}</div>` : ''}</section>`;
     if (e !== slides[0]) return '';
     const players = slides.map((x) => galleryItem('', { url: x.video, title: x.title }, { aspect: '16 / 9' })).join('');
     return `${slides.map(intro).join('')}<section class="episode gl-slides g-players" data-slides>
