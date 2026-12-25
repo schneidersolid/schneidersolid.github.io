@@ -596,8 +596,8 @@ ${A.method ? `<div class="method">${para(A.method)}</div>
 <div class="more-wrap"><button type="button" class="more" hidden>Show more<span class="more-arrow" aria-hidden="true">↓</span></button></div>
 <script>
 (() => {
-  // shows the works two rows at a time with a Show more button
-  const ROWS = 2;
+  // shows the works three rows at a time with a Show more button
+  const ROWS = 3;
   const list = document.querySelector('.tiles-index');
   const tiles = [...list.querySelectorAll('.tile')];
   const more = document.querySelector('.more');
