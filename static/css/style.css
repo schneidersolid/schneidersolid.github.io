@@ -170,6 +170,7 @@ main > *:not(.still-peek) { position: relative; z-index: 1; }
 .work h2 { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .work section li { padding: 0.2rem 0; color: var(--soft); }
 .embed { position: relative; aspect-ratio: 16 / 9; margin-bottom: 2.5rem; background: var(--placeholder); }
+.embed .local-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: light; }
 /* players draw their own letterbox; keep it black, not the browser's white */
 .embed { background: #000; }
