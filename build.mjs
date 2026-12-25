@@ -1017,7 +1017,7 @@ function productionPage(c, i, list) {
   const meta = esc(join_([c.pageYears || c.years, c.pageFormat || c.format, c.group]));
   const blocks = [
     { id: 'stage', label: 'Opening image with title (full screen)', preview: loop ? `loop: ${loop.split('/').pop()}` : still ? still.split('/').pop() : 'no image yet: add one to open the page full screen', image: media.thumb, video: !!(c.video || c.link), html: '' },
-    { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link }) + (c.videoCaption ? `<p class="g-caption embed-caption">${esc(c.videoCaption)}</p>` : '') },
+    { id: 'video', label: 'Main video', preview: c.video || c.link, html: embed({ title: c.title, video: c.video || c.link, coverStill: c.coverStill }) + (c.videoCaption ? `<p class="g-caption embed-caption">${esc(c.videoCaption)}</p>` : '') },
     { id: 'description', label: 'Description', preview: c.description, html: c.description ? `<div class="description">${para(c.description)}</div>` : '' },
     { id: 'links', label: 'Links', preview: links.map((l) => l.label).join(' · '), html: linkList(links) },
     { id: 'episodes', label: 'Episodes', preview: (c.episodes || []).map((e) => e.title).join(' · '), html: episodeList(c.episodes) },
