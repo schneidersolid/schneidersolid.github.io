@@ -657,7 +657,7 @@ function embed(w) {
     `<div class="embed"><iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(w.title)}"></iframe></div>`;
   const dm = v.match(/dailymotion\.com\/(?:embed\/)?video\/([\w]+)/)?.[1];
   if (vimeo) return frame(`https://player.vimeo.com/video/${vimeo}?${VIMEO_CLEAN}`);
-  if (/^\/video\/.+\.(mp4|webm)$/i.test(v)) return `<div class="embed"><video class="local-video" src="${esc(v)}"${w.still ? ` poster="/${esc(w.still)}"` : ''} controls playsinline preload="metadata" title="${esc(w.title)}"></video></div>`;
+  if (/^\/video\/.+\.(mp4|webm)$/i.test(v)) return `<div class="embed"><video class="local-video" src="${esc(v)}"${w.coverStill || w.still ? ` poster="/${esc(w.coverStill || w.still)}"` : ''} controls playsinline preload="metadata" title="${esc(w.title)}"></video></div>`;
   if (dm) return frame(`https://www.dailymotion.com/embed/video/${dm}?ui-start-screen-info=false&queue-enable=false`);
   if (yt) return `<div class="embed">${ytCover(yt, w.title, w.coverStill)}</div>`;
   if (w.audioEmbed)

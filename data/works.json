@@ -87,6 +87,7 @@
       "featured": false,
       "visible": true,
       "video": "/video/1-4-km-trailer.mp4",
+      "coverStill": "video/1-4-km-trailer.jpg",
       "role": "Artist",
       "links": [],
       "formatLine": "Ongoing research",
