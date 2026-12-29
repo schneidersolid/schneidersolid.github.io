@@ -377,7 +377,8 @@ function page({ title, body, path, url = path, description, image, voice = '', h
 </head>
 <body class="${join_([home && 'is-home', stage && 'has-stage', voice && `voice-${voice}`], ' ')}">
   <header class="site-header">
-    <a class="site-title" href="/" aria-label="Home">${home ? `<span class="v-art">${esc(site.name)}</span>` : signature(voice) || `<span class="v-art">${esc(site.name)}</span>`}</a>
+    <a class="site-title" href="/" aria-label="Home">${home ? `<span class="v-art">${esc(site.name)}</span>` : signature(voice) || `<span class="v-art">${esc(site.name)}</span>`}</a>${home ? '' : `
+    <a class="home-link" href="/">← Home</a>`}
     <nav>
       ${nav}
     </nav>
