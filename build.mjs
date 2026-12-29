@@ -594,31 +594,6 @@ function artisticIndex() {
   return `<h1>${esc(A.title)}</h1>
 ${A.method ? `<div class="method">${para(A.method)}</div>
 ` : ''}<ul class="tiles tiles-index">${indexRows().map(tile).join('\n')}</ul>
-<div class="more-wrap"><button type="button" class="more" hidden>Show more<span class="more-arrow" aria-hidden="true">↓</span></button></div>
-<script>
-(() => {
-  // shows the works three rows at a time with a Show more button
-  const ROWS = 3;
-  const list = document.querySelector('.tiles-index');
-  const tiles = [...list.querySelectorAll('.tile')];
-  const more = document.querySelector('.more');
-  let rows = ROWS;
-  const cols = () => getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-  const render = () => {
-    const limit = rows * cols();
-    tiles.forEach((t, i) => { t.hidden = i >= limit; });
-    more.hidden = tiles.length <= limit;
-  };
-  more.addEventListener('click', () => {
-    const first = tiles.findIndex((t) => t.hidden);
-    rows += ROWS; render();
-    const a = tiles[first] && tiles[first].querySelector('a');
-    if (a) a.focus({ preventScroll: true });
-  });
-  addEventListener('resize', render);
-  render();
-})();
-</script>
 <p class="section-foot">${cvLink(A.cv, 'Download CV — Artistic Practice')}</p>`;
 }
 
