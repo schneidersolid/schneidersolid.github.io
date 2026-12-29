@@ -1008,6 +1008,7 @@ function productionPage(c, i, list) {
   <header class="work-stage-cap">
     <h1>${t(c)}</h1>
     <p class="work-meta">${meta}</p>
+    ${c.stageCredit ? `<p class="stage-credit">${esc(c.stageCredit)}</p>` : ''}
   </header>
 </section>
 ` : ''}<article class="work">
