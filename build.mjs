@@ -494,7 +494,7 @@ ${pool.some((h) => h.hd) ? HD_SWAP_SCRIPT : ''}
 <section class="home-works" id="works">
   <h2><a href="/artistic/">Selected works</a></h2>
   <ul class="tiles">${sel.map(tile).join('\n')}</ul>
-  <p class="home-more"><a href="/artistic/">All works →</a></p>
+  <p class="home-more"><a href="/artistic/">Show more →</a></p>
 </section>
 <nav class="doors" aria-label="Sections">
   <a class="door" href="/artistic/"><span class="door-title">${esc(A.title)} →</span><span class="door-line">${esc(A.intro)}</span></a>
