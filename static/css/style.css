@@ -707,6 +707,11 @@ a.ex-title { text-decoration: underline; text-decoration-color: var(--line-stron
 .has-stage:not(.is-home) .work-stage-cap h1 { color: #fff; margin: 0 0 0.4rem; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
 .has-stage:not(.is-home) .work-stage-cap .work-meta { color: rgba(255,255,255,0.8); }
 @media (prefers-reduced-motion: reduce) { .has-stage:not(.is-home) .work-stage .drift { animation: none; } }
+/* credit of the opening image (`stageCredit`): bottom right on wide screens, under the years on phones */
+.stage-credit { margin: 0.6rem 0 0; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,0.7); }
+@media (min-width: 900px) {
+  .stage-credit { position: absolute; right: var(--gap); bottom: clamp(1.5rem, 4vw, 3rem); margin: 0; max-width: 24rem; text-align: right; }
+}
 
 /* Vimeo players: Vimeo's own buttons are off (controls=0); these plain controls sit on top */
 .vb-ui { position: absolute; inset: 0; z-index: 2; }
